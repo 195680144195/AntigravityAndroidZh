@@ -3,7 +3,6 @@ import java.io.File
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 val runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
@@ -57,7 +56,6 @@ val generateZhDict by tasks.registering {
             "Preview" to "预览"
         )
 
-        // Compute deterministic canonical English -> Chinese fallback map
         val enFreq = linkedMapOf<String, MutableMap<String, Int>>()
         for ((_, entry) in strings.toSortedMap()) {
             val en = entry["en"] ?: continue
@@ -187,7 +185,8 @@ val hasReleaseSigning = releaseKeystoreFile != null &&
 
 android {
     namespace = "com.antigravity.zh"
-    compileSdk = 35
+    compileSdk = 37
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "com.antigravity.zh"
@@ -195,6 +194,21 @@ android {
         targetSdk = 35
         versionCode = runNumber
         versionName = appVersionName
+    }
+
+    flavorDimensions += "api"
+    productFlavors {
+        create("modern") {
+            dimension = "api"
+            buildConfigField("boolean", "IS_MODERN_API", "true")
+            proguardFile("src/modern/proguard-rules.pro")
+        }
+        create("legacy") {
+            dimension = "api"
+            versionNameSuffix = "-legacy"
+            buildConfigField("boolean", "IS_MODERN_API", "false")
+            proguardFile("src/legacy/proguard-rules.pro")
+        }
     }
 
     sourceSets["main"].java.srcDir(generatedDictDir)
@@ -232,12 +246,21 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    packaging {
+        resources {
+            merges += "META-INF/xposed/*"
+            excludes += setOf(
+                "META-INF/*.kotlin_module",
+                "META-INF/LICENSE*",
+                "META-INF/NOTICE*",
+                "META-INF/AL2.0",
+                "META-INF/LGPL2.1"
+            )
+        }
     }
 
     testOptions {
@@ -245,17 +268,19 @@ android {
     }
 }
 
-tasks.named("preBuild").configure {
-    dependsOn(generateZhDict)
-}
-tasks.withType<JavaCompile>().configureEach {
-    dependsOn(generateZhDict)
-}
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    dependsOn(generateZhDict)
+tasks.configureEach {
+    if (name == "preBuild" ||
+        (name.startsWith("compile") && (name.endsWith("Kotlin") || name.endsWith("JavaWithJavac")))
+    ) {
+        dependsOn(generateZhDict)
+    }
 }
 
 dependencies {
-    compileOnly("de.robv.android.xposed:api:82")
+    "modernCompileOnly"("io.github.libxposed:api:102.0.0")
+    "modernImplementation"("io.github.libxposed:service:102.0.0")
+
+    "legacyCompileOnly"("de.robv.android.xposed:api:82")
+
     testImplementation("junit:junit:4.13.2")
 }

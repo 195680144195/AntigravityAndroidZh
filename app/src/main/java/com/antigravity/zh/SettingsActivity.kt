@@ -1,6 +1,6 @@
 /*
  * AntigravityAndroidZh - LSPosed Chinese localization module for Google Antigravity Android
- * Copyright (C) 2026 1568 (https://github.com/195680144195)
+ * Copyright (C) 2026 msls1441 (https://github.com/195680144195)
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,8 +8,6 @@ package com.antigravity.zh
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.Context
-import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
@@ -30,35 +28,46 @@ import android.widget.Toast
 import org.json.JSONObject
 
 /**
- * Lightweight zero-dependency settings screen accessible from Launcher or LSPosed Manager.
- * Allows toggling compatibility modes and hot-patching custom translations via JSON
- * without rebuilding the module when Google Antigravity Android adds new strings in future updates.
+ * Lightweight zero-dependency settings screen shared across Modern (API 101/102)
+ * and Legacy (API 82/93) flavors via [PrefsBridge].
  */
 class SettingsActivity : Activity() {
 
-    private var prefs: SharedPreferences? = null
-    private var lastRenderedActive: Boolean? = null
+    private var lastActiveState: Boolean? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         renderUi()
     }
 
+    override fun onStart() {
+        super.onStart()
+        PrefsBridge.attach {
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) {
+                    renderUi()
+                }
+            }
+        }
+    }
+
+    override fun onStop() {
+        PrefsBridge.detach()
+        super.onStop()
+    }
+
     override fun onResume() {
         super.onResume()
-        val nowPrefs = openModulePrefs()
-        val nowActive = ModuleStatus.isActive() || nowPrefs != null
-        if (lastRenderedActive != null && lastRenderedActive != nowActive) {
+        val snap = PrefsBridge.snapshot(this)
+        if (lastActiveState != null && lastActiveState != snap.isActive) {
             renderUi()
         }
     }
 
     @SuppressLint("ClickableViewAccessibility")
     private fun renderUi() {
-        prefs = openModulePrefs()
-        val selfHookActive = ModuleStatus.isActive()
-        val active = selfHookActive || prefs != null
-        lastRenderedActive = active
+        val snap = PrefsBridge.snapshot(this)
+        lastActiveState = snap.isActive
 
         val root = ScrollView(this).apply {
             isFillViewport = true
@@ -71,7 +80,6 @@ class SettingsActivity : Activity() {
             setPadding(basePad, basePad, basePad, basePad)
         }
 
-        // Safe edge-to-edge + display cutout + IME keyboard inset handling (Android 8–16)
         root.setOnApplyWindowInsetsListener { _, insets ->
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 val mask = WindowInsets.Type.systemBars() or
@@ -96,7 +104,7 @@ class SettingsActivity : Activity() {
             insets
         }
 
-        // Top header (NoActionBar theme)
+        // Top header
         container.addView(
             TextView(this).apply {
                 text = "安卓反重力汉化"
@@ -106,93 +114,119 @@ class SettingsActivity : Activity() {
         )
         container.addView(
             makeSubtitle(
-                "Google Antigravity Android · LSPosed 简体中文汉化模块 · v${BuildConfig.VERSION_NAME}"
+                "Google Antigravity Android · ${snap.modeBadge} · v${BuildConfig.VERSION_NAME}"
             )
         )
         container.addView(spacer(14))
 
-        // Header status card
+        // Status card
         val statusCard = makeCard(
-            bgColor = if (active) 0x221E8E3E else 0x22E37400,
-            strokeColor = if (active) 0xFF1E8E3E.toInt() else 0xFFE37400.toInt()
+            bgColor = if (snap.isActive) 0x221E8E3E else 0x22E37400,
+            strokeColor = if (snap.isActive) 0xFF1E8E3E.toInt() else 0xFFE37400.toInt()
         ).apply {
-            addView(makeTitle(if (active) "模块已激活" else "模块尚未激活"))
-            val apiText = if (selfHookActive && ModuleStatus.hookApiVersion() > 0) {
-                "LSPosed API ${ModuleStatus.hookApiVersion()}"
-            } else {
-                "LSPosed XSharedPreferences 已就绪"
+            addView(makeTitle(if (snap.isActive) "模块已激活" else "模块尚未激活"))
+            addView(makeSubtitle(snap.headerDetail))
+
+            if (snap.canRequestScope || snap.canHotReload) {
+                addView(spacer(10))
+                val actionRow = LinearLayout(this@SettingsActivity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                }
+                if (snap.canRequestScope) {
+                    val reqBtn = Button(this@SettingsActivity).apply {
+                        text = "申请添加作用域"
+                        setOnClickListener {
+                            PrefsBridge.requestScope { ok, msg ->
+                                runOnUiThread {
+                                    toast(msg)
+                                    if (ok) renderUi()
+                                }
+                            }
+                        }
+                    }
+                    actionRow.addView(reqBtn)
+                }
+                if (snap.canHotReload) {
+                    if (snap.canRequestScope) {
+                        actionRow.addView(spacerHorizontal(8))
+                    }
+                    val reloadBtn = Button(this@SettingsActivity).apply {
+                        text = if (snap.staleTargetCount > 0) {
+                            "热重载模块 (${snap.staleTargetCount})"
+                        } else {
+                            "热重载运行进程"
+                        }
+                        setOnClickListener {
+                            PrefsBridge.hotReloadAll { msg ->
+                                runOnUiThread {
+                                    toast(msg)
+                                    renderUi()
+                                }
+                            }
+                        }
+                    }
+                    actionRow.addView(reloadBtn)
+                }
+                addView(actionRow)
             }
-            val detail = if (active) {
-                "$apiText · 请确认作用域已勾选 Google Antigravity\n" +
-                    "内置词库：${GeneratedZhDict.STRINGS_COUNT} 条字符串 + ${GeneratedZhDict.PLURALS_COUNT} 条复数" +
-                    "（英文回退 ${GeneratedZhDict.EN_FALLBACK_COUNT} 条）\n" +
-                    "适配基线：${GeneratedZhDict.SOURCE_VERSION}（兼容后续更新）"
-            } else {
-                "请在 LSPosed 管理器中启用「安卓反重力汉化」，勾选作用域 " +
-                    "${GeneratedZhDict.TARGET_PACKAGE}，然后强行停止并重新打开 Antigravity。\n\n" +
-                    "内置词库：${GeneratedZhDict.STRINGS_COUNT} 条字符串 + ${GeneratedZhDict.PLURALS_COUNT} 条复数"
-            }
-            addView(makeSubtitle(detail))
         }
         container.addView(statusCard)
         container.addView(spacer(12))
 
-        val sp = prefs
+        val sp = snap.prefs
         if (sp == null) {
             val notice = makeCard(0x14808080, 0x44808080).apply {
                 addView(makeTitle("配置暂不可写入"))
-                addView(
-                    makeSubtitle(
-                        "当前尚未通过 LSPosed 激活 XSharedPreferences（MODE_WORLD_READABLE）。\n" +
-                            "在 LSPosed 中启用本模块并重新打开本界面后即可修改开关与自定义覆盖词典。\n" +
-                            "（即使不修改任何设置，启用模块后默认即全量生效。）"
-                    )
-                )
+                addView(makeSubtitle(snap.unavailableHint))
             }
             container.addView(notice)
         } else {
-            // Options card
+            val syncHint = if (BuildConfig.IS_MODERN_API) {
+                "修改设置后通过 RemotePreferences 实时同步至 Antigravity，重新打开界面即可生效。"
+            } else {
+                "修改设置后，强行停止并重新打开 Antigravity 即可生效（部分界面几秒内自动刷新）。"
+            }
+
             val optionsCard = makeCard(0x12808080, 0x33808080).apply {
                 addView(makeTitle("汉化与兼容选项"))
-                addView(makeSubtitle("修改设置后，强行停止并重新打开 Antigravity 即可生效（部分界面几秒内自动刷新）。"))
+                addView(makeSubtitle(syncHint))
                 addView(spacer(8))
 
                 addView(
                     makeSwitchRow(
                         title = "启用汉化",
                         subtitle = "关闭后立即恢复 Antigravity 原始文本",
-                        checked = sp.getBoolean(ModulePrefs.KEY_ENABLED, true)
-                    ) { sp.edit().putBoolean(ModulePrefs.KEY_ENABLED, it).commit() }
+                        checked = sp.getBoolean(ModuleConfig.KEY_ENABLED, true)
+                    ) { sp.edit().putBoolean(ModuleConfig.KEY_ENABLED, it).commit() }
                 )
 
                 addView(
                     makeSwitchRow(
                         title = "优先保留官方中文翻译",
                         subtitle = "推荐开启：若未来官方更新补全了中文，自动让位给官方译文",
-                        checked = sp.getBoolean(ModulePrefs.KEY_RESPECT_OFFICIAL_ZH, true)
-                    ) { sp.edit().putBoolean(ModulePrefs.KEY_RESPECT_OFFICIAL_ZH, it).commit() }
+                        checked = sp.getBoolean(ModuleConfig.KEY_RESPECT_OFFICIAL_ZH, true)
+                    ) { sp.edit().putBoolean(ModuleConfig.KEY_RESPECT_OFFICIAL_ZH, it).commit() }
                 )
 
                 addView(
                     makeSwitchRow(
                         title = "启用英文原文回退匹配",
                         subtitle = "推荐开启：即使未来版本改名或混淆资源名，仍能按英文原文汉化",
-                        checked = sp.getBoolean(ModulePrefs.KEY_ENABLE_TEXT_FALLBACK, true)
-                    ) { sp.edit().putBoolean(ModulePrefs.KEY_ENABLE_TEXT_FALLBACK, it).commit() }
+                        checked = sp.getBoolean(ModuleConfig.KEY_ENABLE_TEXT_FALLBACK, true)
+                    ) { sp.edit().putBoolean(ModuleConfig.KEY_ENABLE_TEXT_FALLBACK, it).commit() }
                 )
 
                 addView(
                     makeSwitchRow(
                         title = "记录未汉化词条（调试）",
                         subtitle = "在 LSPosed 日志中输出新版本新增的未汉化资源名与英文原文",
-                        checked = sp.getBoolean(ModulePrefs.KEY_LOG_MISSING, false)
-                    ) { sp.edit().putBoolean(ModulePrefs.KEY_LOG_MISSING, it).commit() }
+                        checked = sp.getBoolean(ModuleConfig.KEY_LOG_MISSING, false)
+                    ) { sp.edit().putBoolean(ModuleConfig.KEY_LOG_MISSING, it).commit() }
                 )
             }
             container.addView(optionsCard)
             container.addView(spacer(12))
 
-            // Custom JSON override card
             val customCard = makeCard(0x12808080, 0x33808080).apply {
                 addView(makeTitle("自定义热补丁词典（JSON）"))
                 addView(
@@ -204,7 +238,7 @@ class SettingsActivity : Activity() {
                 addView(spacer(8))
 
                 val editor = EditText(this@SettingsActivity).apply {
-                    setText(sp.getString(ModulePrefs.KEY_CUSTOM_OVERRIDES, "") ?: "")
+                    setText(sp.getString(ModuleConfig.KEY_CUSTOM_OVERRIDES, "") ?: "")
                     hint = "{\n  \"example_key\": \"自定义译文\"\n}"
                     inputType = InputType.TYPE_CLASS_TEXT or
                         InputType.TYPE_TEXT_FLAG_MULTI_LINE or
@@ -235,7 +269,7 @@ class SettingsActivity : Activity() {
                     setOnClickListener {
                         val raw = editor.text.toString().trim()
                         if (raw.isEmpty()) {
-                            sp.edit().putString(ModulePrefs.KEY_CUSTOM_OVERRIDES, "").commit()
+                            sp.edit().putString(ModuleConfig.KEY_CUSTOM_OVERRIDES, "").commit()
                             toast("已保存（自定义覆盖已清空）")
                             return@setOnClickListener
                         }
@@ -253,7 +287,7 @@ class SettingsActivity : Activity() {
                                 sanitized.put(k, v)
                             }
                             val pretty = sanitized.toString(2)
-                            sp.edit().putString(ModulePrefs.KEY_CUSTOM_OVERRIDES, pretty).commit()
+                            sp.edit().putString(ModuleConfig.KEY_CUSTOM_OVERRIDES, pretty).commit()
                             editor.setText(pretty)
                             toast("保存成功：共 ${sanitized.length()} 条自定义覆盖")
                         } catch (e: Throwable) {
@@ -265,7 +299,7 @@ class SettingsActivity : Activity() {
                     text = "清空"
                     setOnClickListener {
                         editor.setText("")
-                        sp.edit().putString(ModulePrefs.KEY_CUSTOM_OVERRIDES, "").commit()
+                        sp.edit().putString(ModuleConfig.KEY_CUSTOM_OVERRIDES, "").commit()
                         toast("已清空自定义覆盖")
                     }
                 }
@@ -284,7 +318,7 @@ class SettingsActivity : Activity() {
                 addView(
                     makeSubtitle(
                         "1. 仅 Hook Android 系统框架层 Resources / TypedArray 稳定 API，不依赖任何混淆类或资源 ID。\n" +
-                            "2. 无需开启 LSPosed「资源钩子」，兼容 LSPosed / JingMatrix / LSPatch 与 Android 8–16。\n" +
+                            "2. 无需开启 LSPosed「资源钩子」，同时提供 Modern API 101/102 版与 Legacy API 82/93 版。\n" +
                             "3. 按 AssetManager 独立缓存并校验包名与资源类型，防止跨包污染与非文本资源误替换。\n" +
                             "4. 优先按未混淆资源名匹配，未命中时自动回退至英文原文精确匹配，并内置运行时占位符安全守卫。"
                     )
@@ -298,7 +332,7 @@ class SettingsActivity : Activity() {
                 addView(makeTitle("开源协议与作者"))
                 addView(
                     makeSubtitle(
-                        "原作者：1568（github.com/195680144195/AntigravityAndroidZh）\n" +
+                        "原作者：msls1441（github.com/195680144195/AntigravityAndroidZh）\n" +
                             "协议：GNU GPL v3.0 — 任何修改与二次分发均须保持开源并保留原作者署名。"
                     )
                 )
@@ -307,15 +341,6 @@ class SettingsActivity : Activity() {
 
         root.addView(container)
         setContentView(root)
-    }
-
-    @Suppress("DEPRECATION")
-    private fun openModulePrefs(): SharedPreferences? {
-        return try {
-            getSharedPreferences(ModulePrefs.PREFS_NAME, Context.MODE_WORLD_READABLE)
-        } catch (_: SecurityException) {
-            null
-        }
     }
 
     private fun makeCard(bgColor: Int, strokeColor: Int): LinearLayout {

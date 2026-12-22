@@ -1,6 +1,6 @@
 /*
  * AntigravityAndroidZh - LSPosed Chinese localization module for Google Antigravity Android
- * Copyright (C) 2026 1568 (https://github.com/195680144195)
+ * Copyright (C) 2026 msls1441 (https://github.com/195680144195)
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -18,27 +18,18 @@ import de.robv.android.xposed.XposedHelpers
 import de.robv.android.xposed.callbacks.XC_LoadPackage
 
 /**
- * LSPosed / Xposed entry point for AntigravityAndroidZh.
- *
- * Compatibility design:
- *  - Hooks ONLY stable public Android Framework APIs (Resources & TypedArray).
- *  - ZERO obfuscated target-app class hooks, ZERO hardcoded resource IDs.
- *  - Does NOT require XResources / "Enable Resources Hook", so it works across
- *    LSPosed, JingMatrix LSPosed, LSPatch, and Android 8–16 out of the box.
+ * Legacy Xposed (API 82 / 93) entry point for older LSPosed, EdXposed, and LSPatch environments.
  */
-class XposedEntry : IXposedHookLoadPackage {
+class LegacyXposedEntry : IXposedHookLoadPackage {
 
     companion object {
-        private const val TAG = "[AntigravityAndroidZh]"
+        private const val TAG = "[AntigravityAndroidZh-Legacy]"
         private const val TARGET_PACKAGE = GeneratedZhDict.TARGET_PACKAGE
 
         @Volatile
         private var hooksInstalled = false
 
         private val inHook: ThreadLocal<Boolean> = ThreadLocal.withInitial { false }
-
-        // Tracks exact String reference just returned by getText/getQuantityText so
-        // delegating getString/getQuantityString calls never double-translate.
         private val lastTranslatedText: ThreadLocal<String?> = ThreadLocal()
 
         @Volatile
@@ -48,21 +39,19 @@ class XposedEntry : IXposedHookLoadPackage {
     override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam) {
         val pkg = lpparam.packageName ?: return
 
-        // 1. Optional self-hook (if self-scoped in legacy Xposed / EdXposed)
         if (pkg == BuildConfig.APPLICATION_ID) {
             installSelfHook(lpparam.classLoader)
             return
         }
 
-        // 2. Hook target Google Antigravity package (and any variant sharing package prefix)
         if (pkg != TARGET_PACKAGE && !pkg.startsWith("$TARGET_PACKAGE.")) {
             return
         }
 
-        synchronized(XposedEntry::class.java) {
+        synchronized(LegacyXposedEntry::class.java) {
             if (hooksInstalled) return
             try {
-                ModulePrefs.init()
+                LegacyPrefsReader.init()
                 engine = TranslationEngine(logger = { msg -> XposedBridge.log(msg) })
                 installResourceHooks()
                 installTypedArrayHooks()
@@ -99,12 +88,10 @@ class XposedEntry : IXposedHookLoadPackage {
     private fun installResourceHooks() {
         val resClass = Resources::class.java
 
-        // Resources.getText(int id) -> primary entry for getText, getString(id), getString(id, args), Compose stringResource
         safeHook(resClass, "getText", Int::class.javaPrimitiveType!!) { param ->
             handleResourceResult(param, isPlural = false, defaultValue = null, isDelegatingStringWrapper = false)
         }
 
-        // Resources.getText(int id, CharSequence def) -> calls AssetManager directly in AOSP
         safeHook(resClass, "getText", Int::class.javaPrimitiveType!!, CharSequence::class.java) { param ->
             handleResourceResult(
                 param,
@@ -114,17 +101,14 @@ class XposedEntry : IXposedHookLoadPackage {
             )
         }
 
-        // Resources.getString(int id) -> idempotent safety net for OEM/custom Resources subclasses
         safeHook(resClass, "getString", Int::class.javaPrimitiveType!!) { param ->
             handleResourceResult(param, isPlural = false, defaultValue = null, isDelegatingStringWrapper = true)
         }
 
-        // Resources.getQuantityText(int id, int quantity) -> primary entry for plurals & Compose pluralStringResource
         safeHook(resClass, "getQuantityText", Int::class.javaPrimitiveType!!, Int::class.javaPrimitiveType!!) { param ->
             handleResourceResult(param, isPlural = true, defaultValue = null, isDelegatingStringWrapper = false)
         }
 
-        // Resources.getQuantityString(int id, int quantity) -> idempotent safety net for OEM/custom Resources subclasses
         safeHook(resClass, "getQuantityString", Int::class.javaPrimitiveType!!, Int::class.javaPrimitiveType!!) { param ->
             handleResourceResult(param, isPlural = true, defaultValue = null, isDelegatingStringWrapper = true)
         }
@@ -133,7 +117,6 @@ class XposedEntry : IXposedHookLoadPackage {
     private fun installTypedArrayHooks() {
         val taClass = TypedArray::class.java
 
-        // XML-inflated Android views read attributes via TypedArray without calling Resources.getText
         safeHook(taClass, "getText", Int::class.javaPrimitiveType!!) { param ->
             handleTypedArrayResult(param)
         }
@@ -161,7 +144,6 @@ class XposedEntry : IXposedHookLoadPackage {
                             try {
                                 afterAction(param)
                             } catch (_: Throwable) {
-                                // Never crash target app
                             } finally {
                                 inHook.set(false)
                             }
@@ -186,7 +168,6 @@ class XposedEntry : IXposedHookLoadPackage {
         val resId = (param.args.firstOrNull() as? Int) ?: return
         val result = param.result as? CharSequence ?: return
 
-        // Avoid double-translating when getString()/getQuantityString() simply returns getText().toString()
         if (isDelegatingStringWrapper) {
             val last = lastTranslatedText.get()
             if (last != null && last === result) {
@@ -195,10 +176,7 @@ class XposedEntry : IXposedHookLoadPackage {
             }
         }
 
-        // If getText(id, def) returned the caller-provided default (not found), skip
         if (defaultValue != null && result === defaultValue) return
-
-        // Preserve future Compose AnnotatedString XML <annotation> spans if Google introduces them
         if (hasAnnotationSpans(result)) return
 
         val translated = eng.translate(
@@ -206,7 +184,7 @@ class XposedEntry : IXposedHookLoadPackage {
             resId = resId,
             original = result,
             isPlural = isPlural,
-            config = ModulePrefs.get()
+            config = LegacyPrefsReader.get()
         )
         if (translated != null) {
             param.result = translated
@@ -236,7 +214,7 @@ class XposedEntry : IXposedHookLoadPackage {
             resId = resId,
             original = result,
             isPlural = false,
-            config = ModulePrefs.get()
+            config = LegacyPrefsReader.get()
         )
         if (translated != null) {
             param.result = translated

@@ -1,6 +1,6 @@
 /*
  * AntigravityAndroidZh - LSPosed Chinese localization module for Google Antigravity Android
- * Copyright (C) 2026 1568 (https://github.com/195680144195)
+ * Copyright (C) 2026 msls1441 (https://github.com/195680144195)
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -88,7 +88,7 @@ class TranslationEngine(
         resId: Int,
         original: CharSequence?,
         isPlural: Boolean,
-        config: ModulePrefs.Config
+        config: ModuleConfig.Config
     ): String? {
         if (!config.enabled || original == null || original.isEmpty()) return null
 
@@ -123,7 +123,7 @@ class TranslationEngine(
         entryKey: String?,
         origStr: String,
         isPlural: Boolean,
-        config: ModulePrefs.Config
+        config: ModuleConfig.Config
     ): String? {
         if (!config.enabled || origStr.isEmpty()) return null
         if (config.respectOfficialZh && FormatGuard.containsCjk(origStr)) return null

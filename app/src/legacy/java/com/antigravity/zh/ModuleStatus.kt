@@ -1,14 +1,13 @@
 /*
  * AntigravityAndroidZh - LSPosed Chinese localization module for Google Antigravity Android
- * Copyright (C) 2026 1568 (https://github.com/195680144195)
+ * Copyright (C) 2026 msls1441 (https://github.com/195680144195)
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 package com.antigravity.zh
 
 /**
- * Self-hooked by [XposedEntry] inside the module's own process so SettingsActivity
- * can accurately display whether the module is active in LSPosed.
+ * Self-hooked by [LegacyXposedEntry] when self-scoped in legacy Xposed frameworks.
  */
 object ModuleStatus {
     @JvmStatic

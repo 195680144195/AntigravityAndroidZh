@@ -1,4 +1,4 @@
-name: Build & Release LSPosed Module
+name: Build & Release LSPosed Module (Modern API 102 + Legacy)
 
 on:
   push:
@@ -22,9 +22,9 @@ permissions:
 
 jobs:
   build:
-    name: Build & Verify APK
+    name: Build & Verify Modern + Legacy APKs
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -50,11 +50,23 @@ jobs:
           echo "plurals_count=${PLR_CNT}" >> "$GITHUB_OUTPUT"
           echo "source_version=${SRC_VER}" >> "$GITHUB_OUTPUT"
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
+
+      - name: Install Android SDK 37 & Build Tools 37.0.0
+        run: |
+          set -euo pipefail
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools"
+          "$SDKMANAGER" "build-tools;37.0.0" || "$SDKMANAGER" --channel=3 "build-tools;37.0.0"
+          "$SDKMANAGER" "platforms;android-37" || "$SDKMANAGER" --channel=3 "platforms;android-37"
 
       - name: Prepare signing keystore
         id: sign
@@ -72,50 +84,74 @@ jobs:
             echo "No signing secret present (e.g. fork PR); falling back to debug signing."
           fi
 
-      - name: Set up Gradle
+      - name: Set up Gradle 9.5.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.10.2
+          gradle-version: 9.5.1
 
-      - name: Run unit tests & build Release APK
+      - name: Run unit tests & build Modern + Legacy Release APKs
         env:
           APP_VERSION: ${{ steps.meta.outputs.app_version }}
           RELEASE_KEYSTORE_PATH: ${{ steps.sign.outputs.keystore_path }}
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: gradle --no-daemon --stacktrace testDebugUnitTest assembleRelease
+        run: gradle --no-daemon --stacktrace testModernDebugUnitTest testLegacyDebugUnitTest assembleModernRelease assembleLegacyRelease
 
-      - name: Verify APK signature & metadata
+      - name: Verify both APK signatures, metadata, and Xposed descriptors
         run: |
           set -euo pipefail
-          APK="app/build/outputs/apk/release/app-release.apk"
+          MODERN_APK="app/build/outputs/apk/modern/release/app-modern-release.apk"
+          LEGACY_APK="app/build/outputs/apk/legacy/release/app-legacy-release.apk"
           BUILD_TOOLS="$(find "${ANDROID_HOME}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)"
-          "${BUILD_TOOLS}/apksigner" verify --verbose "${APK}"
-          if [ -x "${BUILD_TOOLS}/aapt2" ]; then
-            "${BUILD_TOOLS}/aapt2" dump badging "${APK}" | head -n 20
-          elif [ -x "${BUILD_TOOLS}/aapt" ]; then
-            "${BUILD_TOOLS}/aapt" dump badging "${APK}" | head -n 20
-          fi
 
-      - name: Stage release artifacts
+          echo "=== Verify Modern APK (API 102) ==="
+          "${BUILD_TOOLS}/apksigner" verify --verbose "${MODERN_APK}"
+          "${BUILD_TOOLS}/aapt2" dump badging "${MODERN_APK}" | head -n 15
+          python3 -c "
+          import zipfile, sys
+          with zipfile.ZipFile('${MODERN_APK}') as z:
+              names = set(z.namelist())
+              required = {'META-INF/xposed/module.prop', 'META-INF/xposed/java_init.list', 'META-INF/xposed/scope.list'}
+              missing = required - names
+              assert not missing, f'Missing modern xposed descriptors: {missing}'
+              assert 'assets/xposed_init' not in names, 'Modern APK must not contain legacy assets/xposed_init'
+              print('Modern java_init.list:', z.read('META-INF/xposed/java_init.list').decode().strip())
+              print('Modern module.prop:\n' + z.read('META-INF/xposed/module.prop').decode().strip())
+          "
+
+          echo "=== Verify Legacy APK (API 82/93) ==="
+          "${BUILD_TOOLS}/apksigner" verify --verbose "${LEGACY_APK}"
+          "${BUILD_TOOLS}/aapt2" dump badging "${LEGACY_APK}" | head -n 15
+          python3 -c "
+          import zipfile
+          with zipfile.ZipFile('${LEGACY_APK}') as z:
+              names = set(z.namelist())
+              assert 'assets/xposed_init' in names, 'Legacy APK missing assets/xposed_init'
+              assert not any(n.startswith('META-INF/xposed/') for n in names), 'Legacy APK must not contain META-INF/xposed/'
+              print('Legacy xposed_init:', z.read('assets/xposed_init').decode().strip())
+          "
+
+      - name: Stage dual release artifacts
         run: |
           set -euo pipefail
           TAG="${{ steps.meta.outputs.tag }}"
           mkdir -p dist
-          OUT_APK="dist/AntigravityAndroidZh-${TAG}.apk"
-          cp app/build/outputs/apk/release/app-release.apk "${OUT_APK}"
-          sha256sum "${OUT_APK}" > "${OUT_APK}.sha256"
+          MODERN_OUT="dist/AntigravityAndroidZh-${TAG}.apk"
+          LEGACY_OUT="dist/AntigravityAndroidZh-${TAG}-legacy.apk"
+          cp app/build/outputs/apk/modern/release/app-modern-release.apk "${MODERN_OUT}"
+          cp app/build/outputs/apk/legacy/release/app-legacy-release.apk "${LEGACY_OUT}"
+          (cd dist && sha256sum "AntigravityAndroidZh-${TAG}.apk" "AntigravityAndroidZh-${TAG}-legacy.apk" > "SHA256SUMS.txt")
           ls -lh dist/
 
-      - name: Upload APK artifact
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
           name: AntigravityAndroidZh-${{ steps.meta.outputs.tag }}
           path: dist/**
           if-no-files-found: error
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release (Modern + Legacy)
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -126,10 +162,15 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "安卓反重力（Google Antigravity Android）LSPosed 简体中文汉化模块。"
+            echo "安卓反重力（Google Antigravity Android）LSPosed 简体中文汉化模块（作者：\`msls1441\`，协议：GNU GPL v3.0）。"
             echo ""
+            echo "### 安装包说明（二选一，包名相同）"
+            echo "- **\`AntigravityAndroidZh-${RELEASE_TAG}.apk\`（普通版 / 推荐）**：采用最新 **libxposed Modern API 101 / 102**，彻底消除 LSPosed 旧接口废弃警告，支持 \`RemotePreferences\` 实时配置同步、自动静态作用域与 API 102 无重启热重载。"
+            echo "- **\`AntigravityAndroidZh-${RELEASE_TAG}-legacy.apk\`（Legacy 兼容版）**：采用传统 Xposed API 82 / 93，适用于旧版 LSPosed、EdXposed 或 LSPatch。"
+            echo ""
+            echo "### 词库与兼容特性"
             echo "- 内置词库：${STR_CNT} 条字符串 + ${PLR_CNT} 条复数翻译（适配基线版本：\`${SRC_VER}\`）"
-            echo "- 兼容设计：仅 Hook Android 系统框架层稳定 API，按 AssetManager 独立缓存、校验包名与资源类型、英文回退匹配 + 运行时占位符安全守卫，防止 App 更新导致模块失效或闪退。"
+            echo "- 防失效设计：仅 Hook Android 系统框架层稳定 API，按 \`AssetManager\` 独立缓存、校验包名与资源类型、英文回退匹配 + 运行时占位符安全守卫。"
           } > release_notes.md
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
             gh release upload "${RELEASE_TAG}" dist/* --clobber

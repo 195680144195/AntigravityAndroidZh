@@ -1,5 +1,1 @@
--keep class com.antigravity.zh.XposedEntry { *; }
--keep class com.antigravity.zh.ModuleStatus { *; }
--keepclassmembers class com.antigravity.zh.ModuleStatus { *; }
 -keep class com.antigravity.zh.GeneratedZhDict { *; }
--dontwarn de.robv.android.xposed.**

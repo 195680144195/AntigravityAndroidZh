@@ -9,7 +9,7 @@ import org.junit.Test
 class TranslationEngineTest {
 
     private val engine = TranslationEngine()
-    private val defaultConfig = ModulePrefs.Config()
+    private val defaultConfig = ModuleConfig.Config()
 
     @Test
     fun generatedDictIsPopulated() {
@@ -120,7 +120,7 @@ class TranslationEngineTest {
 
     @Test
     fun customOverridesTakePriorityAndSupportHotPatching() {
-        val cfg = ModulePrefs.Config(
+        val cfg = ModuleConfig.Config(
             customOverrides = mapOf(
                 "brand_new_key_2027" to "2027 新功能",
                 "Brand new English text" to "全新英文热补丁"
@@ -138,7 +138,7 @@ class TranslationEngineTest {
 
     @Test
     fun disabledConfigReturnsNull() {
-        val disabled = ModulePrefs.Config(enabled = false)
+        val disabled = ModuleConfig.Config(enabled = false)
         assertNull(engine.translateResolved("signin_retry", "Retry", false, disabled))
     }
 }

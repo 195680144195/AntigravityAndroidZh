@@ -1,20 +1,19 @@
 /*
  * AntigravityAndroidZh - LSPosed Chinese localization module for Google Antigravity Android
- * Copyright (C) 2026 1568 (https://github.com/195680144195)
+ * Copyright (C) 2026 msls1441 (https://github.com/195680144195)
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 package com.antigravity.zh
 
-import de.robv.android.xposed.XSharedPreferences
+import android.content.SharedPreferences
 import org.json.JSONObject
-import java.util.concurrent.atomic.AtomicLong
 
 /**
- * Reads module settings safely inside the hooked target app via LSPosed's New XSharedPreferences.
- * Falls back cleanly to defaults if XSharedPreferences is unavailable (e.g. LSPatch or first boot).
+ * Shared configuration model and strict JSON custom override parser used by both
+ * modern (libxposed API 101/102) and legacy (Xposed API 82/93) flavors.
  */
-object ModulePrefs {
+object ModuleConfig {
 
     const val PREFS_NAME = "antigravity_zh_prefs"
 
@@ -32,56 +31,14 @@ object ModulePrefs {
         val customOverrides: Map<String, String> = emptyMap()
     )
 
-    @Volatile
-    private var cachedConfig: Config = Config()
-
-    @Volatile
-    private var xPrefs: XSharedPreferences? = null
-
-    private val lastReloadCheckMs = AtomicLong(0L)
-    private val reloadLock = Any()
-
-    private const val RELOAD_INTERVAL_MS = 5000L
-
-    fun init() {
-        try {
-            // XSharedPreferences constructor already performs initial file load
-            val prefs = XSharedPreferences(BuildConfig.APPLICATION_ID, PREFS_NAME)
-            xPrefs = prefs
-            readFrom(prefs)
-            lastReloadCheckMs.set(System.currentTimeMillis())
-        } catch (_: Throwable) {
-            cachedConfig = Config()
-        }
-    }
-
-    fun get(): Config {
-        val prefs = xPrefs ?: return cachedConfig
-        val now = System.currentTimeMillis()
-        val prev = lastReloadCheckMs.get()
-        if (now - prev > RELOAD_INTERVAL_MS && lastReloadCheckMs.compareAndSet(prev, now)) {
-            synchronized(reloadLock) {
-                try {
-                    if (prefs.hasFileChanged()) {
-                        prefs.reload()
-                        readFrom(prefs)
-                    }
-                } catch (_: Throwable) {
-                    // Keep last known good config
-                }
-            }
-        }
-        return cachedConfig
-    }
-
-    private fun readFrom(prefs: XSharedPreferences) {
-        try {
+    fun fromSharedPreferences(prefs: SharedPreferences): Config {
+        return try {
             val enabled = prefs.getBoolean(KEY_ENABLED, true)
             val respectOfficial = prefs.getBoolean(KEY_RESPECT_OFFICIAL_ZH, true)
             val textFallback = prefs.getBoolean(KEY_ENABLE_TEXT_FALLBACK, true)
             val logMissing = prefs.getBoolean(KEY_LOG_MISSING, false)
             val rawJson = prefs.getString(KEY_CUSTOM_OVERRIDES, "") ?: ""
-            cachedConfig = Config(
+            Config(
                 enabled = enabled,
                 respectOfficialZh = respectOfficial,
                 enableTextFallback = textFallback,
@@ -89,7 +46,7 @@ object ModulePrefs {
                 customOverrides = parseCustomOverrides(rawJson)
             )
         } catch (_: Throwable) {
-            // Keep existing config
+            Config()
         }
     }
 

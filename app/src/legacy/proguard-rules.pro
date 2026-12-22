@@ -1,0 +1,4 @@
+-keep class com.antigravity.zh.LegacyXposedEntry { *; }
+-keep class com.antigravity.zh.ModuleStatus { *; }
+-keepclassmembers class com.antigravity.zh.ModuleStatus { *; }
+-dontwarn de.robv.android.xposed.**
