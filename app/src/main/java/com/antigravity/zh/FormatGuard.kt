@@ -19,9 +19,9 @@ object FormatGuard {
         "%(?:(\\d+)\\$)?([-#+ 0,(]*)(\\d*(?:\\.\\d+)?)([bBhHsScCdoxXeEfgGaAn%]|[tT][HIklMSLNpzZsQBbhAaCYyjmdeRTrDFc])"
     )
 
-    // Detects malformed/unsupported percent specifiers (e.g. %0$s, %1$z) inside formatted templates
+    // Captures full 2-char date/time tokens (%tH) and any malformed percent specifiers (%0$s, %1$z, %1$tQ)
     private val ANY_PERCENT_TOKEN: Pattern = Pattern.compile(
-        "%(?:(\\d+)\\$)?([-#+ 0,(]*)(\\d*(?:\\.\\d+)?)([a-zA-Z%])?"
+        "%(?:(\\d+)\\$)?([-#+ 0,(]*)(\\d*(?:\\.\\d+)?)([tT][a-zA-Z]|[a-zA-Z%])?"
     )
 
     private val ICU_BLOCK_HEAD: Pattern = Pattern.compile(
@@ -79,18 +79,23 @@ object FormatGuard {
             return false
         }
 
-        // 2. ICU MessageFormat compatibility
+        // 2. ICU MessageFormat compatibility (both plural/select blocks and standalone {var} placeholders)
         val origHeads = findIcuHeads(original)
         val candHeads = findIcuHeads(candidate)
-        if (origHeads.isNotEmpty() || candHeads.isNotEmpty()) {
+        val origVars = findAllGroup1(ICU_VAR_PATTERN, original).sorted()
+        val candVars = findAllGroup1(ICU_VAR_PATTERN, candidate).sorted()
+        val hasIcuBlocks = origHeads.isNotEmpty() || candHeads.isNotEmpty()
+        val hasIcuVars = origVars.isNotEmpty() || candVars.isNotEmpty()
+
+        if (hasIcuBlocks || hasIcuVars) {
             if (origHeads != candHeads) return false
+            if (origVars != candVars) return false
             if (!isValidIcuQuotingAndBraces(candidate)) return false
-            if (findAllGroup1(ICU_VAR_PATTERN, original).sorted() != findAllGroup1(ICU_VAR_PATTERN, candidate).sorted()) {
-                return false
+            if (hasIcuBlocks) {
+                if (countChar(original, '#') != countChar(candidate, '#')) return false
+                if (ICU_EQ1_BRANCH.matcher(original).find() != ICU_EQ1_BRANCH.matcher(candidate).find()) return false
+                if (ICU_OTHER_BRANCH.matcher(original).find() != ICU_OTHER_BRANCH.matcher(candidate).find()) return false
             }
-            if (countChar(original, '#') != countChar(candidate, '#')) return false
-            if (ICU_EQ1_BRANCH.matcher(original).find() != ICU_EQ1_BRANCH.matcher(candidate).find()) return false
-            if (ICU_OTHER_BRANCH.matcher(original).find() != ICU_OTHER_BRANCH.matcher(candidate).find()) return false
         }
 
         // 3. HTML anchor tags compatibility
@@ -135,10 +140,9 @@ object FormatGuard {
             val norm = normalizeConversion(convChar)
             if (idxStr != null) {
                 val idx = idxStr.toIntOrNull() ?: return null
-                if (idx <= 0) return null // %0$s throws MissingFormatArgumentException
+                if (idx <= 0) return null
                 val prev = pos.put(idx, norm)
                 if (prev != null && prev != norm) {
-                    // Duplicate positional index with incompatible conversion types
                     return null
                 }
             } else {
@@ -199,7 +203,7 @@ object FormatGuard {
             val c = text[i]
             if (c == '\'') {
                 if (i + 1 < text.length && text[i + 1] == '\'') {
-                    i += 2 // Escaped literal apostrophe ''
+                    i += 2
                     continue
                 }
                 if (inQuote) {

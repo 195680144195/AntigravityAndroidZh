@@ -178,7 +178,9 @@ abstract class GenerateZhDictTask : DefaultTask() {
     }
 }
 
-val runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val runNumber = System.getenv("GITHUB_RUN_NUMBER")
+    ?.takeIf { it.isNotBlank() }
+    ?.toIntOrNull() ?: 1
 val appVersionName = System.getenv("APP_VERSION")?.takeIf { it.isNotBlank() }
     ?: project.property("appVersion").toString()
 
@@ -270,7 +272,8 @@ android {
                 "META-INF/LICENSE*",
                 "META-INF/NOTICE*",
                 "META-INF/AL2.0",
-                "META-INF/LGPL2.1"
+                "META-INF/LGPL2.1",
+                "kotlin/**/*.kotlin_builtins"
             )
         }
     }
@@ -300,4 +303,5 @@ dependencies {
     "legacyCompileOnly"("de.robv.android.xposed:api:82")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }

@@ -40,9 +40,7 @@ class TranslationEngine(
         data object Unknown : ResLookup()
     }
 
-    private val perAssetsCache = Collections.synchronizedMap(
-        WeakHashMap<AssetManager, ConcurrentHashMap<Int, ResLookup>>()
-    )
+    private val perAssetsCache = WeakHashMap<AssetManager, ConcurrentHashMap<Int, ResLookup>>()
     private val loggedMissing = Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
 
     companion object {
@@ -229,7 +227,7 @@ class TranslationEngine(
             ResLookup.Unknown
         }
 
-        if (map.size < MAX_CACHE_PER_ASSETS) {
+        if (resolved !is ResLookup.Unknown && map.size < MAX_CACHE_PER_ASSETS) {
             map[resId] = resolved
         }
         return resolved

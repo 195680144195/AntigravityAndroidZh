@@ -148,8 +148,8 @@ def load_arsc_from_package(path: Path):
                 for tname, k, loc, _ in all_base:
                     if is_zh_cn_locale(loc):
                         zh_keys.add((tname, k))
-            if 'split_config.zh.apk' in names:
-                with zipfile.ZipFile(z.open('split_config.zh.apk')) as zz:
+            for zh_split in [n for n in names if re.match(r'^split_config\.zh([_-].+)?\.apk$', n)]:
+                with zipfile.ZipFile(z.open(zh_split)) as zz:
                     for tname, k, loc, _ in parse_arsc(zz.read('resources.arsc')):
                         if is_zh_cn_locale(loc):
                             zh_keys.add((tname, k))

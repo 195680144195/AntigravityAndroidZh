@@ -111,27 +111,73 @@ jobs:
           "${BUILD_TOOLS}/apksigner" verify --verbose "${MODERN_APK}"
           "${BUILD_TOOLS}/aapt2" dump badging "${MODERN_APK}" | head -n 15
           python3 -c "
-          import zipfile, sys
+          import zipfile, struct
+          def dex_classes(b):
+              sc, so = struct.unpack_from('<II', b, 56)
+              tc, to = struct.unpack_from('<II', b, 64)
+              cc, co = struct.unpack_from('<II', b, 96)
+              def uleb(buf, p):
+                  r = s = 0
+                  while True:
+                      x = buf[p]; p += 1
+                      r |= (x & 0x7f) << s
+                      if not (x & 0x80): return r, p
+                      s += 7
+              strs = []
+              for i in range(sc):
+                  off = struct.unpack_from('<I', b, so + i*4)[0]
+                  _, p = uleb(b, off)
+                  strs.append(b[p:b.index(0, p)].decode('utf-8', 'replace'))
+              types = [strs[struct.unpack_from('<I', b, to + i*4)[0]] for i in range(tc)]
+              return set(types[struct.unpack_from('<I', b, co + i*32)[0]] for i in range(cc))
           with zipfile.ZipFile('${MODERN_APK}') as z:
               names = set(z.namelist())
               required = {'META-INF/xposed/module.prop', 'META-INF/xposed/java_init.list', 'META-INF/xposed/scope.list'}
               missing = required - names
               assert not missing, f'Missing modern xposed descriptors: {missing}'
               assert 'assets/xposed_init' not in names, 'Modern APK must not contain legacy assets/xposed_init'
-              print('Modern java_init.list:', z.read('META-INF/xposed/java_init.list').decode().strip())
+              entry = z.read('META-INF/xposed/java_init.list').decode().strip()
+              classes = dex_classes(z.read('classes.dex'))
+              desc = 'L' + entry.replace('.', '/') + ';'
+              assert desc in classes, f'Modern entry {desc} missing from classes.dex'
+              assert 'Lio/github/libxposed/service/XposedProvider;' in classes, 'XposedProvider missing from Modern DEX'
+              print('Modern java_init.list:', entry, '(verified in DEX)')
               print('Modern module.prop:\n' + z.read('META-INF/xposed/module.prop').decode().strip())
           "
 
-          echo "=== Verify Legacy APK (API 82/93) ==="
+          echo "=== Verify Legacy APK (API 93) ==="
           "${BUILD_TOOLS}/apksigner" verify --verbose "${LEGACY_APK}"
           "${BUILD_TOOLS}/aapt2" dump badging "${LEGACY_APK}" | head -n 15
           python3 -c "
-          import zipfile
+          import zipfile, struct
+          def dex_classes(b):
+              sc, so = struct.unpack_from('<II', b, 56)
+              tc, to = struct.unpack_from('<II', b, 64)
+              cc, co = struct.unpack_from('<II', b, 96)
+              def uleb(buf, p):
+                  r = s = 0
+                  while True:
+                      x = buf[p]; p += 1
+                      r |= (x & 0x7f) << s
+                      if not (x & 0x80): return r, p
+                      s += 7
+              strs = []
+              for i in range(sc):
+                  off = struct.unpack_from('<I', b, so + i*4)[0]
+                  _, p = uleb(b, off)
+                  strs.append(b[p:b.index(0, p)].decode('utf-8', 'replace'))
+              types = [strs[struct.unpack_from('<I', b, to + i*4)[0]] for i in range(tc)]
+              return set(types[struct.unpack_from('<I', b, co + i*32)[0]] for i in range(cc))
           with zipfile.ZipFile('${LEGACY_APK}') as z:
               names = set(z.namelist())
               assert 'assets/xposed_init' in names, 'Legacy APK missing assets/xposed_init'
               assert not any(n.startswith('META-INF/xposed/') for n in names), 'Legacy APK must not contain META-INF/xposed/'
-              print('Legacy xposed_init:', z.read('assets/xposed_init').decode().strip())
+              entry = z.read('assets/xposed_init').decode().strip()
+              classes = dex_classes(z.read('classes.dex'))
+              desc = 'L' + entry.replace('.', '/') + ';'
+              assert desc in classes, f'Legacy entry {desc} missing from classes.dex'
+              assert 'Lio/github/libxposed/service/XposedProvider;' not in classes, 'XposedProvider must not exist in Legacy DEX'
+              print('Legacy xposed_init:', entry, '(verified in DEX)')
           "
 
       - name: Stage dual release artifacts
@@ -154,21 +200,26 @@ jobs:
           if-no-files-found: error
 
       - name: Publish GitHub Release (Modern + Legacy)
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
+        if: (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))) || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEYSTORE_PATH: ${{ steps.sign.outputs.keystore_path }}
           RELEASE_TAG: ${{ steps.meta.outputs.tag }}
           STR_CNT: ${{ steps.meta.outputs.strings_count }}
           PLR_CNT: ${{ steps.meta.outputs.plurals_count }}
           SRC_VER: ${{ steps.meta.outputs.source_version }}
         run: |
           set -euo pipefail
+          if [ -z "${KEYSTORE_PATH}" ]; then
+            echo "ERROR: Refusing to publish Release without release signing keystore secret." >&2
+            exit 1
+          fi
           {
             echo "安卓反重力（Google Antigravity Android）LSPosed 简体中文汉化模块（作者：\`msls1441\`，协议：GNU GPL v3.0）。"
             echo ""
             echo "### 安装包说明（二选一，包名相同）"
             echo "- **\`AntigravityAndroidZh-${RELEASE_TAG}.apk\`（普通版 / 推荐）**：采用最新 **libxposed Modern API 101 / 102**，彻底消除 LSPosed 旧接口废弃警告，支持 \`RemotePreferences\` 实时配置同步、自动静态作用域与 API 102 无重启热重载。"
-            echo "- **\`AntigravityAndroidZh-${RELEASE_TAG}-legacy.apk\`（Legacy 兼容版）**：采用传统 Xposed API 82 / 93，适用于旧版 LSPosed、EdXposed 或 LSPatch。"
+            echo "- **\`AntigravityAndroidZh-${RELEASE_TAG}-legacy.apk\`（Legacy 兼容版）**：采用传统 Xposed API 93（New XSharedPreferences），适用于旧版 LSPosed、EdXposed 或 LSPatch。"
             echo ""
             echo "### 词库与兼容特性"
             echo "- 内置词库：${STR_CNT} 条字符串 + ${PLR_CNT} 条复数翻译（适配基线版本：\`${SRC_VER}\`）"

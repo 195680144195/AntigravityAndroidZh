@@ -7,7 +7,7 @@
 
 每次发布均同时提供两个版本：
 - **普通版（`AntigravityAndroidZh-v*.apk`，推荐）**：基于最新 **libxposed Modern API 101 / 102**，无任何旧接口废弃警告，支持 `RemotePreferences` 实时配置同步、API 102 无重启热重载（`autoHotReload`）与自动静态作用域。
-- **Legacy 兼容版（`AntigravityAndroidZh-v*-legacy.apk`）**：基于传统 **Xposed API 82 / 93** + `XSharedPreferences`，适用于旧版 LSPosed、EdXposed 或 LSPatch 环境。
+- **Legacy 兼容版（`AntigravityAndroidZh-v*-legacy.apk`）**：基于传统 **Xposed API 93** + `XSharedPreferences`，适用于旧版 LSPosed、EdXposed 或 LSPatch 环境。
 
 ## 核心特性与防失效设计
 

@@ -72,6 +72,20 @@ class FormatGuardTest {
     }
 
     @Test
+    fun dateTimeSpecifiersAndStandaloneIcuVarsWork() {
+        // Valid Java date/time specifiers (%tH, %1$tY, etc.)
+        assertTrue(FormatGuard.isCompatible("Updated at %1\$tH:%1\$tM", "更新于 %1\$tH:%1\$tM"))
+        assertTrue(FormatGuard.isCompatible("Date: %tY-%tm-%td", "日期：%tY-%tm-%td"))
+        // Invalid date/time conversion %1$tQ must be rejected
+        assertFalse(FormatGuard.isCompatible("Updated at %1\$tH", "更新于 %1\$tQ"))
+
+        // Standalone ICU named placeholders ({name}) without plural/select block
+        assertTrue(FormatGuard.isCompatible("Hello {name}", "你好 {name}"))
+        assertFalse(FormatGuard.isCompatible("Hello {name}", "你好 {other_var}"))
+        assertFalse(FormatGuard.isCompatible("Hello {name}", "你好 {name"))
+    }
+
+    @Test
     fun htmlAnchorTagCompatibilityWorks() {
         val en = "Read <a href=https://antigravity.google/terms>Terms</a> and <a href=https://policies.google.com/privacy>Privacy</a>."
         val goodZh = "请阅读<a href=https://antigravity.google/terms>服务条款</a>和<a href=https://policies.google.com/privacy>隐私权政策</a>。"

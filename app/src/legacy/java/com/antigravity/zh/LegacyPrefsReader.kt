@@ -6,11 +6,12 @@
  */
 package com.antigravity.zh
 
+import android.os.SystemClock
 import de.robv.android.xposed.XSharedPreferences
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * Legacy XSharedPreferences reader with throttled thread-safe reload and graceful fallback.
+ * Legacy XSharedPreferences reader with monotonic-clock throttled reload and graceful fallback.
  */
 object LegacyPrefsReader {
 
@@ -30,7 +31,7 @@ object LegacyPrefsReader {
             val prefs = XSharedPreferences(BuildConfig.APPLICATION_ID, ModuleConfig.PREFS_NAME)
             xPrefs = prefs
             cachedConfig = ModuleConfig.fromSharedPreferences(prefs)
-            lastReloadCheckMs.set(System.currentTimeMillis())
+            lastReloadCheckMs.set(SystemClock.elapsedRealtime())
         } catch (_: Throwable) {
             cachedConfig = ModuleConfig.Config()
         }
@@ -38,7 +39,7 @@ object LegacyPrefsReader {
 
     fun get(): ModuleConfig.Config {
         val prefs = xPrefs ?: return cachedConfig
-        val now = System.currentTimeMillis()
+        val now = SystemClock.elapsedRealtime()
         val prev = lastReloadCheckMs.get()
         if (now - prev > RELOAD_INTERVAL_MS && lastReloadCheckMs.compareAndSet(prev, now)) {
             synchronized(reloadLock) {

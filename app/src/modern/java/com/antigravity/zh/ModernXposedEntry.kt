@@ -16,6 +16,7 @@ import io.github.libxposed.api.XposedInterface
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface
 import java.lang.reflect.Method
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Modern libxposed (API 101 / 102) entry point for AntigravityAndroidZh.
@@ -31,6 +32,7 @@ class ModernXposedEntry : XposedModule() {
     companion object {
         private const val TAG = "AntigravityAndroidZh"
         private const val TARGET_PACKAGE = GeneratedZhDict.TARGET_PACKAGE
+        private const val MAX_ERROR_LOGS = 16
 
         private const val HOOK_RES_GET_TEXT_1 = "res_getText_1"
         private const val HOOK_RES_GET_TEXT_2 = "res_getText_2"
@@ -41,9 +43,15 @@ class ModernXposedEntry : XposedModule() {
         private const val HOOK_TA_GET_STRING = "ta_getString"
     }
 
+    private class ThreadHookState {
+        var inHookDepth: Int = 0
+        var delegatingDepth: Int = 0
+        var lastTranslated: String? = null
+    }
+
     private val lock = Any()
-    private val inHook: ThreadLocal<Boolean> = ThreadLocal.withInitial { false }
-    private val lastTranslatedText: ThreadLocal<String?> = ThreadLocal()
+    private val threadState = ThreadLocal<ThreadHookState>()
+    private val errorLogCount = AtomicInteger(0)
 
     @Volatile
     private var hooksInstalled = false
@@ -82,26 +90,39 @@ class ModernXposedEntry : XposedModule() {
 
     override fun onHotReloading(param: XposedModuleInterface.HotReloadingParam): Boolean {
         synchronized(lock) {
+            // Pass classloader-neutral Boolean state so the new generation knows whether hooks were active
+            param.setSavedInstanceState(hooksInstalled)
             try {
                 remotePrefs?.unregisterOnSharedPreferenceChangeListener(prefListener)
             } catch (_: Throwable) {
             }
             remotePrefs = null
-            inHook.remove()
-            lastTranslatedText.remove()
+            threadState.remove()
         }
         return true
     }
 
     override fun onHotReloaded(param: XposedModuleInterface.HotReloadedParam) {
         synchronized(lock) {
+            if (param.isSystemServer) {
+                param.oldHookHandles.forEach { runCatching { it.unhook() } }
+                return
+            }
+            val wasActive = (param.savedInstanceState as? Boolean) == true || param.oldHookHandles.isNotEmpty()
+            val proc = param.processName
+            val matchesTarget = proc == TARGET_PACKAGE || proc.startsWith("$TARGET_PACKAGE:")
+            if (!wasActive && !matchesTarget) {
+                param.oldHookHandles.forEach { runCatching { it.unhook() } }
+                return
+            }
+
             initRuntime()
             installAllHooks(existingHandles = param.oldHookHandles)
             hooksInstalled = true
             log(
                 Log.INFO,
                 TAG,
-                "Hot-reloaded (API $apiVersion) in ${param.processName}: " +
+                "Hot-reloaded (API $apiVersion) in $proc: " +
                     "${GeneratedZhDict.STRINGS_COUNT} strings, ${GeneratedZhDict.PLURALS_COUNT} plurals"
             )
         }
@@ -115,15 +136,19 @@ class ModernXposedEntry : XposedModule() {
     private fun initRemotePrefs() {
         try {
             if ((frameworkProperties and XposedInterface.PROP_CAP_REMOTE) == 0L) {
+                remotePrefs = null
                 currentConfig = ModuleConfig.Config()
                 return
             }
             val prefs = getRemotePreferences(ModuleConfig.PREFS_NAME)
+            // Register listener BEFORE initial read so concurrent updates are never missed
+            prefs.registerOnSharedPreferenceChangeListener(prefListener)
             remotePrefs = prefs
             currentConfig = ModuleConfig.fromSharedPreferences(prefs)
-            prefs.registerOnSharedPreferenceChangeListener(prefListener)
-        } catch (_: Throwable) {
+        } catch (t: Throwable) {
+            remotePrefs = null
             currentConfig = ModuleConfig.Config()
+            log(Log.WARN, TAG, "Failed to initialize RemotePreferences; using defaults", t)
         }
     }
 
@@ -245,14 +270,60 @@ class ModernXposedEntry : XposedModule() {
         }
     }
 
+    private fun obtainState(): ThreadHookState {
+        var st = threadState.get()
+        if (st == null) {
+            st = ThreadHookState()
+            threadState.set(st)
+        }
+        return st
+    }
+
+    private fun cleanupStateIfIdle(st: ThreadHookState) {
+        if (st.inHookDepth <= 0 && st.delegatingDepth <= 0) {
+            st.lastTranslated = null
+            threadState.remove()
+        }
+    }
+
+    private fun logHookErrorThrottled(context: String, e: Exception) {
+        if (errorLogCount.incrementAndGet() <= MAX_ERROR_LOGS) {
+            log(Log.WARN, TAG, "Hook error in $context", e)
+        }
+    }
+
     private fun makeResourceHooker(
         isPlural: Boolean,
         hasDefaultArg: Boolean,
         isDelegatingStringWrapper: Boolean
     ): XposedInterface.Hooker = XposedInterface.Hooker { chain ->
-        val originalResult = chain.proceed()
-        if (inHook.get() == true) return@Hooker originalResult
-        inHook.set(true)
+        val originalResult: Any? = if (isDelegatingStringWrapper) {
+            val st = obtainState()
+            st.delegatingDepth++
+            st.lastTranslated = null
+            try {
+                chain.proceed()
+            } catch (t: Throwable) {
+                st.delegatingDepth--
+                if (st.delegatingDepth <= 0) {
+                    st.lastTranslated = null
+                }
+                cleanupStateIfIdle(st)
+                throw t
+            }.also {
+                st.delegatingDepth--
+            }
+        } else {
+            chain.proceed()
+        }
+
+        val st = obtainState()
+        if (st.inHookDepth > 0) {
+            cleanupStateIfIdle(st)
+            return@Hooker originalResult
+        }
+
+        st.inHookDepth++
         try {
             val eng = engine ?: return@Hooker originalResult
             val res = chain.thisObject as? Resources ?: return@Hooker originalResult
@@ -260,9 +331,9 @@ class ModernXposedEntry : XposedModule() {
             val result = originalResult as? CharSequence ?: return@Hooker originalResult
 
             if (isDelegatingStringWrapper) {
-                val last = lastTranslatedText.get()
+                val last = st.lastTranslated
+                st.lastTranslated = null
                 if (last != null && last === result) {
-                    lastTranslatedText.set(null)
                     return@Hooker originalResult
                 }
             }
@@ -284,23 +355,33 @@ class ModernXposedEntry : XposedModule() {
                 config = currentConfig
             )
             if (translated != null) {
-                if (!isDelegatingStringWrapper) {
-                    lastTranslatedText.set(translated)
+                if (!isDelegatingStringWrapper && st.delegatingDepth > 0) {
+                    st.lastTranslated = translated
                 }
                 return@Hooker translated
             }
             originalResult
-        } catch (_: Throwable) {
+        } catch (e: Exception) {
+            logHookErrorThrottled("Resources", e)
             originalResult
         } finally {
-            inHook.set(false)
+            st.inHookDepth--
+            if (isDelegatingStringWrapper && st.delegatingDepth <= 0) {
+                st.lastTranslated = null
+            }
+            cleanupStateIfIdle(st)
         }
     }
 
     private fun makeTypedArrayHooker(): XposedInterface.Hooker = XposedInterface.Hooker { chain ->
         val originalResult = chain.proceed()
-        if (inHook.get() == true) return@Hooker originalResult
-        inHook.set(true)
+        val st = obtainState()
+        if (st.inHookDepth > 0) {
+            cleanupStateIfIdle(st)
+            return@Hooker originalResult
+        }
+
+        st.inHookDepth++
         try {
             val eng = engine ?: return@Hooker originalResult
             val ta = chain.thisObject as? TypedArray ?: return@Hooker originalResult
@@ -311,7 +392,7 @@ class ModernXposedEntry : XposedModule() {
 
             val resId = try {
                 ta.getResourceId(index, 0)
-            } catch (_: Throwable) {
+            } catch (_: Exception) {
                 0
             }
             if (resId == 0) return@Hooker originalResult
@@ -324,10 +405,12 @@ class ModernXposedEntry : XposedModule() {
                 config = currentConfig
             )
             translated ?: originalResult
-        } catch (_: Throwable) {
+        } catch (e: Exception) {
+            logHookErrorThrottled("TypedArray", e)
             originalResult
         } finally {
-            inHook.set(false)
+            st.inHookDepth--
+            cleanupStateIfIdle(st)
         }
     }
 
@@ -335,7 +418,7 @@ class ModernXposedEntry : XposedModule() {
         if (cs !is Spanned) return false
         return try {
             cs.getSpans(0, cs.length, Annotation::class.java).isNotEmpty()
-        } catch (_: Throwable) {
+        } catch (_: Exception) {
             false
         }
     }

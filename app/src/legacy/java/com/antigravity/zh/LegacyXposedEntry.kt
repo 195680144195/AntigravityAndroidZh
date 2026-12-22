@@ -18,9 +18,15 @@ import de.robv.android.xposed.XposedHelpers
 import de.robv.android.xposed.callbacks.XC_LoadPackage
 
 /**
- * Legacy Xposed (API 82 / 93) entry point for older LSPosed, EdXposed, and LSPatch environments.
+ * Legacy Xposed (API 93) entry point for older LSPosed, EdXposed, and LSPatch environments.
  */
 class LegacyXposedEntry : IXposedHookLoadPackage {
+
+    private class ThreadHookState {
+        var inHookDepth: Int = 0
+        var delegatingDepth: Int = 0
+        var lastTranslated: String? = null
+    }
 
     companion object {
         private const val TAG = "[AntigravityAndroidZh-Legacy]"
@@ -29,8 +35,7 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
         @Volatile
         private var hooksInstalled = false
 
-        private val inHook: ThreadLocal<Boolean> = ThreadLocal.withInitial { false }
-        private val lastTranslatedText: ThreadLocal<String?> = ThreadLocal()
+        private val threadState = ThreadLocal<ThreadHookState>()
 
         @Volatile
         private var engine: TranslationEngine? = null
@@ -88,41 +93,76 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
     private fun installResourceHooks() {
         val resClass = Resources::class.java
 
-        safeHook(resClass, "getText", Int::class.javaPrimitiveType!!) { param ->
-            handleResourceResult(param, isPlural = false, defaultValue = null, isDelegatingStringWrapper = false)
+        safeHook(resClass, "getText", Int::class.javaPrimitiveType!!, isDelegatingWrapper = false) { param, st ->
+            handleResourceResult(param, st, isPlural = false, defaultValue = null, isDelegatingWrapper = false)
         }
 
-        safeHook(resClass, "getText", Int::class.javaPrimitiveType!!, CharSequence::class.java) { param ->
+        safeHook(
+            resClass,
+            "getText",
+            Int::class.javaPrimitiveType!!,
+            CharSequence::class.java,
+            isDelegatingWrapper = false
+        ) { param, st ->
             handleResourceResult(
                 param,
+                st,
                 isPlural = false,
                 defaultValue = param.args[1] as? CharSequence,
-                isDelegatingStringWrapper = false
+                isDelegatingWrapper = false
             )
         }
 
-        safeHook(resClass, "getString", Int::class.javaPrimitiveType!!) { param ->
-            handleResourceResult(param, isPlural = false, defaultValue = null, isDelegatingStringWrapper = true)
+        safeHook(resClass, "getString", Int::class.javaPrimitiveType!!, isDelegatingWrapper = true) { param, st ->
+            handleResourceResult(param, st, isPlural = false, defaultValue = null, isDelegatingWrapper = true)
         }
 
-        safeHook(resClass, "getQuantityText", Int::class.javaPrimitiveType!!, Int::class.javaPrimitiveType!!) { param ->
-            handleResourceResult(param, isPlural = true, defaultValue = null, isDelegatingStringWrapper = false)
+        safeHook(
+            resClass,
+            "getQuantityText",
+            Int::class.javaPrimitiveType!!,
+            Int::class.javaPrimitiveType!!,
+            isDelegatingWrapper = false
+        ) { param, st ->
+            handleResourceResult(param, st, isPlural = true, defaultValue = null, isDelegatingWrapper = false)
         }
 
-        safeHook(resClass, "getQuantityString", Int::class.javaPrimitiveType!!, Int::class.javaPrimitiveType!!) { param ->
-            handleResourceResult(param, isPlural = true, defaultValue = null, isDelegatingStringWrapper = true)
+        safeHook(
+            resClass,
+            "getQuantityString",
+            Int::class.javaPrimitiveType!!,
+            Int::class.javaPrimitiveType!!,
+            isDelegatingWrapper = true
+        ) { param, st ->
+            handleResourceResult(param, st, isPlural = true, defaultValue = null, isDelegatingWrapper = true)
         }
     }
 
     private fun installTypedArrayHooks() {
         val taClass = TypedArray::class.java
 
-        safeHook(taClass, "getText", Int::class.javaPrimitiveType!!) { param ->
+        safeHook(taClass, "getText", Int::class.javaPrimitiveType!!, isDelegatingWrapper = false) { param, _ ->
             handleTypedArrayResult(param)
         }
 
-        safeHook(taClass, "getString", Int::class.javaPrimitiveType!!) { param ->
+        safeHook(taClass, "getString", Int::class.javaPrimitiveType!!, isDelegatingWrapper = false) { param, _ ->
             handleTypedArrayResult(param)
+        }
+    }
+
+    private fun obtainState(): ThreadHookState {
+        var st = threadState.get()
+        if (st == null) {
+            st = ThreadHookState()
+            threadState.set(st)
+        }
+        return st
+    }
+
+    private fun cleanupStateIfIdle(st: ThreadHookState) {
+        if (st.inHookDepth <= 0 && st.delegatingDepth <= 0) {
+            st.lastTranslated = null
+            threadState.remove()
         }
     }
 
@@ -130,7 +170,8 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
         clazz: Class<*>,
         methodName: String,
         vararg paramTypes: Any,
-        afterAction: (XC_MethodHook.MethodHookParam) -> Unit
+        isDelegatingWrapper: Boolean,
+        afterAction: (XC_MethodHook.MethodHookParam, ThreadHookState) -> Unit
     ) {
         try {
             val args = Array<Any>(paramTypes.size + 1) { i ->
@@ -138,14 +179,40 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
                     paramTypes[i]
                 } else {
                     object : XC_MethodHook() {
+                        override fun beforeHookedMethod(param: MethodHookParam) {
+                            if (isDelegatingWrapper) {
+                                val st = obtainState()
+                                st.delegatingDepth++
+                                st.lastTranslated = null
+                            }
+                        }
+
                         override fun afterHookedMethod(param: MethodHookParam) {
-                            if (inHook.get() == true) return
-                            inHook.set(true)
+                            val st = obtainState()
+                            if (isDelegatingWrapper) {
+                                st.delegatingDepth--
+                            }
+                            if (param.hasThrowable()) {
+                                if (isDelegatingWrapper && st.delegatingDepth <= 0) {
+                                    st.lastTranslated = null
+                                }
+                                cleanupStateIfIdle(st)
+                                return
+                            }
+                            if (st.inHookDepth > 0) {
+                                cleanupStateIfIdle(st)
+                                return
+                            }
+                            st.inHookDepth++
                             try {
-                                afterAction(param)
-                            } catch (_: Throwable) {
+                                afterAction(param, st)
+                            } catch (_: Exception) {
                             } finally {
-                                inHook.set(false)
+                                st.inHookDepth--
+                                if (isDelegatingWrapper && st.delegatingDepth <= 0) {
+                                    st.lastTranslated = null
+                                }
+                                cleanupStateIfIdle(st)
                             }
                         }
                     }
@@ -159,21 +226,20 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
 
     private fun handleResourceResult(
         param: XC_MethodHook.MethodHookParam,
+        st: ThreadHookState,
         isPlural: Boolean,
         defaultValue: CharSequence?,
-        isDelegatingStringWrapper: Boolean
+        isDelegatingWrapper: Boolean
     ) {
         val eng = engine ?: return
         val res = param.thisObject as? Resources ?: return
         val resId = (param.args.firstOrNull() as? Int) ?: return
         val result = param.result as? CharSequence ?: return
 
-        if (isDelegatingStringWrapper) {
-            val last = lastTranslatedText.get()
-            if (last != null && last === result) {
-                lastTranslatedText.set(null)
-                return
-            }
+        if (isDelegatingWrapper) {
+            val last = st.lastTranslated
+            st.lastTranslated = null
+            if (last != null && last === result) return
         }
 
         if (defaultValue != null && result === defaultValue) return
@@ -188,8 +254,8 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
         )
         if (translated != null) {
             param.result = translated
-            if (!isDelegatingStringWrapper) {
-                lastTranslatedText.set(translated)
+            if (!isDelegatingWrapper && st.delegatingDepth > 0) {
+                st.lastTranslated = translated
             }
         }
     }
@@ -204,7 +270,7 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
 
         val resId = try {
             ta.getResourceId(index, 0)
-        } catch (_: Throwable) {
+        } catch (_: Exception) {
             0
         }
         if (resId == 0) return
@@ -225,7 +291,7 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
         if (cs !is Spanned) return false
         return try {
             cs.getSpans(0, cs.length, Annotation::class.java).isNotEmpty()
-        } catch (_: Throwable) {
+        } catch (_: Exception) {
             false
         }
     }

@@ -8,7 +8,7 @@ from pathlib import Path
 PRINTF_RE = re.compile(
     r'%(?:(\d+)\$)?([-#+ 0,(]*)(\d*(?:\.\d+)?)([bBhHsScCdoxXeEfgGaAn%]|[tT][HIklMSLNpzZsQBbhAaCYyjmdeRTrDFc])'
 )
-ANY_PERCENT_RE = re.compile(r'%(?:(\d+)\$)?([-#+ 0,(]*)(\d*(?:\.\d+)?)([a-zA-Z%])?')
+ANY_PERCENT_RE = re.compile(r'%(?:(\d+)\$)?([-#+ 0,(]*)(\d*(?:\.\d+)?)([tT][a-zA-Z]|[a-zA-Z%])?')
 ICU_HEAD_RE = re.compile(r'\{([a-zA-Z_][a-zA-Z0-9_]*)\s*,\s*(plural|select|selectordinal)\s*,')
 ICU_VAR_RE = re.compile(r'\{([a-zA-Z_][a-zA-Z0-9_]*)\}')
 ICU_OTHER_RE = re.compile(r'\bother\s*\{')
@@ -123,19 +123,22 @@ def check_pair(label: str, en: str, zh: str, errors: list):
 
     en_heads = ICU_HEAD_RE.findall(en)
     zh_heads = ICU_HEAD_RE.findall(zh)
-    if en_heads or zh_heads:
+    en_vars = sorted(ICU_VAR_RE.findall(en))
+    zh_vars = sorted(ICU_VAR_RE.findall(zh))
+    if en_heads or zh_heads or en_vars or zh_vars:
         if en_heads != zh_heads:
             errors.append(f'ICU head mismatch in {label}: {en_heads} vs {zh_heads}')
+        if en_vars != zh_vars:
+            errors.append(f'ICU vars mismatch in {label}: {en_vars} vs {zh_vars}')
         if not valid_icu_quoting_and_braces(zh):
             errors.append(f'Invalid ICU quoting/braces in {label}: {zh!r}')
-        if sorted(ICU_VAR_RE.findall(en)) != sorted(ICU_VAR_RE.findall(zh)):
-            errors.append(f'ICU vars mismatch in {label}')
-        if en.count('#') != zh.count('#'):
-            errors.append(f'ICU # count mismatch in {label}')
-        if bool(ICU_EQ1_RE.search(en)) != bool(ICU_EQ1_RE.search(zh)):
-            errors.append(f'ICU =1 branch mismatch in {label}')
-        if bool(ICU_OTHER_RE.search(en)) != bool(ICU_OTHER_RE.search(zh)):
-            errors.append(f'ICU other branch mismatch in {label}')
+        if en_heads or zh_heads:
+            if en.count('#') != zh.count('#'):
+                errors.append(f'ICU # count mismatch in {label}')
+            if bool(ICU_EQ1_RE.search(en)) != bool(ICU_EQ1_RE.search(zh)):
+                errors.append(f'ICU =1 branch mismatch in {label}')
+            if bool(ICU_OTHER_RE.search(en)) != bool(ICU_OTHER_RE.search(zh)):
+                errors.append(f'ICU other branch mismatch in {label}')
 
     if HTML_A_RE.findall(en) != HTML_A_RE.findall(zh):
         errors.append(f'HTML <a> tag mismatch in {label}')
