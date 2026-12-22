@@ -1,3 +1,9 @@
+/*
+ * AntigravityAndroidZh - LSPosed Chinese localization module for Google Antigravity Android
+ * Copyright (C) 2026 1568 (https://github.com/195680144195)
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 package com.antigravity.zh
 
 import android.content.res.AssetManager

@@ -1,5 +1,7 @@
 # AntigravityAndroidZh — 安卓反重力 LSPosed 汉化模块
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
 专为 **安卓版 Google Antigravity（安卓反重力）** (`com.google.android.apps.antigravity`) 打造的 **LSPosed 简体中文汉化模块**，主打**高兼容性、零闪退与防 App 更新失效**。
 
 ## 核心特性与防失效设计
@@ -51,3 +53,13 @@ python3 scripts/validate_dict.py dict/zh_cn_dict.json
 ```
 
 推送至 GitHub 后，Actions 会自动完成词典校验、单元测试、APK 编译签名与 Release 发布。
+
+## 开源协议与署名要求
+
+本项目基于 **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)** 协议开源，具体要求详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)：
+
+- **必须开源（强 Copyleft）**：任何基于本项目的修改、二次开发、编译分发或衍生作品，**必须同样采用 GPL-3.0（或更新版本）协议公开完整源代码**，禁止闭源分发或集成至闭源软件。
+- **必须署名原作者**：任何引用、Fork、重新打包或二次创作，均**必须保留原有版权与协议声明，并在显眼位置署名原作者 `1568`**（[https://github.com/195680144195](https://github.com/195680144195)）及原仓库地址。
+- **修改须注明**：分发修改版本时，必须在显眼位置说明进行了哪些修改及修改日期。
+
+Copyright (C) 2026 **1568** ([https://github.com/195680144195](https://github.com/195680144195))

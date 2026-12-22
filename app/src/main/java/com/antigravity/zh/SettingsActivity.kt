@@ -1,3 +1,9 @@
+/*
+ * AntigravityAndroidZh - LSPosed Chinese localization module for Google Antigravity Android
+ * Copyright (C) 2026 1568 (https://github.com/195680144195)
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 package com.antigravity.zh
 
 import android.annotation.SuppressLint
@@ -281,6 +287,19 @@ class SettingsActivity : Activity() {
                             "2. 无需开启 LSPosed「资源钩子」，兼容 LSPosed / JingMatrix / LSPatch 与 Android 8–16。\n" +
                             "3. 按 AssetManager 独立缓存并校验包名与资源类型，防止跨包污染与非文本资源误替换。\n" +
                             "4. 优先按未混淆资源名匹配，未命中时自动回退至英文原文精确匹配，并内置运行时占位符安全守卫。"
+                    )
+                )
+            }
+        )
+
+        container.addView(spacer(12))
+        container.addView(
+            makeCard(0x0D808080, 0x22808080).apply {
+                addView(makeTitle("开源协议与作者"))
+                addView(
+                    makeSubtitle(
+                        "原作者：1568（github.com/195680144195/AntigravityAndroidZh）\n" +
+                            "协议：GNU GPL v3.0 — 任何修改与二次分发均须保持开源并保留原作者署名。"
                     )
                 )
             }
