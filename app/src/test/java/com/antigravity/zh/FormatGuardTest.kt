@@ -76,8 +76,8 @@ class FormatGuardTest {
         // Valid Java date/time specifiers (%tH, %1$tY, etc.)
         assertTrue(FormatGuard.isCompatible("Updated at %1\$tH:%1\$tM", "更新于 %1\$tH:%1\$tM"))
         assertTrue(FormatGuard.isCompatible("Date: %tY-%tm-%td", "日期：%tY-%tm-%td"))
-        // Invalid date/time conversion %1$tQ must be rejected
-        assertFalse(FormatGuard.isCompatible("Updated at %1\$tH", "更新于 %1\$tQ"))
+        // Invalid date/time conversion %1$tW must be rejected (%tQ is valid epoch millis in Java Formatter)
+        assertFalse(FormatGuard.isCompatible("Updated at %1\$tH", "更新于 %1\$tW"))
 
         // Standalone ICU named placeholders ({name}) without plural/select block
         assertTrue(FormatGuard.isCompatible("Hello {name}", "你好 {name}"))
