@@ -56,7 +56,7 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Install Android SDK 37 & Build Tools 37.0.0
+      - name: Install Android SDK 37.2 & Build Tools 37.0.0
         run: |
           set -euo pipefail
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
@@ -66,7 +66,9 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platform-tools"
           "$SDKMANAGER" "build-tools;37.0.0" || "$SDKMANAGER" --channel=3 "build-tools;37.0.0"
-          "$SDKMANAGER" "platforms;android-37" || "$SDKMANAGER" --channel=3 "platforms;android-37"
+          if ! "$SDKMANAGER" "platforms;android-37.2"; then
+            "$SDKMANAGER" --channel=3 "platforms;android-37.2"
+          fi
 
       - name: Prepare signing keystore
         id: sign
@@ -84,10 +86,10 @@ jobs:
             echo "No signing secret present (e.g. fork PR); falling back to debug signing."
           fi
 
-      - name: Set up Gradle 9.5.1
+      - name: Set up Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.5.1
+          gradle-version: 9.6.0
 
       - name: Run unit tests & build Modern + Legacy Release APKs
         env:
