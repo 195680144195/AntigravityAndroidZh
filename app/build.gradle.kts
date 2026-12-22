@@ -1,44 +1,29 @@
 import groovy.json.JsonSlurper
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
 import java.io.File
 
 plugins {
     id("com.android.application")
 }
 
-val runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-val appVersionName = System.getenv("APP_VERSION")?.takeIf { it.isNotBlank() }
-    ?: project.property("appVersion").toString()
+abstract class GenerateZhDictTask : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val dictFile: RegularFileProperty
 
-val generatedDictDir = layout.buildDirectory.dir("generated/source/zhDict/java")
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
 
-fun escapeJava(input: String): String {
-    val sb = StringBuilder(input.length + 16)
-    for (ch in input) {
-        when (ch) {
-            '\\' -> sb.append("\\\\")
-            '"' -> sb.append("\\\"")
-            '\n' -> sb.append("\\n")
-            '\r' -> sb.append("\\r")
-            '\t' -> sb.append("\\t")
-            else -> {
-                if (ch.code < 0x20) {
-                    sb.append(String.format("\\u%04x", ch.code))
-                } else {
-                    sb.append(ch)
-                }
-            }
-        }
-    }
-    return sb.toString()
-}
-
-val generateZhDict by tasks.registering {
-    val inputFile = rootProject.file("dict/zh_cn_dict.json")
-    val outputDir = generatedDictDir
-    inputs.file(inputFile)
-    outputs.dir(outputDir)
-
-    doLast {
+    @TaskAction
+    fun generate() {
+        val inputFile = dictFile.get().asFile
         @Suppress("UNCHECKED_CAST")
         val root = JsonSlurper().parse(inputFile, "UTF-8") as Map<String, Any>
         @Suppress("UNCHECKED_CAST")
@@ -105,7 +90,7 @@ val generateZhDict by tasks.registering {
         sb.appendLine("import java.util.HashMap;")
         sb.appendLine("import java.util.Map;")
         sb.appendLine()
-        sb.appendLine("/** Auto-generated from dict/zh_cn_dict.json by Gradle task generateZhDict. */")
+        sb.appendLine("/** Auto-generated from dict/zh_cn_dict.json by GenerateZhDictTask. */")
         sb.appendLine("public final class GeneratedZhDict {")
         sb.appendLine("    public static final String TARGET_PACKAGE = \"${escapeJava(meta["targetPackage"].toString())}\";")
         sb.appendLine("    public static final String SOURCE_VERSION = \"${escapeJava(meta["sourceVersion"].toString())}\";")
@@ -170,7 +155,32 @@ val generateZhDict by tasks.registering {
         sb.appendLine("}")
         outFile.writeText(sb.toString(), Charsets.UTF_8)
     }
+
+    private fun escapeJava(input: String): String {
+        val sb = StringBuilder(input.length + 16)
+        for (ch in input) {
+            when (ch) {
+                '\\' -> sb.append("\\\\")
+                '"' -> sb.append("\\\"")
+                '\n' -> sb.append("\\n")
+                '\r' -> sb.append("\\r")
+                '\t' -> sb.append("\\t")
+                else -> {
+                    if (ch.code < 0x20) {
+                        sb.append(String.format("\\u%04x", ch.code))
+                    } else {
+                        sb.append(ch)
+                    }
+                }
+            }
+        }
+        return sb.toString()
+    }
 }
+
+val runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val appVersionName = System.getenv("APP_VERSION")?.takeIf { it.isNotBlank() }
+    ?: project.property("appVersion").toString()
 
 val releaseKeystoreFile = System.getenv("RELEASE_KEYSTORE_PATH")
     ?.takeIf { it.isNotBlank() }
@@ -214,8 +224,6 @@ android {
             proguardFile("src/legacy/proguard-rules.pro")
         }
     }
-
-    sourceSets["main"].java.srcDir(generatedDictDir)
 
     signingConfigs {
         if (hasReleaseSigning) {
@@ -272,11 +280,16 @@ android {
     }
 }
 
-tasks.configureEach {
-    if (name == "preBuild" ||
-        (name.startsWith("compile") && (name.endsWith("Kotlin") || name.endsWith("JavaWithJavac")))
-    ) {
-        dependsOn(generateZhDict)
+androidComponents {
+    onVariants { variant ->
+        val taskName = "generate${variant.name.replaceFirstChar { it.uppercase() }}ZhDict"
+        val taskProvider = tasks.register<GenerateZhDictTask>(taskName) {
+            dictFile.set(rootProject.layout.projectDirectory.file("dict/zh_cn_dict.json"))
+        }
+        variant.sources.java?.addGeneratedSourceDirectory(
+            taskProvider,
+            GenerateZhDictTask::outputDir
+        )
     }
 }
 
