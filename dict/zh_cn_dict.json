@@ -1,0 +1,6085 @@
+{
+  "meta": {
+    "targetPackage": "com.google.android.apps.antigravity",
+    "sourceVersion": "2026.12.18.1048586977",
+    "locale": "zh-CN",
+    "stringsCount": 1490,
+    "pluralsCount": 16
+  },
+  "strings": {
+    "account_menu_ineligible_account_message": {
+      "en": "This account isn't enabled for Antigravity.",
+      "zh": "此账号尚未启用 Antigravity。"
+    },
+    "account_menu_ineligible_corp_only_account_message": {
+      "en": "@google.com corporate account required.",
+      "zh": "需要使用 @google.com 企业账号。"
+    },
+    "account_menu_sign_out": {
+      "en": "Sign out",
+      "zh": "退出登录"
+    },
+    "agent_embed_asleep": {
+      "en": "This cloud workspace is asleep.",
+      "zh": "此云端工作区已休眠。"
+    },
+    "agent_embed_clipped": {
+      "en": "Clipped · Tap to expand",
+      "zh": "已折叠 · 点按展开"
+    },
+    "agent_embed_copy_image": {
+      "en": "Copy image",
+      "zh": "复制图片"
+    },
+    "agent_embed_expand": {
+      "en": "Expand",
+      "zh": "展开"
+    },
+    "agent_embed_failed": {
+      "en": "Couldn't load this widget.",
+      "zh": "无法加载此组件。"
+    },
+    "agent_embed_invalid": {
+      "en": "This widget can't be displayed.",
+      "zh": "无法显示此组件。"
+    },
+    "agent_embed_loading": {
+      "en": "Loading widget",
+      "zh": "正在加载组件"
+    },
+    "agent_embed_more_actions": {
+      "en": "More options",
+      "zh": "更多选项"
+    },
+    "agent_embed_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "agent_embed_server_unreachable": {
+      "en": "Couldn't reach the server.",
+      "zh": "无法连接到服务器。"
+    },
+    "agent_embed_share_image": {
+      "en": "Share image",
+      "zh": "分享图片"
+    },
+    "agent_embed_tap_to_reload": {
+      "en": "Tap to reload",
+      "zh": "点按重新加载"
+    },
+    "agent_embed_view_source": {
+      "en": "View source",
+      "zh": "查看源代码"
+    },
+    "agent_embed_wake_and_load": {
+      "en": "Wake & Load",
+      "zh": "唤醒并加载"
+    },
+    "agents_channel_group_name": {
+      "en": "Agents",
+      "zh": "智能体"
+    },
+    "artifacts_action_try_again": {
+      "en": "Try Again",
+      "zh": "重试"
+    },
+    "artifacts_bookmark_more": {
+      "en": "More options",
+      "zh": "更多选项"
+    },
+    "artifacts_bookmark_open_link": {
+      "en": "Open Link",
+      "zh": "打开链接"
+    },
+    "artifacts_comment_add_action": {
+      "en": "Add",
+      "zh": "添加"
+    },
+    "artifacts_comment_new_title": {
+      "en": "New Comment",
+      "zh": "新建评论"
+    },
+    "artifacts_comment_on_label": {
+      "en": "Commenting on",
+      "zh": "正在评论"
+    },
+    "artifacts_comment_placeholder": {
+      "en": "Add a comment",
+      "zh": "添加评论"
+    },
+    "artifacts_comment_send_action": {
+      "en": "Send",
+      "zh": "发送"
+    },
+    "artifacts_comment_send_right_away": {
+      "en": "Send right away",
+      "zh": "立即发送"
+    },
+    "artifacts_comment_send_right_away_hint": {
+      "en": "When off, this comment joins your review and is sent with the others.",
+      "zh": "关闭后，此评论将加入你的审阅，与其他评论一起发送。"
+    },
+    "artifacts_comment_status_not_sent": {
+      "en": "Not sent. It's waiting in your review.",
+      "zh": "尚未发送，已在你的审阅中等待发送。"
+    },
+    "artifacts_comment_status_sending": {
+      "en": "Sending comment…",
+      "zh": "正在发送评论…"
+    },
+    "artifacts_comment_status_sent": {
+      "en": "Comment sent",
+      "zh": "评论已发送"
+    },
+    "artifacts_comment_status_view": {
+      "en": "View",
+      "zh": "查看"
+    },
+    "artifacts_error_load_failed": {
+      "en": "Something went wrong while loading. Please try again.",
+      "zh": "加载时出错，请重试。"
+    },
+    "artifacts_error_server_unreachable": {
+      "en": "Couldn't reach the server. Check your connection and try again.",
+      "zh": "无法连接到服务器，请检查网络连接后重试。"
+    },
+    "artifacts_html_copy": {
+      "en": "Copy code",
+      "zh": "复制代码"
+    },
+    "artifacts_html_mode_code": {
+      "en": "Code",
+      "zh": "代码"
+    },
+    "artifacts_html_mode_preview": {
+      "en": "Preview",
+      "zh": "预览"
+    },
+    "artifacts_html_more": {
+      "en": "More options",
+      "zh": "更多选项"
+    },
+    "artifacts_html_paused": {
+      "en": "Preview paused to save memory",
+      "zh": "已暂停预览以节省内存"
+    },
+    "artifacts_html_reload_action": {
+      "en": "Reload",
+      "zh": "重新加载"
+    },
+    "artifacts_html_renderer_failed": {
+      "en": "Couldn't display this page.",
+      "zh": "无法显示此页面。"
+    },
+    "artifacts_html_truncated_banner": {
+      "en": "Truncated at server size limit — interactive preview may be incomplete.",
+      "zh": "因达到服务器大小限制而被截断，交互式预览可能不完整。"
+    },
+    "artifacts_image_load_action": {
+      "en": "Load image",
+      "zh": "加载图片"
+    },
+    "artifacts_image_loading": {
+      "en": "Loading image… %1$s",
+      "zh": "正在加载图片… %1$s"
+    },
+    "artifacts_image_not_loaded_subtitle": {
+      "en": "Load the whole file to view it.",
+      "zh": "请加载完整文件以查看。"
+    },
+    "artifacts_image_not_loaded_title": {
+      "en": "Image Not Loaded",
+      "zh": "图片未加载"
+    },
+    "artifacts_image_too_large_subtitle": {
+      "en": "This image is too large to view here. Save or share it to open it in another app.",
+      "zh": "此图片过大，无法在此查看。请保存或分享后在其他应用中打开。"
+    },
+    "artifacts_image_too_large_title": {
+      "en": "Image Too Large",
+      "zh": "图片过大"
+    },
+    "artifacts_image_zoom_in": {
+      "en": "Zoom in",
+      "zh": "放大"
+    },
+    "artifacts_image_zoom_out": {
+      "en": "Zoom out",
+      "zh": "缩小"
+    },
+    "artifacts_image_zoomed_in": {
+      "en": "Zoomed in",
+      "zh": "已放大"
+    },
+    "artifacts_pdf_damaged_subtitle": {
+      "en": "This PDF may be damaged or incomplete.",
+      "zh": "此 PDF 可能已损坏或不完整。"
+    },
+    "artifacts_pdf_damaged_title": {
+      "en": "Couldn't Open PDF",
+      "zh": "无法打开 PDF"
+    },
+    "artifacts_pdf_load_action": {
+      "en": "Load PDF",
+      "zh": "加载 PDF"
+    },
+    "artifacts_pdf_loading": {
+      "en": "Loading PDF… %1$s",
+      "zh": "正在加载 PDF… %1$s"
+    },
+    "artifacts_pdf_not_loaded_subtitle": {
+      "en": "Load the whole file to preview it.",
+      "zh": "请加载完整文件以预览。"
+    },
+    "artifacts_pdf_not_loaded_title": {
+      "en": "PDF Not Loaded",
+      "zh": "PDF 未加载"
+    },
+    "artifacts_pdf_password_subtitle": {
+      "en": "Preview isn't available for password-protected PDFs.",
+      "zh": "暂不支持预览受密码保护的 PDF。"
+    },
+    "artifacts_pdf_password_title": {
+      "en": "Password-Protected PDF",
+      "zh": "受密码保护的 PDF"
+    },
+    "artifacts_pdf_too_large_subtitle": {
+      "en": "This PDF is too large to preview here. Save or share it to open it in another app.",
+      "zh": "此 PDF 过大，无法在此预览。请保存或分享后在其他应用中打开。"
+    },
+    "artifacts_pdf_too_large_title": {
+      "en": "PDF Too Large",
+      "zh": "PDF 过大"
+    },
+    "artifacts_pdf_unsupported_subtitle": {
+      "en": "Install the latest Google Play system update to preview PDFs.",
+      "zh": "请安装最新的 Google Play 系统更新以预览 PDF。"
+    },
+    "artifacts_pdf_unsupported_title": {
+      "en": "PDF Preview Unavailable",
+      "zh": "无法预览 PDF"
+    },
+    "artifacts_review_bar_not_sent": {
+      "en": "Not sent yet",
+      "zh": "尚未发送"
+    },
+    "artifacts_review_bar_open": {
+      "en": "Review",
+      "zh": "审阅"
+    },
+    "artifacts_review_bar_ready": {
+      "en": "{count, plural, =1 {1 comment ready} other {# comments ready}}",
+      "zh": "{count, plural, =1 {1 条评论已就绪} other {# 条评论已就绪}}"
+    },
+    "artifacts_review_bubble_title_multi": {
+      "en": "Review",
+      "zh": "审阅"
+    },
+    "artifacts_review_bubble_title_named": {
+      "en": "Review of %1$s",
+      "zh": "%1$s 的审阅"
+    },
+    "artifacts_review_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "artifacts_review_footer_hint": {
+      "en": "Your comments and note go to the agent as one message.",
+      "zh": "你的评论和备注将合并为一条消息发送给智能体。"
+    },
+    "artifacts_review_note_placeholder": {
+      "en": "Add a note",
+      "zh": "添加备注"
+    },
+    "artifacts_review_remove_comment": {
+      "en": "Remove comment %1$d",
+      "zh": "移除评论 %1$d"
+    },
+    "artifacts_review_send_button": {
+      "en": "{count, plural, =1 {Send 1 comment} other {Send # comments}}",
+      "zh": "{count, plural, =1 {发送 1 条评论} other {发送 # 条评论}}"
+    },
+    "artifacts_review_title": {
+      "en": "Review",
+      "zh": "审阅"
+    },
+    "artifacts_turn_diff_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "artifacts_turn_diff_collapse_file": {
+      "en": "Collapse file diff",
+      "zh": "收起文件 Diff"
+    },
+    "artifacts_turn_diff_empty_subtitle": {
+      "en": "This turn has no recorded file line changes.",
+      "zh": "此轮次未记录文件行更改。"
+    },
+    "artifacts_turn_diff_empty_title": {
+      "en": "No Line Changes",
+      "zh": "无行更改"
+    },
+    "artifacts_turn_diff_error_load_failed": {
+      "en": "Something went wrong while loading. Please try again.",
+      "zh": "加载时出错，请重试。"
+    },
+    "artifacts_turn_diff_error_server_unreachable": {
+      "en": "Couldn't reach the server. Check your connection and try again.",
+      "zh": "无法连接到服务器，请检查网络连接后重试。"
+    },
+    "artifacts_turn_diff_expand_file": {
+      "en": "Expand file diff",
+      "zh": "展开文件 Diff"
+    },
+    "artifacts_turn_diff_failed_title": {
+      "en": "Couldn't Load Changes",
+      "zh": "无法加载更改"
+    },
+    "artifacts_turn_diff_file_collapsed": {
+      "en": "Collapsed",
+      "zh": "已折叠"
+    },
+    "artifacts_turn_diff_file_expanded": {
+      "en": "Expanded",
+      "zh": "已展开"
+    },
+    "artifacts_turn_diff_files_changed": {
+      "en": "{count, plural, =1 {1 file changed} other {# files changed}}",
+      "zh": "{count, plural, =1 {已更改 1 个文件} other {已更改 # 个文件}}"
+    },
+    "artifacts_turn_diff_kind_added": {
+      "en": "ADDED",
+      "zh": "新增"
+    },
+    "artifacts_turn_diff_kind_deleted": {
+      "en": "DELETED",
+      "zh": "删除"
+    },
+    "artifacts_turn_diff_kind_modified": {
+      "en": "MODIFIED",
+      "zh": "修改"
+    },
+    "artifacts_turn_diff_loading": {
+      "en": "Loading changes",
+      "zh": "正在加载更改"
+    },
+    "artifacts_turn_diff_no_text_changes": {
+      "en": "No textual line changes in this file.",
+      "zh": "此文件没有文本行更改。"
+    },
+    "artifacts_turn_diff_omitted_for_size": {
+      "en": "Diff omitted for size. Open the file to read its current contents.",
+      "zh": "因文件过大，已省略 Diff。请打开文件查看当前内容。"
+    },
+    "artifacts_turn_diff_title": {
+      "en": "Review Changes",
+      "zh": "审阅更改"
+    },
+    "artifacts_turn_diff_truncated": {
+      "en": "{total, plural, =1 {Showing the first {shown} of 1 diff line. Open the file to view its full contents.} other {Showing the first {shown} of # diff lines. Open the file to view its full contents.}}",
+      "zh": "{total, plural, =1 {当前显示前 {shown} 行（共 1 行 Diff）。请打开文件查看完整内容。} other {当前显示前 {shown} 行（共 # 行 Diff）。请打开文件查看完整内容。}}"
+    },
+    "artifacts_turn_diff_truncated_deleted": {
+      "en": "{total, plural, =1 {Showing the first {shown} of 1 diff line.} other {Showing the first {shown} of # diff lines.}}",
+      "zh": "{total, plural, =1 {当前显示前 {shown} 行（共 1 行 Diff）。} other {当前显示前 {shown} 行（共 # 行 Diff）。}}"
+    },
+    "artifacts_turn_diff_try_again": {
+      "en": "Try Again",
+      "zh": "重试"
+    },
+    "artifacts_turn_diff_view_file": {
+      "en": "View File",
+      "zh": "查看文件"
+    },
+    "artifacts_video_load_action": {
+      "en": "Load video",
+      "zh": "加载视频"
+    },
+    "artifacts_video_loading": {
+      "en": "Loading video… %1$s",
+      "zh": "正在加载视频… %1$s"
+    },
+    "artifacts_video_mute": {
+      "en": "Mute video",
+      "zh": "将视频静音"
+    },
+    "artifacts_video_not_loaded_subtitle": {
+      "en": "Load the whole file to play it.",
+      "zh": "请加载完整文件以播放。"
+    },
+    "artifacts_video_not_loaded_title": {
+      "en": "Video Not Loaded",
+      "zh": "视频未加载"
+    },
+    "artifacts_video_pause": {
+      "en": "Pause video",
+      "zh": "暂停视频"
+    },
+    "artifacts_video_play": {
+      "en": "Play video",
+      "zh": "播放视频"
+    },
+    "artifacts_video_replay": {
+      "en": "Replay video",
+      "zh": "重播视频"
+    },
+    "artifacts_video_seek": {
+      "en": "Seek video",
+      "zh": "拖动视频进度"
+    },
+    "artifacts_video_too_large_subtitle": {
+      "en": "This video is too large to play here. Save or share it to open it in another app.",
+      "zh": "此视频过大，无法在此播放。请保存或分享后在其他应用中打开。"
+    },
+    "artifacts_video_too_large_title": {
+      "en": "Video Too Large",
+      "zh": "视频过大"
+    },
+    "artifacts_video_unmute": {
+      "en": "Unmute video",
+      "zh": "取消视频静音"
+    },
+    "artifacts_video_unplayable_subtitle": {
+      "en": "This video format isn't supported or the file is damaged.",
+      "zh": "不支持此视频格式，或文件已损坏。"
+    },
+    "artifacts_video_unplayable_title": {
+      "en": "Couldn't Play Video",
+      "zh": "无法播放视频"
+    },
+    "artifacts_viewer_asleep_subtitle": {
+      "en": "This cloud workspace is asleep. Wake it to load this file.",
+      "zh": "此云端工作区处于休眠状态。唤醒后即可加载此文件。"
+    },
+    "artifacts_viewer_asleep_title": {
+      "en": "Environment Asleep",
+      "zh": "环境已休眠"
+    },
+    "artifacts_viewer_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "artifacts_viewer_binary_subtitle": {
+      "en": "Preview isn't available for binary files.",
+      "zh": "暂不支持预览二进制文件。"
+    },
+    "artifacts_viewer_binary_title": {
+      "en": "Binary File",
+      "zh": "二进制文件"
+    },
+    "artifacts_viewer_cancel_transfer": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "artifacts_viewer_failed_title": {
+      "en": "Couldn't Load File",
+      "zh": "无法加载文件"
+    },
+    "artifacts_viewer_file_size": {
+      "en": "File size %1$s",
+      "zh": "文件大小 %1$s"
+    },
+    "artifacts_viewer_loading": {
+      "en": "Loading file",
+      "zh": "正在加载文件"
+    },
+    "artifacts_viewer_partial_preview": {
+      "en": "Showing first %1$s.",
+      "zh": "当前显示前 %1$s。"
+    },
+    "artifacts_viewer_partial_preview_of_total": {
+      "en": "Showing first %1$s of %2$s.",
+      "zh": "当前显示前 %1$s（共 %2$s）。"
+    },
+    "artifacts_viewer_preparing_share": {
+      "en": "Preparing to share… %1$s",
+      "zh": "正在准备分享… %1$s"
+    },
+    "artifacts_viewer_save_failed": {
+      "en": "Couldn't save file",
+      "zh": "无法保存文件"
+    },
+    "artifacts_viewer_save_full_file": {
+      "en": "Save full file",
+      "zh": "保存完整文件"
+    },
+    "artifacts_viewer_save_to_device": {
+      "en": "Save to device",
+      "zh": "保存到设备"
+    },
+    "artifacts_viewer_saved": {
+      "en": "Saved to device",
+      "zh": "已保存到设备"
+    },
+    "artifacts_viewer_saving": {
+      "en": "Saving… %1$s",
+      "zh": "正在保存… %1$s"
+    },
+    "artifacts_viewer_share_failed": {
+      "en": "Couldn't share file",
+      "zh": "无法分享文件"
+    },
+    "artifacts_viewer_share_file": {
+      "en": "Share file",
+      "zh": "分享文件"
+    },
+    "artifacts_viewer_transfer_progress": {
+      "en": "%1$s of %2$s (%3$s)",
+      "zh": "%1$s / %2$s (%3$s)"
+    },
+    "artifacts_viewer_truncated_notice": {
+      "en": "Truncated at server size limit.",
+      "zh": "因达到服务器大小限制而被截断。"
+    },
+    "artifacts_viewer_wake_action": {
+      "en": "Wake & Load File",
+      "zh": "唤醒并加载文件"
+    },
+    "composer_actions_sheet_search": {
+      "en": "Search actions",
+      "zh": "搜索操作"
+    },
+    "composer_actions_sheet_title": {
+      "en": "Actions",
+      "zh": "操作"
+    },
+    "composer_add": {
+      "en": "Add",
+      "zh": "添加"
+    },
+    "composer_attach_camera": {
+      "en": "Camera",
+      "zh": "相机"
+    },
+    "composer_attach_files": {
+      "en": "Files",
+      "zh": "文件"
+    },
+    "composer_attach_photos": {
+      "en": "Photos",
+      "zh": "照片"
+    },
+    "composer_attachment_empty": {
+      "en": "Empty files can't be attached.",
+      "zh": "无法附加空文件。"
+    },
+    "composer_attachment_file_too_large": {
+      "en": "Each attachment must be %1$s or smaller.",
+      "zh": "单个附件大小不能超过 %1$s。"
+    },
+    "composer_attachment_load_failed": {
+      "en": "Couldn't load the selected attachment.",
+      "zh": "无法加载所选附件。"
+    },
+    "composer_attachment_total_too_large": {
+      "en": "Attachments must total %1$s or less per message.",
+      "zh": "每条消息的附件总大小不能超过 %1$s。"
+    },
+    "composer_camera_off_body": {
+      "en": "To take a photo to attach, allow camera access for this app in Settings.",
+      "zh": "如需拍照并作为附件添加，请在“设置”中允许此应用访问相机。"
+    },
+    "composer_camera_off_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "composer_camera_off_open_settings": {
+      "en": "Open settings",
+      "zh": "打开设置"
+    },
+    "composer_camera_off_title": {
+      "en": "Camera access is off",
+      "zh": "相机权限已关闭"
+    },
+    "composer_cancel_dictation": {
+      "en": "Cancel dictation",
+      "zh": "取消语音听写"
+    },
+    "composer_context_menu_filter_all": {
+      "en": "All",
+      "zh": "全部"
+    },
+    "composer_context_menu_filter_files": {
+      "en": "Files",
+      "zh": "文件"
+    },
+    "composer_context_menu_filter_rules": {
+      "en": "Rules",
+      "zh": "规则"
+    },
+    "composer_context_menu_filter_runs": {
+      "en": "Runs",
+      "zh": "任务"
+    },
+    "composer_context_menu_loading": {
+      "en": "Loading…",
+      "zh": "正在加载…"
+    },
+    "composer_context_menu_no_actions": {
+      "en": "No actions available",
+      "zh": "无可用操作"
+    },
+    "composer_context_menu_no_matches": {
+      "en": "No matches",
+      "zh": "无匹配项"
+    },
+    "composer_context_menu_no_mentions": {
+      "en": "No mentions available",
+      "zh": "无可用提及"
+    },
+    "composer_context_menu_run_subtitle": {
+      "en": "Run",
+      "zh": "任务"
+    },
+    "composer_context_menu_run_subtitle_with_age": {
+      "en": "Run · %1$s",
+      "zh": "任务 · %1$s"
+    },
+    "composer_context_menu_section_actions": {
+      "en": "Actions",
+      "zh": "操作"
+    },
+    "composer_context_menu_section_files": {
+      "en": "Files",
+      "zh": "文件"
+    },
+    "composer_context_menu_section_rules": {
+      "en": "Rules",
+      "zh": "规则"
+    },
+    "composer_context_menu_section_runs": {
+      "en": "Runs",
+      "zh": "任务"
+    },
+    "composer_context_menu_section_skills": {
+      "en": "Skills",
+      "zh": "技能"
+    },
+    "composer_context_menu_section_workflows": {
+      "en": "Workflows",
+      "zh": "工作流"
+    },
+    "composer_context_menu_sheet_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "composer_dictate": {
+      "en": "Voice input",
+      "zh": "语音输入"
+    },
+    "composer_dictation_account_action_required": {
+      "en": "Verify your account to continue using voice dictation.",
+      "zh": "请验证你的账号以继续使用语音听写。"
+    },
+    "composer_dictation_busy": {
+      "en": "Voice input is busy. Try again.",
+      "zh": "语音输入正忙，请重试。"
+    },
+    "composer_dictation_cancel": {
+      "en": "Cancel voice input",
+      "zh": "取消语音输入"
+    },
+    "composer_dictation_capture_failed": {
+      "en": "Couldn't record audio from your microphone.",
+      "zh": "无法通过麦克风录制音频。"
+    },
+    "composer_dictation_done": {
+      "en": "Insert dictated text",
+      "zh": "插入听写文本"
+    },
+    "composer_dictation_failed": {
+      "en": "Voice input stopped. Try again.",
+      "zh": "语音输入已停止，请重试。"
+    },
+    "composer_dictation_language_unavailable": {
+      "en": "Voice input isn't available for your language.",
+      "zh": "语音输入暂不支持你的语言。"
+    },
+    "composer_dictation_listening": {
+      "en": "Listening, %1$s",
+      "zh": "正在聆听，%1$s"
+    },
+    "composer_dictation_network": {
+      "en": "Voice input needs an internet connection.",
+      "zh": "语音输入需要网络连接。"
+    },
+    "composer_dictation_network_error": {
+      "en": "Dictation disconnected. Check your connection and try again.",
+      "zh": "语音听写已断开连接，请检查网络后重试。"
+    },
+    "composer_dictation_no_audio": {
+      "en": "No speech detected. Try again.",
+      "zh": "未检测到语音，请重试。"
+    },
+    "composer_dictation_no_permission": {
+      "en": "Allow microphone access to use voice input.",
+      "zh": "请允许访问麦克风以使用语音输入。"
+    },
+    "composer_dictation_no_speech": {
+      "en": "Didn't catch that. Try again.",
+      "zh": "没听清，请重试。"
+    },
+    "composer_dictation_quota_exhausted": {
+      "en": "Daily voice dictation limit reached. Try again later.",
+      "zh": "已达每日语音听写上限，请稍后再试。"
+    },
+    "composer_dictation_rate_limited": {
+      "en": "Voice dictation is busy. Try again shortly.",
+      "zh": "语音听写服务繁忙，请稍后重试。"
+    },
+    "composer_dictation_state_connecting": {
+      "en": "Connecting",
+      "zh": "正在连接"
+    },
+    "composer_dictation_state_finishing": {
+      "en": "Finishing",
+      "zh": "正在完成"
+    },
+    "composer_dictation_state_listening": {
+      "en": "Listening",
+      "zh": "正在聆听"
+    },
+    "composer_dictation_unavailable": {
+      "en": "Voice dictation isn't available right now.",
+      "zh": "语音听写当前不可用。"
+    },
+    "composer_dismiss_notice": {
+      "en": "Dismiss",
+      "zh": "关闭"
+    },
+    "composer_finishing_dictation": {
+      "en": "Finishing dictation",
+      "zh": "正在完成听写"
+    },
+    "composer_mentions_sheet_search": {
+      "en": "Search mentions",
+      "zh": "搜索提及"
+    },
+    "composer_mentions_sheet_title": {
+      "en": "Mentions",
+      "zh": "提及"
+    },
+    "composer_microphone_explanation_body": {
+      "en": "Dictation uses your microphone to turn what you say into text in your prompt. Android will ask for access next.",
+      "zh": "语音听写会使用你的麦克风，将你说的话转换为提示词中的文本。接下来 Android 会请求访问权限。"
+    },
+    "composer_microphone_explanation_continue": {
+      "en": "Continue",
+      "zh": "继续"
+    },
+    "composer_microphone_explanation_not_now": {
+      "en": "Not now",
+      "zh": "暂不"
+    },
+    "composer_microphone_explanation_title": {
+      "en": "Dictate with your voice",
+      "zh": "使用语音听写"
+    },
+    "composer_microphone_off_body": {
+      "en": "To use voice input, allow microphone access for this app in Settings.",
+      "zh": "如需使用语音输入，请在“设置”中允许此应用访问麦克风。"
+    },
+    "composer_microphone_off_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "composer_microphone_off_open_settings": {
+      "en": "Open settings",
+      "zh": "打开设置"
+    },
+    "composer_microphone_off_title": {
+      "en": "Microphone access is off",
+      "zh": "麦克风权限已关闭"
+    },
+    "composer_model_effort_extra": {
+      "en": "Extra",
+      "zh": "超高"
+    },
+    "composer_model_effort_high": {
+      "en": "High",
+      "zh": "高"
+    },
+    "composer_model_effort_low": {
+      "en": "Low",
+      "zh": "低"
+    },
+    "composer_model_effort_max": {
+      "en": "Max",
+      "zh": "最高"
+    },
+    "composer_model_effort_medium": {
+      "en": "Medium",
+      "zh": "中"
+    },
+    "composer_model_pill_accessibility": {
+      "en": "Model: %1$s",
+      "zh": "模型：%1$s"
+    },
+    "composer_model_pill_default": {
+      "en": "Default",
+      "zh": "默认"
+    },
+    "composer_model_pill_retry": {
+      "en": "Retry models",
+      "zh": "重试加载模型"
+    },
+    "composer_model_pill_with_effort_accessibility": {
+      "en": "Model: %1$s, %2$s",
+      "zh": "模型：%1$s，%2$s"
+    },
+    "composer_orchestrator_title": {
+      "en": "Orchestrator",
+      "zh": "编排器"
+    },
+    "composer_orchestrator_with_planner": {
+      "en": "Orchestrator · %1$s",
+      "zh": "编排器 · %1$s"
+    },
+    "composer_permission_pill_accessibility": {
+      "en": "Permissions: %1$s",
+      "zh": "权限：%1$s"
+    },
+    "composer_permission_pill_locked_state": {
+      "en": "Locked",
+      "zh": "已锁定"
+    },
+    "composer_permission_pill_retry": {
+      "en": "Retry permissions",
+      "zh": "重试加载权限"
+    },
+    "composer_permission_sheet_subtitle_branded_default": {
+      "en": "Applies to %1$s conversations.",
+      "zh": "适用于 %1$s 对话。"
+    },
+    "composer_permission_sheet_subtitle_cloud_default": {
+      "en": "Applies to Cloud conversations.",
+      "zh": "适用于云端对话。"
+    },
+    "composer_permission_sheet_subtitle_conversation": {
+      "en": "Applies to this conversation.",
+      "zh": "适用于当前对话。"
+    },
+    "composer_placeholder": {
+      "en": "Ask anything",
+      "zh": "随便问点什么"
+    },
+    "composer_plus_actions": {
+      "en": "Actions",
+      "zh": "操作"
+    },
+    "composer_plus_browser": {
+      "en": "Browser",
+      "zh": "浏览器"
+    },
+    "composer_plus_mentions": {
+      "en": "Mentions",
+      "zh": "提及"
+    },
+    "composer_queue_follow_up": {
+      "en": "Queue follow-up",
+      "zh": "加入追问队列"
+    },
+    "composer_reading_attachments": {
+      "en": "Reading attachments",
+      "zh": "正在读取附件"
+    },
+    "composer_remove_attachment": {
+      "en": "Remove %1$s",
+      "zh": "移除 %1$s"
+    },
+    "composer_remove_quote": {
+      "en": "Remove quote",
+      "zh": "移除引用"
+    },
+    "composer_send": {
+      "en": "Send prompt",
+      "zh": "发送提示词"
+    },
+    "composer_stop": {
+      "en": "Stop agent",
+      "zh": "停止智能体"
+    },
+    "composer_stop_dictation": {
+      "en": "Stop dictation",
+      "zh": "停止语音听写"
+    },
+    "composer_stopping": {
+      "en": "Stopping agent",
+      "zh": "正在停止智能体"
+    },
+    "conversation_access_denied": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run Remote Agents.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行远程智能体。"
+    },
+    "conversation_access_denied_unavailable": {
+      "en": "Remote agents aren't available for this account.",
+      "zh": "此账号无法使用远程智能体。"
+    },
+    "conversation_action_failed_ok": {
+      "en": "OK",
+      "zh": "确定"
+    },
+    "conversation_action_failed_title": {
+      "en": "Action Failed",
+      "zh": "操作失败"
+    },
+    "conversation_activity_sending": {
+      "en": "Sending…",
+      "zh": "正在发送…"
+    },
+    "conversation_activity_stopping": {
+      "en": "Stopping…",
+      "zh": "正在停止…"
+    },
+    "conversation_activity_thinking": {
+      "en": "Thinking…",
+      "zh": "正在思考…"
+    },
+    "conversation_activity_working": {
+      "en": "Working…",
+      "zh": "正在处理…"
+    },
+    "conversation_admin_disabled": {
+      "en": "Remote agents are turned off by your administrator.",
+      "zh": "你的管理员已停用远程智能体。"
+    },
+    "conversation_archive": {
+      "en": "Archive",
+      "zh": "归档"
+    },
+    "conversation_archive_failed": {
+      "en": "Couldn't update archive state.",
+      "zh": "无法更新归档状态。"
+    },
+    "conversation_artifact_kind_code": {
+      "en": "Code",
+      "zh": "代码"
+    },
+    "conversation_artifact_kind_doc": {
+      "en": "Doc",
+      "zh": "文档"
+    },
+    "conversation_artifact_kind_file": {
+      "en": "File",
+      "zh": "文件"
+    },
+    "conversation_artifact_kind_image": {
+      "en": "Image",
+      "zh": "图片"
+    },
+    "conversation_artifact_kind_page": {
+      "en": "Page",
+      "zh": "页面"
+    },
+    "conversation_artifact_open_action": {
+      "en": "Opens the file",
+      "zh": "打开文件"
+    },
+    "conversation_artifact_proceed_action": {
+      "en": "Proceed",
+      "zh": "继续执行"
+    },
+    "conversation_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "conversation_back_to_list": {
+      "en": "Back to list",
+      "zh": "返回列表"
+    },
+    "conversation_background_task_daemon": {
+      "en": "Daemon",
+      "zh": "守护进程"
+    },
+    "conversation_background_task_open_subagent": {
+      "en": "Opens the subagent conversation",
+      "zh": "打开子智能体对话"
+    },
+    "conversation_background_task_running": {
+      "en": "Running",
+      "zh": "运行中"
+    },
+    "conversation_background_task_started": {
+      "en": "Started %1$s",
+      "zh": "%1$s 启动"
+    },
+    "conversation_background_task_untitled": {
+      "en": "Background task",
+      "zh": "后台任务"
+    },
+    "conversation_background_tasks_sheet_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "conversation_background_tasks_sheet_title": {
+      "en": "Background tasks",
+      "zh": "后台任务"
+    },
+    "conversation_banner_dismiss": {
+      "en": "Dismiss",
+      "zh": "关闭"
+    },
+    "conversation_banner_open_elsewhere": {
+      "en": "This conversation is also open in another app. Sending messages from both may cause conflicts.",
+      "zh": "此对话同时在另一个应用中打开。从两处发送消息可能会引发冲突。"
+    },
+    "conversation_banner_request_failed": {
+      "en": "Something went wrong. Try again.",
+      "zh": "出错了，请重试。"
+    },
+    "conversation_banner_send_unavailable": {
+      "en": "Can't connect right now. Check your internet connection — your message was kept in the box.",
+      "zh": "目前无法连接。请检查网络连接，你的消息已保留在输入框中。"
+    },
+    "conversation_banner_send_unconfirmed": {
+      "en": "It's back in the message box. Check the conversation before you try again.",
+      "zh": "消息已放回输入框，请先查看对话再重试。"
+    },
+    "conversation_banner_server_failure": {
+      "en": "Connection interrupted. Try reconnecting in a moment.",
+      "zh": "连接已中断，请稍后尝试重新连接。"
+    },
+    "conversation_banner_stream_disconnected": {
+      "en": "Stream disconnected. Reconnect to resume live updates.",
+      "zh": "实时流已断开。请重新连接以恢复实时更新。"
+    },
+    "conversation_banner_too_large": {
+      "en": "This conversation is too large to stream in full on mobile.",
+      "zh": "此对话内容过大，无法在移动设备上完整加载实时流。"
+    },
+    "conversation_bookmark_open_action": {
+      "en": "Opens the link",
+      "zh": "打开链接"
+    },
+    "conversation_composer_placeholder": {
+      "en": "Steer or ask",
+      "zh": "引导或提问"
+    },
+    "conversation_connection_not_found": {
+      "en": "This conversation is no longer available.",
+      "zh": "此对话已不可用。"
+    },
+    "conversation_connection_offline": {
+      "en": "Offline. Showing saved steps.",
+      "zh": "已离线，当前显示已保存的步骤。"
+    },
+    "conversation_connection_retry_label": {
+      "en": "Reconnect",
+      "zh": "重新连接"
+    },
+    "conversation_connection_too_large": {
+      "en": "Too large to stream live.",
+      "zh": "内容过大，无法实时加载。"
+    },
+    "conversation_connection_unreachable": {
+      "en": "Can't reach the agent. Showing saved steps.",
+      "zh": "无法连接智能体，当前显示已保存的步骤。"
+    },
+    "conversation_default_title": {
+      "en": "Conversation",
+      "zh": "对话"
+    },
+    "conversation_delete": {
+      "en": "Delete",
+      "zh": "删除"
+    },
+    "conversation_delete_dialog_confirm": {
+      "en": "Delete Conversation",
+      "zh": "删除对话"
+    },
+    "conversation_delete_dialog_message_named": {
+      "en": "“%1$s” will be permanently deleted.",
+      "zh": "“%1$s”将被永久删除。"
+    },
+    "conversation_delete_dialog_message_untitled": {
+      "en": "This conversation will be permanently deleted.",
+      "zh": "此对话将被永久删除。"
+    },
+    "conversation_delete_dialog_title": {
+      "en": "Delete Conversation?",
+      "zh": "删除对话？"
+    },
+    "conversation_delete_failed": {
+      "en": "Couldn't delete conversation.",
+      "zh": "无法删除对话。"
+    },
+    "conversation_deleted_title": {
+      "en": "This conversation was deleted.",
+      "zh": "此对话已删除。"
+    },
+    "conversation_dialog_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "conversation_error_auth_title": {
+      "en": "Sign in again to continue.",
+      "zh": "请重新登录以继续。"
+    },
+    "conversation_error_capacity_title": {
+      "en": "The agent is busy right now. Try again in a moment.",
+      "zh": "智能体当前繁忙，请稍后重试。"
+    },
+    "conversation_error_generic_title": {
+      "en": "Something went wrong.",
+      "zh": "出错了。"
+    },
+    "conversation_error_network_title": {
+      "en": "Couldn't reach the server.",
+      "zh": "无法连接到服务器。"
+    },
+    "conversation_error_quota_title": {
+      "en": "You've reached your usage limit. Try again later.",
+      "zh": "你已达到使用上限，请稍后重试。"
+    },
+    "conversation_error_request_rejected": {
+      "en": "The agent couldn't accept this message. Change it and send again.",
+      "zh": "智能体无法接受此消息，请修改后重新发送。"
+    },
+    "conversation_failed": {
+      "en": "Couldn't open this conversation.",
+      "zh": "无法打开此对话。"
+    },
+    "conversation_family_command": {
+      "en": "Run command",
+      "zh": "运行命令"
+    },
+    "conversation_family_file_edit": {
+      "en": "Edit file",
+      "zh": "编辑文件"
+    },
+    "conversation_family_file_read": {
+      "en": "Read file",
+      "zh": "读取文件"
+    },
+    "conversation_family_generic": {
+      "en": "Tool",
+      "zh": "工具"
+    },
+    "conversation_family_search": {
+      "en": "Search",
+      "zh": "搜索"
+    },
+    "conversation_family_subagent": {
+      "en": "Subagent",
+      "zh": "子智能体"
+    },
+    "conversation_files_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "conversation_files_clear_filter": {
+      "en": "Clear filter",
+      "zh": "清除筛选"
+    },
+    "conversation_files_count": {
+      "en": "Files (%1$s)",
+      "zh": "文件（%1$s）"
+    },
+    "conversation_files_empty_subtitle": {
+      "en": "Artifacts created by Antigravity appear here.",
+      "zh": "Antigravity 创建的产物会显示在这里。"
+    },
+    "conversation_files_empty_title": {
+      "en": "No Files Yet",
+      "zh": "暂无文件"
+    },
+    "conversation_files_filter_placeholder": {
+      "en": "Filter files",
+      "zh": "筛选文件"
+    },
+    "conversation_files_no_matches_subtitle": {
+      "en": "No files match “%1$s”.",
+      "zh": "没有与“%1$s”匹配的文件。"
+    },
+    "conversation_files_no_matches_title": {
+      "en": "No Matching Files",
+      "zh": "无匹配文件"
+    },
+    "conversation_files_title": {
+      "en": "Files",
+      "zh": "文件"
+    },
+    "conversation_jump_to_latest": {
+      "en": "Jump to latest",
+      "zh": "跳转至最新"
+    },
+    "conversation_loading": {
+      "en": "Loading conversation",
+      "zh": "正在加载对话"
+    },
+    "conversation_loading_earlier_steps": {
+      "en": "Loading earlier steps",
+      "zh": "正在加载更早的步骤"
+    },
+    "conversation_location_not_eligible": {
+      "en": "Cloud agents aren't available in your current location.",
+      "zh": "你当前所在地区暂不支持云端智能体。"
+    },
+    "conversation_more_options": {
+      "en": "More options",
+      "zh": "更多选项"
+    },
+    "conversation_open_attachment": {
+      "en": "Open",
+      "zh": "打开"
+    },
+    "conversation_open_turn_activity": {
+      "en": "Open turn activity",
+      "zh": "打开轮次活动"
+    },
+    "conversation_permission_preset_failed": {
+      "en": "Couldn't update permissions.",
+      "zh": "无法更新权限。"
+    },
+    "conversation_pin": {
+      "en": "Pin",
+      "zh": "置顶"
+    },
+    "conversation_pin_failed": {
+      "en": "Couldn't update pin state.",
+      "zh": "无法更新置顶状态。"
+    },
+    "conversation_quota_resets": {
+      "en": "Resets %1$s.",
+      "zh": "%1$s 重置。"
+    },
+    "conversation_reconnect": {
+      "en": "Reconnect Stream",
+      "zh": "重新连接实时流"
+    },
+    "conversation_remote_capacity_body": {
+      "en": "Remote agents are at capacity right now; please try again in a few minutes.",
+      "zh": "远程智能体当前已达负载上限，请几分钟后重试。"
+    },
+    "conversation_remote_capacity_title": {
+      "en": "Remote agents are busy",
+      "zh": "远程智能体繁忙"
+    },
+    "conversation_remote_capacity_try_again": {
+      "en": "Try again",
+      "zh": "重试"
+    },
+    "conversation_remote_limit_active_conversation_body": {
+      "en": "You've reached the active conversation limit. Try again later.",
+      "zh": "你已达到活跃对话数量上限，请稍后重试。"
+    },
+    "conversation_remote_limit_active_conversation_title": {
+      "en": "Daily conversation limit reached",
+      "zh": "已达每日对话上限"
+    },
+    "conversation_remote_limit_conversation_body": {
+      "en": "You've reached the maximum number of conversations. Conversations expire after a period of inactivity.",
+      "zh": "你已达到对话数量上限。对话在一段时间无活动后会自动过期。"
+    },
+    "conversation_remote_limit_conversation_title": {
+      "en": "Conversation limit reached",
+      "zh": "已达对话数量上限"
+    },
+    "conversation_remote_limit_environment_body": {
+      "en": "Wait for a running environment to stop or delete a conversation.",
+      "zh": "请等待某个运行中的环境停止，或删除一个对话。"
+    },
+    "conversation_remote_limit_environment_time_body": {
+      "en": "You've used today's allowance of remote agent environment time. Your conversations are saved, and the allowance resets at midnight Pacific Time.",
+      "zh": "你已用完今天的远程智能体环境时长配额。你的对话已保存，配额将于太平洋时间午夜重置。"
+    },
+    "conversation_remote_limit_environment_time_title": {
+      "en": "Daily environment time used",
+      "zh": "今日环境时长已用完"
+    },
+    "conversation_remote_limit_environment_title": {
+      "en": "Too many environments running",
+      "zh": "运行中的环境过多"
+    },
+    "conversation_remote_limit_plan_upgrade_body": {
+      "en": "Your current plan does not include remote agent environments.",
+      "zh": "你当前的方案不包含远程智能体环境。"
+    },
+    "conversation_remote_limit_plan_upgrade_title": {
+      "en": "Plan upgrade required",
+      "zh": "需要升级方案"
+    },
+    "conversation_remote_limit_upgrade": {
+      "en": "Upgrade",
+      "zh": "升级"
+    },
+    "conversation_rename": {
+      "en": "Rename",
+      "zh": "重命名"
+    },
+    "conversation_rename_dialog_label": {
+      "en": "Title",
+      "zh": "标题"
+    },
+    "conversation_rename_dialog_save": {
+      "en": "Save",
+      "zh": "保存"
+    },
+    "conversation_rename_dialog_title": {
+      "en": "Rename Conversation",
+      "zh": "重命名对话"
+    },
+    "conversation_rename_failed": {
+      "en": "Couldn't rename conversation.",
+      "zh": "无法重命名对话。"
+    },
+    "conversation_replaced_request_notice": {
+      "en": "That request was replaced. Respond to this one.",
+      "zh": "原请求已被替换，请回复此请求。"
+    },
+    "conversation_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "conversation_review_changes": {
+      "en": "Review Changes",
+      "zh": "审阅更改"
+    },
+    "conversation_run_error_upgrade": {
+      "en": "Upgrade",
+      "zh": "升级"
+    },
+    "conversation_run_error_verify_account": {
+      "en": "Verify account",
+      "zh": "验证账号"
+    },
+    "conversation_send_awaiting_confirmation": {
+      "en": "Waiting for the agent to confirm…",
+      "zh": "正在等待智能体确认…"
+    },
+    "conversation_send_feedback": {
+      "en": "Send feedback",
+      "zh": "发送反馈"
+    },
+    "conversation_send_queued": {
+      "en": "Queued",
+      "zh": "排队中"
+    },
+    "conversation_send_unconfirmed_title": {
+      "en": "Your message may not have been sent",
+      "zh": "消息可能未发送成功"
+    },
+    "conversation_start_live_voice": {
+      "en": "Start Live Voice",
+      "zh": "开启实时语音"
+    },
+    "conversation_step_plan_collapsed": {
+      "en": "Collapsed",
+      "zh": "已折叠"
+    },
+    "conversation_step_plan_expanded": {
+      "en": "Expanded",
+      "zh": "已展开"
+    },
+    "conversation_step_plan_status_done": {
+      "en": "Done",
+      "zh": "已完成"
+    },
+    "conversation_step_plan_status_failed": {
+      "en": "Failed",
+      "zh": "失败"
+    },
+    "conversation_step_plan_status_in_progress": {
+      "en": "In progress",
+      "zh": "进行中"
+    },
+    "conversation_step_plan_status_paused": {
+      "en": "Paused",
+      "zh": "已暂停"
+    },
+    "conversation_step_plan_status_pending": {
+      "en": "Not started",
+      "zh": "未开始"
+    },
+    "conversation_step_plan_status_skipped": {
+      "en": "Skipped",
+      "zh": "已跳过"
+    },
+    "conversation_stop_not_confirmed_reload": {
+      "en": "Reload",
+      "zh": "重新加载"
+    },
+    "conversation_stop_not_confirmed_title": {
+      "en": "Couldn't confirm Stop",
+      "zh": "无法确认是否已停止"
+    },
+    "conversation_stop_refused_title": {
+      "en": "Couldn't stop",
+      "zh": "无法停止"
+    },
+    "conversation_subagent_banner_open_list": {
+      "en": "Shows active subagents",
+      "zh": "显示活跃子智能体"
+    },
+    "conversation_subagent_banner_open_single": {
+      "en": "Opens subagent",
+      "zh": "打开子智能体"
+    },
+    "conversation_subagent_live_button": {
+      "en": "Watch live",
+      "zh": "实时查看"
+    },
+    "conversation_subagent_open_action": {
+      "en": "Opens the subagent conversation",
+      "zh": "打开子智能体对话"
+    },
+    "conversation_subagent_open_live_browser": {
+      "en": "Open live browser",
+      "zh": "打开实时浏览器"
+    },
+    "conversation_subagent_status_failed": {
+      "en": "Failed",
+      "zh": "失败"
+    },
+    "conversation_subagent_status_running": {
+      "en": "Running…",
+      "zh": "运行中…"
+    },
+    "conversation_subagent_status_stopped": {
+      "en": "Stopped",
+      "zh": "已停止"
+    },
+    "conversation_subagent_status_typed": {
+      "en": "Subagent · %1$s",
+      "zh": "子智能体 · %1$s"
+    },
+    "conversation_subagent_status_waiting": {
+      "en": "Waiting for input",
+      "zh": "等待输入"
+    },
+    "conversation_subagent_stop": {
+      "en": "Stop",
+      "zh": "停止"
+    },
+    "conversation_subagent_stopping": {
+      "en": "Stopping…",
+      "zh": "正在停止…"
+    },
+    "conversation_subagents": {
+      "en": "Subagents",
+      "zh": "子智能体"
+    },
+    "conversation_subagents_earlier_failed": {
+      "en": "Couldn't load earlier messages.",
+      "zh": "无法加载更早的消息。"
+    },
+    "conversation_subagents_earlier_note": {
+      "en": "Subagents started earlier show up once earlier messages are loaded.",
+      "zh": "加载更早的消息后，此前启动的子智能体就会显示。"
+    },
+    "conversation_subagents_empty_latest_title": {
+      "en": "No subagents in the latest messages",
+      "zh": "最新消息中没有子智能体"
+    },
+    "conversation_subagents_empty_subtitle": {
+      "en": "Subagents show up here when delegated in this conversation.",
+      "zh": "在此对话中委派子智能体后，会显示在这里。"
+    },
+    "conversation_subagents_empty_title": {
+      "en": "No subagents yet",
+      "zh": "暂无子智能体"
+    },
+    "conversation_subagents_fallback_title": {
+      "en": "Subagent",
+      "zh": "子智能体"
+    },
+    "conversation_subagents_load_earlier_action": {
+      "en": "Load earlier messages",
+      "zh": "加载更早的消息"
+    },
+    "conversation_subagents_loading_earlier": {
+      "en": "Loading earlier messages…",
+      "zh": "正在加载更早的消息…"
+    },
+    "conversation_subagents_retry_earlier_action": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "conversation_subagents_section_active": {
+      "en": "Active",
+      "zh": "活跃"
+    },
+    "conversation_subagents_section_previous": {
+      "en": "Previous",
+      "zh": "历史"
+    },
+    "conversation_subagents_sheet_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "conversation_subagents_sheet_status_done": {
+      "en": "Completed",
+      "zh": "已完成"
+    },
+    "conversation_subagents_sheet_status_failed": {
+      "en": "Failed",
+      "zh": "失败"
+    },
+    "conversation_subagents_sheet_status_running": {
+      "en": "Running…",
+      "zh": "运行中…"
+    },
+    "conversation_subagents_sheet_status_stopped": {
+      "en": "Stopped",
+      "zh": "已停止"
+    },
+    "conversation_subagents_sheet_status_waiting": {
+      "en": "Waiting for approval",
+      "zh": "等待审批"
+    },
+    "conversation_subagents_sheet_title": {
+      "en": "Subagents",
+      "zh": "子智能体"
+    },
+    "conversation_swarm_board_post_to": {
+      "en": "to %1$s",
+      "zh": "发给 %1$s"
+    },
+    "conversation_swarm_coordinator_subtitle": {
+      "en": "This conversation",
+      "zh": "当前对话"
+    },
+    "conversation_swarm_earlier_note": {
+      "en": "Workers added earlier show up once earlier messages are loaded.",
+      "zh": "加载更早的消息后，此前添加的工作智能体就会显示。"
+    },
+    "conversation_swarm_empty_latest_title": {
+      "en": "No workers in the latest messages",
+      "zh": "最新消息中没有工作智能体"
+    },
+    "conversation_swarm_empty_subtitle": {
+      "en": "Workers show up here as the coordinator adds them.",
+      "zh": "协调器添加工作智能体后，会显示在这里。"
+    },
+    "conversation_swarm_empty_title": {
+      "en": "No workers yet",
+      "zh": "暂无工作智能体"
+    },
+    "conversation_swarm_needs_you_tag": {
+      "en": "Needs you",
+      "zh": "待你确认"
+    },
+    "conversation_swarm_sheet_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "conversation_swarm_sheet_title": {
+      "en": "Swarm",
+      "zh": "智能体集群"
+    },
+    "conversation_swarm_stopped_collapsed": {
+      "en": "Collapsed",
+      "zh": "已折叠"
+    },
+    "conversation_swarm_stopped_expanded": {
+      "en": "Expanded",
+      "zh": "已展开"
+    },
+    "conversation_swarm_stopped_heading": {
+      "en": "Stopped",
+      "zh": "已停止"
+    },
+    "conversation_swarm_tally_active": {
+      "en": "Active",
+      "zh": "活跃"
+    },
+    "conversation_swarm_tally_stopped": {
+      "en": "Stopped",
+      "zh": "已停止"
+    },
+    "conversation_swarm_tally_waiting": {
+      "en": "Waiting on you",
+      "zh": "待你确认"
+    },
+    "conversation_swarm_worker_fallback": {
+      "en": "Worker",
+      "zh": "工作智能体"
+    },
+    "conversation_swarm_worker_open_action": {
+      "en": "Opens the worker's conversation",
+      "zh": "打开工作智能体对话"
+    },
+    "conversation_timeline_collapse": {
+      "en": "Collapse details",
+      "zh": "收起详情"
+    },
+    "conversation_timeline_diff_lines": {
+      "en": "+%1$d / -%2$d lines",
+      "zh": "+%1$d / -%2$d 行"
+    },
+    "conversation_timeline_expand": {
+      "en": "Expand details",
+      "zh": "展开详情"
+    },
+    "conversation_timeline_failed": {
+      "en": "Failed",
+      "zh": "失败"
+    },
+    "conversation_timeline_open": {
+      "en": "Open",
+      "zh": "打开"
+    },
+    "conversation_timeline_running": {
+      "en": "Running",
+      "zh": "运行中"
+    },
+    "conversation_timeline_state_collapsed": {
+      "en": "Collapsed",
+      "zh": "已折叠"
+    },
+    "conversation_timeline_state_expanded": {
+      "en": "Expanded",
+      "zh": "已展开"
+    },
+    "conversation_timeline_stopped": {
+      "en": "Stopped",
+      "zh": "已停止"
+    },
+    "conversation_timeline_waiting": {
+      "en": "Waiting",
+      "zh": "等待中"
+    },
+    "conversation_trigger_oauth_body": {
+      "en": "Connect your account so the agent can run scheduled tasks while you're offline.",
+      "zh": "关联你的账号，以便智能体在你离线时运行定时任务。"
+    },
+    "conversation_trigger_oauth_checking": {
+      "en": "Checking connection…",
+      "zh": "正在检查关联状态…"
+    },
+    "conversation_trigger_oauth_connect": {
+      "en": "Connect",
+      "zh": "关联"
+    },
+    "conversation_trigger_oauth_connected_body": {
+      "en": "Your account can now run scheduled tasks while you're offline.",
+      "zh": "你的账号现在可以在你离线时运行定时任务。"
+    },
+    "conversation_trigger_oauth_connected_title": {
+      "en": "Account connected",
+      "zh": "账号已关联"
+    },
+    "conversation_trigger_oauth_helper": {
+      "en": "Tap Allow in your browser, then close the window to return.",
+      "zh": "在浏览器中点按“允许”，然后关闭窗口返回。"
+    },
+    "conversation_trigger_oauth_launch_failed": {
+      "en": "Couldn't open your browser. Try again.",
+      "zh": "无法打开浏览器，请重试。"
+    },
+    "conversation_trigger_oauth_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "conversation_trigger_oauth_retry_prompt": {
+      "en": "I've connected my account. Please retry setting up the scheduled task.",
+      "zh": "我已关联账号，请重试设置定时任务。"
+    },
+    "conversation_turn_activity_done": {
+      "en": "Done",
+      "zh": "完成"
+    },
+    "conversation_turn_activity_title": {
+      "en": "Turn activity",
+      "zh": "轮次活动"
+    },
+    "conversation_turn_bad_response": {
+      "en": "Bad response",
+      "zh": "回复不佳"
+    },
+    "conversation_turn_copied_confirmation": {
+      "en": "Copied",
+      "zh": "已复制"
+    },
+    "conversation_turn_copy_response": {
+      "en": "Copy response",
+      "zh": "复制回复"
+    },
+    "conversation_turn_feedback_thanks": {
+      "en": "Thanks for your feedback!",
+      "zh": "感谢你的反馈！"
+    },
+    "conversation_turn_files_changed": {
+      "en": "{count, plural, =1 {1 file changed} other {# files changed}}",
+      "zh": "{count, plural, =1 {已更改 1 个文件} other {已更改 # 个文件}}"
+    },
+    "conversation_turn_files_changed_open_action": {
+      "en": "Opens the changes",
+      "zh": "打开更改"
+    },
+    "conversation_turn_good_response": {
+      "en": "Good response",
+      "zh": "回复不错"
+    },
+    "conversation_turn_just_now": {
+      "en": "Just now",
+      "zh": "刚刚"
+    },
+    "conversation_turn_remove_bad_response": {
+      "en": "Remove bad response rating",
+      "zh": "取消“回复不佳”评价"
+    },
+    "conversation_turn_remove_good_response": {
+      "en": "Remove good response rating",
+      "zh": "取消“回复不错”评价"
+    },
+    "conversation_unarchive": {
+      "en": "Unarchive",
+      "zh": "取消归档"
+    },
+    "conversation_unpin": {
+      "en": "Unpin",
+      "zh": "取消置顶"
+    },
+    "conversation_user_cancelled_notice": {
+      "en": "User cancelled agent execution.",
+      "zh": "用户已取消智能体执行。"
+    },
+    "conversation_view_all_files": {
+      "en": "{count, plural, =1 {View all 1 file} other {View all # files}}",
+      "zh": "{count, plural, =1 {查看全部 1 个文件} other {查看全部 # 个文件}}"
+    },
+    "conversation_work_edited_file": {
+      "en": "Edited %1$s",
+      "zh": "已编辑 %1$s"
+    },
+    "conversation_work_stopped_suffix": {
+      "en": "%1$s · Stopped",
+      "zh": "%1$s · 已停止"
+    },
+    "conversation_work_thought_for": {
+      "en": "Thought for %1$s",
+      "zh": "已思考 %1$s"
+    },
+    "conversation_work_thought_single": {
+      "en": "Thought",
+      "zh": "思考过程"
+    },
+    "conversation_work_used_two": {
+      "en": "Used %1$s, %2$s",
+      "zh": "已使用 %1$s、%2$s"
+    },
+    "conversation_work_waiting_for_input": {
+      "en": "Waiting for your input",
+      "zh": "等待你的输入"
+    },
+    "conversation_work_waiting_suffix": {
+      "en": "%1$s · Waiting",
+      "zh": "%1$s · 等待中"
+    },
+    "conversation_worked_for": {
+      "en": "Worked for %1$s",
+      "zh": "已运行 %1$s"
+    },
+    "credentials_add_secret": {
+      "en": "Add secret",
+      "zh": "添加密钥"
+    },
+    "credentials_add_variable": {
+      "en": "Add variable",
+      "zh": "添加变量"
+    },
+    "credentials_auth_custom_header": {
+      "en": "Custom Header",
+      "zh": "自定义请求头"
+    },
+    "credentials_auth_header": {
+      "en": "Header",
+      "zh": "请求头"
+    },
+    "credentials_auth_query": {
+      "en": "Query",
+      "zh": "查询参数"
+    },
+    "credentials_badge_env_var": {
+      "en": "Env var",
+      "zh": "环境变量"
+    },
+    "credentials_badge_global": {
+      "en": "Global",
+      "zh": "全局"
+    },
+    "credentials_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "credentials_delete": {
+      "en": "Delete",
+      "zh": "删除"
+    },
+    "credentials_delete_cd": {
+      "en": "Delete %1$s",
+      "zh": "删除 %1$s"
+    },
+    "credentials_delete_secret_body": {
+      "en": "Are you sure you want to delete %1$s? Deleted secrets cannot be recovered.",
+      "zh": "确定要删除 %1$s 吗？密钥删除后无法恢复。"
+    },
+    "credentials_delete_secret_title": {
+      "en": "Delete Network Secret",
+      "zh": "删除网络密钥"
+    },
+    "credentials_delete_var_body": {
+      "en": "Are you sure you want to delete %1$s? Deleted environment variables cannot be recovered.",
+      "zh": "确定要删除 %1$s 吗？环境变量删除后无法恢复。"
+    },
+    "credentials_delete_var_title": {
+      "en": "Delete Environment Variable",
+      "zh": "删除环境变量"
+    },
+    "credentials_deleting": {
+      "en": "Deleting…",
+      "zh": "正在删除…"
+    },
+    "credentials_dialog_add_secret_title": {
+      "en": "Add Network Secret",
+      "zh": "添加网络密钥"
+    },
+    "credentials_dialog_add_var_title": {
+      "en": "Add Environment Variable",
+      "zh": "添加环境变量"
+    },
+    "credentials_dialog_replace_secret": {
+      "en": "Replace Secret",
+      "zh": "替换密钥"
+    },
+    "credentials_dialog_replace_secret_title": {
+      "en": "Replace secret: %1$s",
+      "zh": "替换密钥：%1$s"
+    },
+    "credentials_dialog_replace_var": {
+      "en": "Replace Variable",
+      "zh": "替换变量"
+    },
+    "credentials_dialog_replace_var_title": {
+      "en": "Replace environment variable: %1$s",
+      "zh": "替换环境变量：%1$s"
+    },
+    "credentials_dialog_save_secret": {
+      "en": "Save Secret",
+      "zh": "保存密钥"
+    },
+    "credentials_dialog_save_var": {
+      "en": "Save Variable",
+      "zh": "保存变量"
+    },
+    "credentials_dialog_secret_description": {
+      "en": "Never exposed inside your environment. The proxy injects this secret only on requests to allowed hosts.",
+      "zh": "绝不会在环境中暴露。代理仅在向允许的主机发送请求时注入此密钥。"
+    },
+    "credentials_dialog_var_warning": {
+      "en": "Code in the environment can read this value directly. Use Network Secrets for API keys instead.",
+      "zh": "环境中的代码可以直接读取此值。如需存储 API 密钥，请改用网络密钥。"
+    },
+    "credentials_env_vars_empty_global": {
+      "en": "No global environment variables saved yet.",
+      "zh": "尚未保存任何全局环境变量。"
+    },
+    "credentials_env_vars_empty_project": {
+      "en": "No environment variables saved for this project yet.",
+      "zh": "尚未为此项目保存任何环境变量。"
+    },
+    "credentials_env_vars_subtitle": {
+      "en": "Available directly inside your environment. Code running in the environment can read these values.",
+      "zh": "可直接在环境中使用。环境中运行的代码可以读取这些值。"
+    },
+    "credentials_env_vars_title": {
+      "en": "Environment variables",
+      "zh": "环境变量"
+    },
+    "credentials_error_delete_generic": {
+      "en": "Couldn't delete credential. Try again.",
+      "zh": "无法删除凭据，请重试。"
+    },
+    "credentials_error_raw_disabled": {
+      "en": "Environment variables aren't available for this account yet.",
+      "zh": "此账号暂不支持使用环境变量。"
+    },
+    "credentials_error_save_generic": {
+      "en": "Couldn't save credential. Try again.",
+      "zh": "无法保存凭据，请重试。"
+    },
+    "credentials_error_unavailable": {
+      "en": "Environment settings aren't available for this account.",
+      "zh": "此账号不支持环境设置。"
+    },
+    "credentials_field_auth_format": {
+      "en": "Auth format",
+      "zh": "认证方式"
+    },
+    "credentials_field_cookie_name": {
+      "en": "Cookie name",
+      "zh": "Cookie 名称"
+    },
+    "credentials_field_header_name": {
+      "en": "Header name",
+      "zh": "请求头名称"
+    },
+    "credentials_field_header_prefix": {
+      "en": "Header prefix (optional)",
+      "zh": "请求头前缀（可选）"
+    },
+    "credentials_field_header_prefix_placeholder": {
+      "en": "e.g. Api-Token ",
+      "zh": "例如：Api-Token "
+    },
+    "credentials_field_hosts": {
+      "en": "Allowed hosts",
+      "zh": "允许的主机"
+    },
+    "credentials_field_hosts_hint": {
+      "en": "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.",
+      "zh": "至少需要填写一个主机（以逗号分隔）。留空并不表示允许所有主机。"
+    },
+    "credentials_field_name": {
+      "en": "Name",
+      "zh": "名称"
+    },
+    "credentials_field_name_secret_placeholder": {
+      "en": "e.g. Service API Key",
+      "zh": "例如：服务 API 密钥"
+    },
+    "credentials_field_name_var_placeholder": {
+      "en": "e.g. App Environment",
+      "zh": "例如：应用环境"
+    },
+    "credentials_field_new_secret_value": {
+      "en": "New secret value",
+      "zh": "新密钥值"
+    },
+    "credentials_field_new_var_value": {
+      "en": "New value",
+      "zh": "新值"
+    },
+    "credentials_field_placeholder_env": {
+      "en": "Placeholder env var",
+      "zh": "占位环境变量"
+    },
+    "credentials_field_placeholder_env_hint": {
+      "en": "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.",
+      "zh": "环境将通过此名称获取一个虚拟占位值。代理仅在向允许的主机发送请求时将其替换为真实密钥。"
+    },
+    "credentials_field_query_name": {
+      "en": "Query param",
+      "zh": "查询参数"
+    },
+    "credentials_field_secret_value": {
+      "en": "Secret value",
+      "zh": "密钥值"
+    },
+    "credentials_field_secret_value_placeholder": {
+      "en": "Paste secret key (hidden after saving)",
+      "zh": "粘贴密钥（保存后隐藏）"
+    },
+    "credentials_field_secret_value_replace_hint": {
+      "en": "Leave blank to keep the saved secret value.",
+      "zh": "留空则保留已保存的密钥值。"
+    },
+    "credentials_field_username": {
+      "en": "Username (optional)",
+      "zh": "用户名（可选）"
+    },
+    "credentials_field_var_key": {
+      "en": "Key",
+      "zh": "键名"
+    },
+    "credentials_field_var_value": {
+      "en": "Value",
+      "zh": "值"
+    },
+    "credentials_field_var_value_placeholder": {
+      "en": "Enter value (hidden after saving; multiline supported)",
+      "zh": "输入值（保存后隐藏，支持多行）"
+    },
+    "credentials_field_var_value_replace_hint": {
+      "en": "Leave blank to keep the saved value.",
+      "zh": "留空则保留已保存的值。"
+    },
+    "credentials_load_failed": {
+      "en": "Couldn't load environment settings.",
+      "zh": "无法加载环境设置。"
+    },
+    "credentials_network_secrets_empty_global": {
+      "en": "No global network secrets saved yet.",
+      "zh": "尚未保存任何全局网络密钥。"
+    },
+    "credentials_network_secrets_empty_project": {
+      "en": "No network secrets saved for this project yet.",
+      "zh": "尚未为此项目保存任何网络密钥。"
+    },
+    "credentials_network_secrets_subtitle": {
+      "en": "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.",
+      "zh": "绝不会在环境中暴露。代理仅在向允许的主机发送请求时注入。"
+    },
+    "credentials_network_secrets_title": {
+      "en": "Network secrets",
+      "zh": "网络密钥"
+    },
+    "credentials_replace": {
+      "en": "Replace",
+      "zh": "替换"
+    },
+    "credentials_replace_cd": {
+      "en": "Replace %1$s",
+      "zh": "替换 %1$s"
+    },
+    "credentials_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "credentials_saving": {
+      "en": "Saving…",
+      "zh": "正在保存…"
+    },
+    "credentials_summary_user": {
+      "en": "user: %1$s",
+      "zh": "用户：%1$s"
+    },
+    "credentials_unavailable": {
+      "en": "Environment settings aren't available for this account yet.",
+      "zh": "此账号暂不支持环境设置。"
+    },
+    "credentials_validation_cookie_required": {
+      "en": "Enter a cookie name.",
+      "zh": "请输入 Cookie 名称。"
+    },
+    "credentials_validation_env_name_invalid": {
+      "en": "Use letters, numbers, and underscores only, and don't start with a number.",
+      "zh": "只能包含字母、数字和下划线，且不能以数字开头。"
+    },
+    "credentials_validation_header_required": {
+      "en": "Enter a header name.",
+      "zh": "请输入请求头名称。"
+    },
+    "credentials_validation_hosts_required": {
+      "en": "Enter at least one allowed host.",
+      "zh": "请至少输入一个允许的主机。"
+    },
+    "credentials_validation_key_required": {
+      "en": "Enter a key.",
+      "zh": "请输入键名。"
+    },
+    "credentials_validation_name_required": {
+      "en": "Enter a name.",
+      "zh": "请输入名称。"
+    },
+    "credentials_validation_placeholder_required": {
+      "en": "Enter a placeholder env var name.",
+      "zh": "请输入占位环境变量名称。"
+    },
+    "credentials_validation_query_required": {
+      "en": "Enter a query parameter name.",
+      "zh": "请输入查询参数名称。"
+    },
+    "credentials_validation_secret_required": {
+      "en": "Enter a secret value.",
+      "zh": "请输入密钥值。"
+    },
+    "credentials_validation_secret_required_on_change": {
+      "en": "Enter the secret value to save changes to hosts or auth format.",
+      "zh": "请输入密钥值以保存对主机或认证方式的更改。"
+    },
+    "credentials_validation_var_value_required": {
+      "en": "Enter a value.",
+      "zh": "请输入值。"
+    },
+    "credentials_validation_var_value_required_on_change": {
+      "en": "Enter the value to save changes to the key.",
+      "zh": "请输入值以保存对键名的更改。"
+    },
+    "deviceauth_disable_prompt_subtitle": {
+      "en": "Verify it's you to turn off authentication for Remote Control.",
+      "zh": "请验证身份以关闭远程控制的身份验证。"
+    },
+    "deviceauth_disable_prompt_title": {
+      "en": "Turn off authentication",
+      "zh": "关闭身份验证"
+    },
+    "deviceauth_prompt_subtitle": {
+      "en": "Authenticate to connect to your computers with Remote Control.",
+      "zh": "请验证身份以通过远程控制连接你的电脑。"
+    },
+    "deviceauth_prompt_title": {
+      "en": "Unlock Remote Control",
+      "zh": "解锁远程控制"
+    },
+    "external_link_clip_label": {
+      "en": "Link",
+      "zh": "链接"
+    },
+    "external_link_dialog_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "external_link_dialog_copy": {
+      "en": "Copy link",
+      "zh": "复制链接"
+    },
+    "external_link_dialog_open": {
+      "en": "Open",
+      "zh": "打开"
+    },
+    "external_link_dialog_recipients": {
+      "en": "To: %1$s",
+      "zh": "收件人：%1$s"
+    },
+    "external_link_dialog_title_mail": {
+      "en": "Open in email app?",
+      "zh": "在邮件应用中打开？"
+    },
+    "external_link_dialog_title_web": {
+      "en": "Open link?",
+      "zh": "打开链接？"
+    },
+    "file_export_copy_link": {
+      "en": "Copy link",
+      "zh": "复制链接"
+    },
+    "file_export_open_link": {
+      "en": "Open link",
+      "zh": "打开链接"
+    },
+    "file_export_save_to_device": {
+      "en": "Save to device",
+      "zh": "保存到设备"
+    },
+    "file_export_share": {
+      "en": "Share file",
+      "zh": "分享文件"
+    },
+    "file_export_share_link": {
+      "en": "Share link",
+      "zh": "分享链接"
+    },
+    "file_export_show_actions": {
+      "en": "Show file actions",
+      "zh": "显示文件操作"
+    },
+    "finished_runs_channel_description": {
+      "en": "When an agent finishes a run",
+      "zh": "当智能体完成任务时"
+    },
+    "finished_runs_channel_name": {
+      "en": "Finished runs",
+      "zh": "已完成任务"
+    },
+    "home_access_denied_description": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run Remote Agents.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行远程智能体。"
+    },
+    "home_access_denied_unavailable_description": {
+      "en": "Remote agents aren't available for this account.",
+      "zh": "此账号无法使用远程智能体。"
+    },
+    "home_action_archive": {
+      "en": "Archive",
+      "zh": "归档"
+    },
+    "home_action_delete": {
+      "en": "Delete",
+      "zh": "删除"
+    },
+    "home_action_mark_read": {
+      "en": "Mark as Read",
+      "zh": "标为已读"
+    },
+    "home_action_mark_unread": {
+      "en": "Mark as Unread",
+      "zh": "标为未读"
+    },
+    "home_action_new_conversation_in_project": {
+      "en": "New conversation in project",
+      "zh": "在项目中新建对话"
+    },
+    "home_action_pin": {
+      "en": "Pin",
+      "zh": "置顶"
+    },
+    "home_action_rename": {
+      "en": "Rename",
+      "zh": "重命名"
+    },
+    "home_action_unarchive": {
+      "en": "Unarchive",
+      "zh": "取消归档"
+    },
+    "home_action_unpin": {
+      "en": "Unpin",
+      "zh": "取消置顶"
+    },
+    "home_admin_disabled_description": {
+      "en": "Remote agents are turned off by your administrator.",
+      "zh": "你的管理员已停用远程智能体。"
+    },
+    "home_ask_button": {
+      "en": "Ask anything, or start a run",
+      "zh": "随便问点什么，或新建任务"
+    },
+    "home_ask_button_branded": {
+      "en": "New in %1$s",
+      "zh": "在 %1$s 中新建"
+    },
+    "home_ask_button_cloud": {
+      "en": "New in Cloud",
+      "zh": "在云端新建"
+    },
+    "home_ask_button_machine": {
+      "en": "New on %1$s",
+      "zh": "在 %1$s 上新建"
+    },
+    "home_devices_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "home_devices_connect_computer": {
+      "en": "Connect a Computer…",
+      "zh": "连接电脑…"
+    },
+    "home_devices_needs_you_a11y": {
+      "en": "Needs you, %1$s",
+      "zh": "待你确认，%1$s"
+    },
+    "home_devices_search_placeholder": {
+      "en": "Search devices",
+      "zh": "搜索设备"
+    },
+    "home_devices_section_connection_issue": {
+      "en": "Connection issue",
+      "zh": "连接异常"
+    },
+    "home_devices_section_empty": {
+      "en": "No devices connected",
+      "zh": "未连接设备"
+    },
+    "home_devices_section_locked": {
+      "en": "Locked",
+      "zh": "已锁定"
+    },
+    "home_devices_section_needs_update": {
+      "en": "Needs update",
+      "zh": "需要更新"
+    },
+    "home_devices_section_offline": {
+      "en": "Offline",
+      "zh": "离线"
+    },
+    "home_devices_section_online": {
+      "en": "Online",
+      "zh": "在线"
+    },
+    "home_devices_title": {
+      "en": "Devices",
+      "zh": "设备"
+    },
+    "home_dismiss": {
+      "en": "Dismiss",
+      "zh": "关闭"
+    },
+    "home_empty_archived_title": {
+      "en": "No archived conversations",
+      "zh": "没有已归档的对话"
+    },
+    "home_empty_description": {
+      "en": "Start a new thread to begin working with Antigravity.",
+      "zh": "开启新对话，开始使用 Antigravity。"
+    },
+    "home_empty_needs_you_description": {
+      "en": "Agents land here the moment they need a yes.",
+      "zh": "智能体需要你批准时，会第一时间出现在这里。"
+    },
+    "home_empty_needs_you_title": {
+      "en": "All caught up",
+      "zh": "已全部处理"
+    },
+    "home_empty_title": {
+      "en": "No Conversations",
+      "zh": "暂无对话"
+    },
+    "home_filter_all_devices": {
+      "en": "All devices",
+      "zh": "所有设备"
+    },
+    "home_filter_archived": {
+      "en": "Archived",
+      "zh": "已归档"
+    },
+    "home_filter_hide_archived": {
+      "en": "Hide archived",
+      "zh": "隐藏已归档"
+    },
+    "home_filter_needs_you": {
+      "en": "Needs you",
+      "zh": "待你确认"
+    },
+    "home_filter_show_all": {
+      "en": "Show all conversations",
+      "zh": "显示全部对话"
+    },
+    "home_group_idle": {
+      "en": "Idle",
+      "zh": "空闲"
+    },
+    "home_group_no_project": {
+      "en": "Conversations",
+      "zh": "对话"
+    },
+    "home_group_pinned": {
+      "en": "Pinned",
+      "zh": "已置顶"
+    },
+    "home_group_running": {
+      "en": "Running",
+      "zh": "运行中"
+    },
+    "home_group_unknown_project": {
+      "en": "Project",
+      "zh": "项目"
+    },
+    "home_group_unread": {
+      "en": "Unread",
+      "zh": "未读"
+    },
+    "home_grouping_project": {
+      "en": "Project",
+      "zh": "项目"
+    },
+    "home_grouping_status": {
+      "en": "Status",
+      "zh": "状态"
+    },
+    "home_load_failed_description": {
+      "en": "Check your connection and try again.",
+      "zh": "请检查网络连接后重试。"
+    },
+    "home_load_failed_title": {
+      "en": "Couldn't Load Conversations",
+      "zh": "无法加载对话"
+    },
+    "home_loading": {
+      "en": "Loading conversations…",
+      "zh": "正在加载对话…"
+    },
+    "home_location_not_eligible_description": {
+      "en": "Cloud agents aren't available in your current location.",
+      "zh": "你当前所在地区暂不支持云端智能体。"
+    },
+    "home_machine_connecting_description": {
+      "en": "Its conversations will appear shortly.",
+      "zh": "该设备上的对话即将显示。"
+    },
+    "home_machine_load_failed_title": {
+      "en": "Couldn't load computer",
+      "zh": "无法加载电脑"
+    },
+    "home_machine_not_found_description": {
+      "en": "Make sure Remote Control is on and signed in with %1$s.",
+      "zh": "请确保已开启“远程控制”并使用 %1$s 登录。"
+    },
+    "home_machine_not_found_description_no_email": {
+      "en": "Make sure Remote Control is on and signed in with this Google Account.",
+      "zh": "请确保已开启“远程控制”并使用此 Google 账号登录。"
+    },
+    "home_machine_not_found_title": {
+      "en": "Computer not found on this account.",
+      "zh": "此账号下未找到该电脑。"
+    },
+    "home_mutation_archive_failed": {
+      "en": "Couldn't update archive state.",
+      "zh": "无法更新归档状态。"
+    },
+    "home_mutation_delete_failed": {
+      "en": "Couldn't delete conversation.",
+      "zh": "无法删除对话。"
+    },
+    "home_mutation_pin_failed": {
+      "en": "Couldn't update pin state.",
+      "zh": "无法更新置顶状态。"
+    },
+    "home_mutation_rename_failed": {
+      "en": "Couldn't rename conversation.",
+      "zh": "无法重命名对话。"
+    },
+    "home_mutation_unread_failed": {
+      "en": "Couldn't update read state.",
+      "zh": "无法更新已读状态。"
+    },
+    "home_new_thread": {
+      "en": "New Thread",
+      "zh": "新建对话"
+    },
+    "home_project_header_collapse": {
+      "en": "Collapse",
+      "zh": "收起"
+    },
+    "home_project_header_expand": {
+      "en": "Expand",
+      "zh": "展开"
+    },
+    "home_refresh_failed_banner": {
+      "en": "Couldn't refresh conversations.",
+      "zh": "无法刷新对话。"
+    },
+    "home_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "home_row_actions_menu": {
+      "en": "Conversation actions",
+      "zh": "对话操作"
+    },
+    "home_row_location_cloud": {
+      "en": "Cloud",
+      "zh": "云端"
+    },
+    "home_search_button": {
+      "en": "Search",
+      "zh": "搜索"
+    },
+    "home_search_clear": {
+      "en": "Clear search",
+      "zh": "清除搜索"
+    },
+    "home_search_close": {
+      "en": "Close search",
+      "zh": "关闭搜索"
+    },
+    "home_search_empty_description": {
+      "en": "Check the spelling or try a new search.",
+      "zh": "请检查拼写或尝试其他搜索词。"
+    },
+    "home_search_empty_title": {
+      "en": "No Results for “%1$s”",
+      "zh": "未找到“%1$s”的相关结果"
+    },
+    "home_search_placeholder": {
+      "en": "Search conversations",
+      "zh": "搜索对话"
+    },
+    "home_settings": {
+      "en": "Settings",
+      "zh": "设置"
+    },
+    "home_state_idle": {
+      "en": "Idle",
+      "zh": "空闲"
+    },
+    "home_state_needs_you": {
+      "en": "Needs you",
+      "zh": "待你确认"
+    },
+    "home_state_unread": {
+      "en": "Unread",
+      "zh": "未读"
+    },
+    "home_state_working": {
+      "en": "Working",
+      "zh": "处理中"
+    },
+    "home_swipe_action_read": {
+      "en": "Read",
+      "zh": "已读"
+    },
+    "home_swipe_action_unread": {
+      "en": "Unread",
+      "zh": "未读"
+    },
+    "home_unread_show_less": {
+      "en": "Show less",
+      "zh": "显示更少"
+    },
+    "home_unread_show_more": {
+      "en": "{count, plural, =1 {Show 1 more} other {Show # more}}",
+      "zh": "{count, plural, =1 {再显示 1 条} other {再显示 # 条}}"
+    },
+    "home_untitled_conversation": {
+      "en": "Untitled conversation",
+      "zh": "未命名对话"
+    },
+    "home_view_options": {
+      "en": "View options",
+      "zh": "显示选项"
+    },
+    "home_view_options_group_by": {
+      "en": "Group by",
+      "zh": "分组方式"
+    },
+    "home_view_options_needs_you_a11y": {
+      "en": "{count, plural, =1 {Needs you: 1 conversation} other {Needs you: # conversations}}",
+      "zh": "{count, plural, =1 {待你确认：1 个对话} other {待你确认：# 个对话}}"
+    },
+    "live_browser_artifacts_only_subtitle": {
+      "en": "This browser session finished. Open the browser step to view saved screenshots.",
+      "zh": "此浏览器会话已结束。打开浏览器步骤即可查看已保存的截图。"
+    },
+    "live_browser_artifacts_only_title": {
+      "en": "Live view ended",
+      "zh": "实时视图已结束"
+    },
+    "live_browser_back": {
+      "en": "Back",
+      "zh": "后退"
+    },
+    "live_browser_close": {
+      "en": "Close live browser",
+      "zh": "关闭实时浏览器"
+    },
+    "live_browser_connecting_subtitle": {
+      "en": "Waiting for the live page view…",
+      "zh": "正在等待实时页面视图…"
+    },
+    "live_browser_connecting_title": {
+      "en": "Connecting to browser",
+      "zh": "正在连接到浏览器"
+    },
+    "live_browser_controlling_badge": {
+      "en": "You're in control",
+      "zh": "由你控制"
+    },
+    "live_browser_default_title": {
+      "en": "Live browser",
+      "zh": "实时浏览器"
+    },
+    "live_browser_error_connection_failed": {
+      "en": "Couldn't connect to the live browser.",
+      "zh": "无法连接到实时浏览器。"
+    },
+    "live_browser_error_connection_lost": {
+      "en": "Live browser connection was lost.",
+      "zh": "与实时浏览器的连接已断开。"
+    },
+    "live_browser_error_reconnect_required": {
+      "en": "Reconnect to view the live browser.",
+      "zh": "请重新连接以查看实时浏览器。"
+    },
+    "live_browser_failed_title": {
+      "en": "Couldn't connect to browser",
+      "zh": "无法连接到浏览器"
+    },
+    "live_browser_forward": {
+      "en": "Forward",
+      "zh": "前进"
+    },
+    "live_browser_frame_description": {
+      "en": "Live browser page",
+      "zh": "实时浏览器页面"
+    },
+    "live_browser_hand_back": {
+      "en": "Hand back",
+      "zh": "交还控制"
+    },
+    "live_browser_open_url": {
+      "en": "Go to URL",
+      "zh": "前往 URL"
+    },
+    "live_browser_reload": {
+      "en": "Reload",
+      "zh": "重新加载"
+    },
+    "live_browser_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "live_browser_sandbox_stopped_subtitle": {
+      "en": "The agent's workspace is no longer running.",
+      "zh": "智能体的工作区已停止运行。"
+    },
+    "live_browser_sandbox_stopped_title": {
+      "en": "Environment paused",
+      "zh": "环境已暂停"
+    },
+    "live_browser_select_tab": {
+      "en": "Switch browser tab",
+      "zh": "切换浏览器标签页"
+    },
+    "live_browser_stop": {
+      "en": "Stop",
+      "zh": "停止"
+    },
+    "live_browser_take_control": {
+      "en": "Take control",
+      "zh": "接管控制"
+    },
+    "live_browser_unsupported_subtitle": {
+      "en": "Live browser streaming isn't available for this conversation.",
+      "zh": "此对话不支持实时浏览器画面。"
+    },
+    "live_browser_unsupported_title": {
+      "en": "Live view unavailable",
+      "zh": "实时视图不可用"
+    },
+    "live_browser_untitled_tab": {
+      "en": "Untitled tab",
+      "zh": "无标题标签页"
+    },
+    "live_browser_url_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "live_browser_url_dialog_title": {
+      "en": "Go to web address",
+      "zh": "前往网址"
+    },
+    "live_browser_url_go": {
+      "en": "Go",
+      "zh": "前往"
+    },
+    "live_voice_action_allow_mic": {
+      "en": "Allow mic",
+      "zh": "允许麦克风"
+    },
+    "live_voice_action_open_settings": {
+      "en": "Open Settings",
+      "zh": "打开设置"
+    },
+    "live_voice_action_retry": {
+      "en": "Try again",
+      "zh": "重试"
+    },
+    "live_voice_dismiss_a11y": {
+      "en": "Dismiss voice bar",
+      "zh": "关闭语音栏"
+    },
+    "live_voice_end_call_a11y": {
+      "en": "End voice call",
+      "zh": "结束语音通话"
+    },
+    "live_voice_mute_a11y": {
+      "en": "Mute microphone",
+      "zh": "将麦克风静音"
+    },
+    "live_voice_status_connecting": {
+      "en": "Connecting…",
+      "zh": "正在连接…"
+    },
+    "live_voice_status_connecting_muted": {
+      "en": "Connecting · Muted",
+      "zh": "正在连接 · 已静音"
+    },
+    "live_voice_status_listening": {
+      "en": "Listening",
+      "zh": "正在聆听"
+    },
+    "live_voice_status_mic_permission_needed": {
+      "en": "Microphone access needed",
+      "zh": "需要麦克风权限"
+    },
+    "live_voice_status_mic_permission_off": {
+      "en": "Microphone access is off",
+      "zh": "麦克风权限已关闭"
+    },
+    "live_voice_status_muted": {
+      "en": "Muted",
+      "zh": "已静音"
+    },
+    "live_voice_status_reconnecting": {
+      "en": "Reconnecting…",
+      "zh": "正在重新连接…"
+    },
+    "live_voice_status_reconnecting_muted": {
+      "en": "Reconnecting · Muted",
+      "zh": "正在重新连接 · 已静音"
+    },
+    "live_voice_status_speaking": {
+      "en": "Speaking",
+      "zh": "正在说话"
+    },
+    "live_voice_status_speaking_muted": {
+      "en": "Speaking · Muted",
+      "zh": "正在说话 · 已静音"
+    },
+    "live_voice_status_unavailable": {
+      "en": "Voice session unavailable",
+      "zh": "语音会话不可用"
+    },
+    "live_voice_unmute_a11y": {
+      "en": "Unmute microphone",
+      "zh": "取消麦克风静音"
+    },
+    "markdown_agent_embed_open": {
+      "en": "Open file",
+      "zh": "打开文件"
+    },
+    "markdown_agent_embed_subtitle": {
+      "en": "Interactive HTML widget",
+      "zh": "交互式 HTML 组件"
+    },
+    "markdown_alert_caution": {
+      "en": "CAUTION",
+      "zh": "小心"
+    },
+    "markdown_alert_important": {
+      "en": "IMPORTANT",
+      "zh": "重要"
+    },
+    "markdown_alert_note": {
+      "en": "NOTE",
+      "zh": "说明"
+    },
+    "markdown_alert_tip": {
+      "en": "TIP",
+      "zh": "提示"
+    },
+    "markdown_alert_warning": {
+      "en": "WARNING",
+      "zh": "警告"
+    },
+    "markdown_carousel_next": {
+      "en": "Next slide",
+      "zh": "下一张幻灯片"
+    },
+    "markdown_carousel_position": {
+      "en": "%1$d of %2$d",
+      "zh": "%1$d / %2$d"
+    },
+    "markdown_carousel_previous": {
+      "en": "Previous slide",
+      "zh": "上一张幻灯片"
+    },
+    "markdown_carousel_slide": {
+      "en": "Slide",
+      "zh": "幻灯片"
+    },
+    "markdown_code_copied": {
+      "en": "Copied",
+      "zh": "已复制"
+    },
+    "markdown_code_copy": {
+      "en": "Copy",
+      "zh": "复制"
+    },
+    "markdown_code_default_language": {
+      "en": "code",
+      "zh": "代码"
+    },
+    "markdown_code_expand": {
+      "en": "Expand code block",
+      "zh": "展开代码块"
+    },
+    "markdown_code_fullscreen_done": {
+      "en": "Done",
+      "zh": "完成"
+    },
+    "markdown_code_show_all_lines": {
+      "en": "{count, plural, =1 {Show all 1 line} other {Show all # lines}}",
+      "zh": "{count, plural, =1 {显示全部 1 行} other {显示全部 # 行}}"
+    },
+    "markdown_comment_action": {
+      "en": "Comment",
+      "zh": "评论"
+    },
+    "markdown_comment_pin_label": {
+      "en": "Comment %1$d",
+      "zh": "评论 %1$d"
+    },
+    "markdown_details_collapse": {
+      "en": "Collapse",
+      "zh": "收起"
+    },
+    "markdown_details_default_summary": {
+      "en": "Details",
+      "zh": "详细信息"
+    },
+    "markdown_details_expand": {
+      "en": "Expand",
+      "zh": "展开"
+    },
+    "markdown_diff_dedented": {
+      "en": "(dedented -%1$d sp)",
+      "zh": "（缩进 -%1$d 空格）"
+    },
+    "markdown_image_copy": {
+      "en": "Copy image",
+      "zh": "复制图片"
+    },
+    "markdown_image_file_open": {
+      "en": "Open image",
+      "zh": "打开图片"
+    },
+    "markdown_image_options": {
+      "en": "Show image options",
+      "zh": "显示图片选项"
+    },
+    "markdown_image_share": {
+      "en": "Share image",
+      "zh": "分享图片"
+    },
+    "markdown_image_unavailable": {
+      "en": "Preview unavailable",
+      "zh": "无法预览"
+    },
+    "markdown_image_web_load": {
+      "en": "Load image",
+      "zh": "加载图片"
+    },
+    "markdown_image_web_tap_to_load": {
+      "en": "Tap to load image",
+      "zh": "点按加载图片"
+    },
+    "markdown_image_web_tap_to_load_from": {
+      "en": "Tap to load from %1$s",
+      "zh": "点按从 %1$s 加载"
+    },
+    "markdown_plugin_card_default_title": {
+      "en": "Plugin",
+      "zh": "插件"
+    },
+    "markdown_plugin_card_subtitle": {
+      "en": "Connect in Plugins",
+      "zh": "在“插件”中连接"
+    },
+    "markdown_table_expand": {
+      "en": "Expand table",
+      "zh": "展开表格"
+    },
+    "markdown_table_fullscreen_title": {
+      "en": "Table",
+      "zh": "表格"
+    },
+    "markdown_table_mode_cards": {
+      "en": "Cards",
+      "zh": "卡片"
+    },
+    "markdown_table_mode_grid": {
+      "en": "Grid",
+      "zh": "网格"
+    },
+    "markdown_table_row_count": {
+      "en": "{count, plural, =1 {1 row} other {# rows}}",
+      "zh": "{count, plural, =1 {1 行} other {# 行}}"
+    },
+    "markdown_table_show_all_rows": {
+      "en": "{count, plural, =1 {Show all 1 row} other {Show all # rows}}",
+      "zh": "{count, plural, =1 {显示全部 1 行} other {显示全部 # 行}}"
+    },
+    "markdown_table_show_fewer_rows": {
+      "en": "Show fewer rows",
+      "zh": "收起部分行"
+    },
+    "markdown_table_view_mode": {
+      "en": "Table view",
+      "zh": "表格视图"
+    },
+    "markdown_task_checked": {
+      "en": "Done",
+      "zh": "已完成"
+    },
+    "markdown_task_in_progress": {
+      "en": "In progress",
+      "zh": "进行中"
+    },
+    "markdown_task_unchecked": {
+      "en": "Not done",
+      "zh": "未完成"
+    },
+    "mesh_location_cloud": {
+      "en": "Cloud",
+      "zh": "云端"
+    },
+    "mesh_lock_device_not_secured_message": {
+      "en": "Set up a PIN, pattern, password, or biometric lock in Settings to use Remote Control.",
+      "zh": "请在“设置”中设置 PIN 码、图案、密码或生物识别锁屏，以使用远程控制。"
+    },
+    "mesh_lock_device_not_secured_title": {
+      "en": "Screen lock required",
+      "zh": "需要屏幕锁定"
+    },
+    "mesh_lock_message": {
+      "en": "Authenticate to connect to %1$s.",
+      "zh": "请验证身份以连接 %1$s。"
+    },
+    "mesh_lock_title": {
+      "en": "Authentication required",
+      "zh": "需要身份验证"
+    },
+    "mesh_lock_unlock": {
+      "en": "Unlock",
+      "zh": "解锁"
+    },
+    "mesh_machine_unnamed": {
+      "en": "Computer",
+      "zh": "电脑"
+    },
+    "mesh_notice_admin_check_failed_message": {
+      "en": "Couldn't check whether Remote Control is allowed for this account. Try again.",
+      "zh": "无法检查此账号是否允许使用远程控制，请重试。"
+    },
+    "mesh_notice_admin_check_failed_title": {
+      "en": "Unable to verify organization policy",
+      "zh": "无法验证组织策略"
+    },
+    "mesh_notice_admin_disabled_message": {
+      "en": "Your organization administrator turned off Remote Control for this account.",
+      "zh": "你的组织管理员已为此账号关闭远程控制。"
+    },
+    "mesh_notice_admin_disabled_title": {
+      "en": "Remote Control is disabled",
+      "zh": "远程控制已停用"
+    },
+    "mesh_notice_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "mesh_notice_connecting_message": {
+      "en": "Wait until it connects, then try again.",
+      "zh": "请等待连接完成后再重试。"
+    },
+    "mesh_notice_connecting_title": {
+      "en": "Connecting to %1$s…",
+      "zh": "正在连接 %1$s…"
+    },
+    "mesh_notice_device_offline_message": {
+      "en": "Check your internet connection and try again.",
+      "zh": "请检查网络连接后重试。"
+    },
+    "mesh_notice_device_offline_title": {
+      "en": "You're offline",
+      "zh": "你已离线"
+    },
+    "mesh_notice_failed_message": {
+      "en": "Check that the computer is online, then try again.",
+      "zh": "请检查电脑是否在线，然后重试。"
+    },
+    "mesh_notice_failed_title": {
+      "en": "Couldn't connect to %1$s",
+      "zh": "无法连接 %1$s"
+    },
+    "mesh_notice_not_found_title": {
+      "en": "Computer not found",
+      "zh": "找不到电脑"
+    },
+    "mesh_notice_offline_message": {
+      "en": "Make sure the computer is on, awake and running Antigravity.",
+      "zh": "请确保电脑已开机、处于唤醒状态且正在运行 Antigravity。"
+    },
+    "mesh_notice_offline_title": {
+      "en": "%1$s is offline",
+      "zh": "%1$s 已离线"
+    },
+    "mesh_notice_ok": {
+      "en": "OK",
+      "zh": "确定"
+    },
+    "mesh_notice_permission_denied_message": {
+      "en": "Sign in to Antigravity on the computer with this account.",
+      "zh": "请在电脑上使用此账号登录 Antigravity。"
+    },
+    "mesh_notice_permission_denied_title": {
+      "en": "%1$s denied access",
+      "zh": "%1$s 拒绝访问"
+    },
+    "mesh_notice_reconnect": {
+      "en": "Reconnect",
+      "zh": "重新连接"
+    },
+    "mesh_notice_reconnect_failed_title": {
+      "en": "Couldn't reconnect to %1$s",
+      "zh": "无法重新连接 %1$s"
+    },
+    "mesh_notice_reconnecting_title": {
+      "en": "Reconnecting to %1$s…",
+      "zh": "正在重新连接 %1$s…"
+    },
+    "mesh_notice_removed_message": {
+      "en": "This computer is no longer paired with your account.",
+      "zh": "此电脑已不再与你的账号配对。"
+    },
+    "mesh_notice_removed_title": {
+      "en": "%1$s was removed",
+      "zh": "%1$s 已被移除"
+    },
+    "mesh_notice_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "mesh_notice_revoked_message": {
+      "en": "Reconnect to pair this device again with a new identity.",
+      "zh": "请重新连接以使用新身份重新配对此设备。"
+    },
+    "mesh_notice_revoked_title": {
+      "en": "%1$s revoked this device",
+      "zh": "%1$s 已撤销此设备的访问权限"
+    },
+    "mesh_notice_unavailable_message": {
+      "en": "This computer can't run conversations right now.",
+      "zh": "此电脑目前无法运行对话。"
+    },
+    "mesh_notice_unavailable_title": {
+      "en": "%1$s is unavailable",
+      "zh": "%1$s 不可用"
+    },
+    "mesh_notice_update_required_message": {
+      "en": "This computer runs a version of Antigravity that this app can't use.",
+      "zh": "此电脑运行的 Antigravity 版本与本应用不兼容。"
+    },
+    "mesh_notice_update_required_title": {
+      "en": "Update Antigravity on %1$s",
+      "zh": "请在 %1$s 上更新 Antigravity"
+    },
+    "mesh_rotate_identity_confirm": {
+      "en": "Reconnect",
+      "zh": "重新连接"
+    },
+    "mesh_rotate_identity_message": {
+      "en": "This creates a new device key on this device and reconnects to the computer.",
+      "zh": "这将在本设备上创建新的设备密钥并重新连接到电脑。"
+    },
+    "mesh_rotate_identity_title": {
+      "en": "Reconnect with a new identity?",
+      "zh": "要使用新身份重新连接吗？"
+    },
+    "mesh_status_available": {
+      "en": "Available",
+      "zh": "可用"
+    },
+    "mesh_status_connected": {
+      "en": "Connected",
+      "zh": "已连接"
+    },
+    "mesh_status_connected_direct": {
+      "en": "Connected · Direct",
+      "zh": "已连接 · 直连"
+    },
+    "mesh_status_connected_relay": {
+      "en": "Connected · Relayed",
+      "zh": "已连接 · 中继"
+    },
+    "mesh_status_connecting": {
+      "en": "Connecting…",
+      "zh": "正在连接…"
+    },
+    "mesh_status_failed": {
+      "en": "Couldn't connect",
+      "zh": "无法连接"
+    },
+    "mesh_status_locked": {
+      "en": "Locked",
+      "zh": "已锁定"
+    },
+    "mesh_status_offline": {
+      "en": "Offline",
+      "zh": "离线"
+    },
+    "mesh_status_permission_denied": {
+      "en": "Permission denied",
+      "zh": "权限被拒绝"
+    },
+    "mesh_status_reconnecting": {
+      "en": "Reconnecting…",
+      "zh": "正在重新连接…"
+    },
+    "mesh_status_revoked": {
+      "en": "Access revoked",
+      "zh": "访问已撤销"
+    },
+    "mesh_status_screen_lock_required": {
+      "en": "Screen lock required",
+      "zh": "需要屏幕锁定"
+    },
+    "mesh_status_unavailable": {
+      "en": "Unavailable",
+      "zh": "不可用"
+    },
+    "mesh_status_update_required": {
+      "en": "Update required",
+      "zh": "需要更新"
+    },
+    "models_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "models_badge_devs": {
+      "en": "Devs",
+      "zh": "开发版"
+    },
+    "models_badge_preview": {
+      "en": "Preview",
+      "zh": "预览版"
+    },
+    "models_badge_teamfood": {
+      "en": "Teamfood",
+      "zh": "内测版"
+    },
+    "models_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "models_effort_extra": {
+      "en": "Extra",
+      "zh": "超高"
+    },
+    "models_effort_extra_detail": {
+      "en": "Thinks even longer on tough problems",
+      "zh": "针对棘手问题进一步延长思考"
+    },
+    "models_effort_footer": {
+      "en": "Higher effort thinks longer before answering.",
+      "zh": "思考强度越高，回答前的思考时间越长。"
+    },
+    "models_effort_high": {
+      "en": "High",
+      "zh": "高"
+    },
+    "models_effort_high_detail": {
+      "en": "Thinks longer on hard problems",
+      "zh": "针对难题进行更长时间思考"
+    },
+    "models_effort_low": {
+      "en": "Low",
+      "zh": "低"
+    },
+    "models_effort_low_detail": {
+      "en": "Quickest replies, light thinking",
+      "zh": "回复最快，轻度思考"
+    },
+    "models_effort_max": {
+      "en": "Max",
+      "zh": "最高"
+    },
+    "models_effort_max_detail": {
+      "en": "Thinks the longest on the hardest work",
+      "zh": "针对最难任务进行最长时间思考"
+    },
+    "models_effort_medium": {
+      "en": "Medium",
+      "zh": "中"
+    },
+    "models_effort_medium_detail": {
+      "en": "Balanced for most tasks",
+      "zh": "均衡模式，适合大多数任务"
+    },
+    "models_effort_row_title": {
+      "en": "Effort",
+      "zh": "思考强度"
+    },
+    "models_empty": {
+      "en": "No models available",
+      "zh": "暂无可用模型"
+    },
+    "models_loading": {
+      "en": "Loading models…",
+      "zh": "正在加载模型…"
+    },
+    "models_more_models_title": {
+      "en": "More models",
+      "zh": "更多模型"
+    },
+    "models_orchestrator_default_planner": {
+      "en": "Default",
+      "zh": "默认"
+    },
+    "models_orchestrator_default_planner_detail": {
+      "en": "Server default planner",
+      "zh": "服务器默认规划器"
+    },
+    "models_orchestrator_title": {
+      "en": "Orchestrator",
+      "zh": "编排器"
+    },
+    "models_out_of_quota": {
+      "en": "Out of quota",
+      "zh": "配额已用完"
+    },
+    "models_quota_resets": {
+      "en": "Resets %1$s",
+      "zh": "%1$s 重置"
+    },
+    "models_refresh_failed": {
+      "en": "Couldn't refresh models.",
+      "zh": "无法刷新模型列表。"
+    },
+    "models_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "models_selected_state": {
+      "en": "Selected",
+      "zh": "已选择"
+    },
+    "models_title": {
+      "en": "Select model",
+      "zh": "选择模型"
+    },
+    "navigation_detail_placeholder": {
+      "en": "Select a conversation, or start a new run",
+      "zh": "选择一个对话，或新建任务"
+    },
+    "navigation_hide_conversation": {
+      "en": "Hide conversation",
+      "zh": "隐藏对话"
+    },
+    "navigation_hide_list": {
+      "en": "Hide conversation list",
+      "zh": "隐藏对话列表"
+    },
+    "navigation_icon_arrow_content_description": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "navigation_resize_conversation": {
+      "en": "Resize conversation",
+      "zh": "调整对话区域大小"
+    },
+    "navigation_resize_list": {
+      "en": "Resize conversation list",
+      "zh": "调整对话列表大小"
+    },
+    "navigation_show_conversation": {
+      "en": "Show conversation",
+      "zh": "显示对话"
+    },
+    "navigation_show_list": {
+      "en": "Show conversation list",
+      "zh": "显示对话列表"
+    },
+    "needs_input_notification_text": {
+      "en": "Your agent paused and is waiting for your response.",
+      "zh": "你的智能体已暂停，正在等待你的回复。"
+    },
+    "needs_input_notification_title": {
+      "en": "%1$s needs your input",
+      "zh": "%1$s 需要你的输入"
+    },
+    "needs_you_channel_description": {
+      "en": "When an agent asks a question or needs your permission",
+      "zh": "当智能体提问或需要你的权限时"
+    },
+    "needs_you_channel_name": {
+      "en": "Needs you",
+      "zh": "待你确认"
+    },
+    "newrun_branch_default": {
+      "en": "Default",
+      "zh": "默认"
+    },
+    "newrun_branch_description": {
+      "en": "Branch %1$s",
+      "zh": "分支 %1$s"
+    },
+    "newrun_branded_access_message_no_computer": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run %1$s agents. Connect a computer in Remote Control to run locally.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行 %1$s 智能体。请在远程控制中连接电脑以在本地运行。"
+    },
+    "newrun_branded_access_message_no_rc": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run %1$s agents.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行 %1$s 智能体。"
+    },
+    "newrun_branded_access_message_with_computer": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run %1$s agents. Switch to a connected computer instead.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行 %1$s 智能体。请改为切换至已连接的电脑。"
+    },
+    "newrun_branded_access_title": {
+      "en": "%1$s requires Google One AI",
+      "zh": "使用 %1$s 需要 Google One AI"
+    },
+    "newrun_branded_access_unavailable_message_no_computer": {
+      "en": "%1$s agents aren't available for this account. Connect a computer in Remote Control to run locally.",
+      "zh": "此账号无法使用 %1$s 智能体。请在远程控制中连接电脑以在本地运行。"
+    },
+    "newrun_branded_access_unavailable_message_no_rc": {
+      "en": "%1$s agents aren't available for this account.",
+      "zh": "此账号无法使用 %1$s 智能体。"
+    },
+    "newrun_branded_access_unavailable_message_with_computer": {
+      "en": "%1$s agents aren't available for this account. Switch to a connected computer instead.",
+      "zh": "此账号无法使用 %1$s 智能体。请改为切换至已连接的电脑。"
+    },
+    "newrun_branded_admin_disabled_message_no_computer": {
+      "en": "%1$s agents are turned off by your administrator. Connect a computer in Remote Control to run locally.",
+      "zh": "管理员已停用 %1$s 智能体。请在远程控制中连接电脑以在本地运行。"
+    },
+    "newrun_branded_admin_disabled_message_no_rc": {
+      "en": "%1$s agents are turned off by your administrator. Contact your administrator for access.",
+      "zh": "管理员已停用 %1$s 智能体。请联系管理员获取访问权限。"
+    },
+    "newrun_branded_admin_disabled_message_with_computer": {
+      "en": "%1$s agents are turned off by your administrator. Switch to a connected computer instead.",
+      "zh": "管理员已停用 %1$s 智能体。请改为切换至已连接的电脑。"
+    },
+    "newrun_branded_location_not_eligible_message_no_computer": {
+      "en": "%1$s agents aren't available in your current location. Connect a computer in Remote Control to run locally.",
+      "zh": "你当前所在地区暂不支持 %1$s 智能体。请在远程控制中连接电脑以在本地运行。"
+    },
+    "newrun_branded_location_not_eligible_message_no_rc": {
+      "en": "%1$s agents aren't available in your current location.",
+      "zh": "你当前所在地区暂不支持 %1$s 智能体。"
+    },
+    "newrun_branded_location_not_eligible_message_with_computer": {
+      "en": "%1$s agents aren't available in your current location. Switch to a connected computer instead.",
+      "zh": "你当前所在地区暂不支持 %1$s 智能体。请改为切换至已连接的电脑。"
+    },
+    "newrun_branded_location_not_eligible_title": {
+      "en": "%1$s unavailable in your location",
+      "zh": "%1$s 在当前地区不可用"
+    },
+    "newrun_branded_unavailable_message": {
+      "en": "%1$s agents aren't included with this account. Connect a computer to use Remote Control.",
+      "zh": "此账号未包含 %1$s 智能体。请连接电脑以使用远程控制。"
+    },
+    "newrun_branded_unavailable_title": {
+      "en": "%1$s agents unavailable",
+      "zh": "%1$s 智能体不可用"
+    },
+    "newrun_branded_unavailable_upgrade_message": {
+      "en": "Upgrade your plan to run agents in %1$s, or connect a computer to use Remote Control.",
+      "zh": "升级方案即可在 %1$s 中运行智能体，或连接电脑以使用远程控制。"
+    },
+    "newrun_branded_unavailable_upgrade_message_no_rc": {
+      "en": "Upgrade your plan to run agents in %1$s.",
+      "zh": "升级方案即可在 %1$s 中运行智能体。"
+    },
+    "newrun_change_branch": {
+      "en": "Change branch",
+      "zh": "切换分支"
+    },
+    "newrun_change_branches": {
+      "en": "Change branches",
+      "zh": "更改分支"
+    },
+    "newrun_change_project": {
+      "en": "Change project",
+      "zh": "切换项目"
+    },
+    "newrun_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "newrun_cloud_access_choose_computer": {
+      "en": "Choose computer",
+      "zh": "选择电脑"
+    },
+    "newrun_cloud_access_message_no_computer": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run Cloud agents. Connect a computer in Remote Control to run locally.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行云端智能体。请在远程控制中连接电脑以在本地运行。"
+    },
+    "newrun_cloud_access_message_no_rc": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run Cloud agents.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行云端智能体。"
+    },
+    "newrun_cloud_access_message_with_computer": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run Cloud agents. Switch to a connected computer instead.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行云端智能体。请改为切换至已连接的电脑。"
+    },
+    "newrun_cloud_access_title": {
+      "en": "Cloud requires Google One AI",
+      "zh": "使用云端需要 Google One AI"
+    },
+    "newrun_cloud_access_unavailable_message_no_computer": {
+      "en": "Cloud agents aren't available for this account. Connect a computer in Remote Control to run locally.",
+      "zh": "此账号无法使用云端智能体。请在远程控制中连接电脑以在本地运行。"
+    },
+    "newrun_cloud_access_unavailable_message_no_rc": {
+      "en": "Cloud agents aren't available for this account.",
+      "zh": "此账号无法使用云端智能体。"
+    },
+    "newrun_cloud_access_unavailable_message_with_computer": {
+      "en": "Cloud agents aren't available for this account. Switch to a connected computer instead.",
+      "zh": "此账号无法使用云端智能体。请改为切换至已连接的电脑。"
+    },
+    "newrun_cloud_access_use_computer": {
+      "en": "Use %1$s",
+      "zh": "使用 %1$s"
+    },
+    "newrun_cloud_admin_disabled_message_no_computer": {
+      "en": "Cloud agents are turned off by your administrator. Connect a computer in Remote Control to run locally.",
+      "zh": "管理员已停用云端智能体。请在远程控制中连接电脑以在本地运行。"
+    },
+    "newrun_cloud_admin_disabled_message_no_rc": {
+      "en": "Cloud agents are turned off by your administrator. Contact your administrator for access.",
+      "zh": "管理员已停用云端智能体。请联系管理员获取访问权限。"
+    },
+    "newrun_cloud_admin_disabled_message_with_computer": {
+      "en": "Cloud agents are turned off by your administrator. Switch to a connected computer instead.",
+      "zh": "管理员已停用云端智能体。请改为切换至已连接的电脑。"
+    },
+    "newrun_cloud_location_not_eligible_message_no_computer": {
+      "en": "Cloud agents aren't available in your current location. Connect a computer in Remote Control to run locally.",
+      "zh": "你当前所在地区暂不支持云端智能体。请在远程控制中连接电脑以在本地运行。"
+    },
+    "newrun_cloud_location_not_eligible_message_no_rc": {
+      "en": "Cloud agents aren't available in your current location.",
+      "zh": "你当前所在地区暂不支持云端智能体。"
+    },
+    "newrun_cloud_location_not_eligible_message_with_computer": {
+      "en": "Cloud agents aren't available in your current location. Switch to a connected computer instead.",
+      "zh": "你当前所在地区暂不支持云端智能体。请改为切换至已连接的电脑。"
+    },
+    "newrun_cloud_location_not_eligible_title": {
+      "en": "Cloud unavailable in your location",
+      "zh": "云端在当前地区不可用"
+    },
+    "newrun_connect_computer": {
+      "en": "Connect a computer",
+      "zh": "连接电脑"
+    },
+    "newrun_create_project_failed": {
+      "en": "Couldn't create the project",
+      "zh": "无法创建项目"
+    },
+    "newrun_create_project_other": {
+      "en": "Couldn't create the project. Try again.",
+      "zh": "无法创建项目，请重试。"
+    },
+    "newrun_create_project_refused": {
+      "en": "Your account can't create this project right now. Check your GitHub connection, then try again.",
+      "zh": "你的账号目前无法创建此项目。请检查 GitHub 关联状态后重试。"
+    },
+    "newrun_create_project_unreachable": {
+      "en": "Couldn't reach the server, so the project wasn't created. Try again.",
+      "zh": "无法连接到服务器，因此未能创建项目，请重试。"
+    },
+    "newrun_environment_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "newrun_environment_title": {
+      "en": "Environment",
+      "zh": "环境"
+    },
+    "newrun_greeting_afternoon_named": {
+      "en": "Afternoon, %1$s",
+      "zh": "下午好，%1$s"
+    },
+    "newrun_greeting_evening_named": {
+      "en": "Evening, %1$s",
+      "zh": "晚上好，%1$s"
+    },
+    "newrun_greeting_morning_named": {
+      "en": "Morning, %1$s",
+      "zh": "早上好，%1$s"
+    },
+    "newrun_greeting_question": {
+      "en": "What should we work on?",
+      "zh": "接下来想处理什么？"
+    },
+    "newrun_new_worktree_description": {
+      "en": "New worktree from branch %1$s",
+      "zh": "基于分支 %1$s 新建 Worktree"
+    },
+    "newrun_no_project": {
+      "en": "No project",
+      "zh": "无项目"
+    },
+    "newrun_ok": {
+      "en": "OK",
+      "zh": "确定"
+    },
+    "newrun_placeholder": {
+      "en": "Describe a task or ask a question",
+      "zh": "描述任务或提出问题"
+    },
+    "newrun_plan_upgrade_message": {
+      "en": "Your current plan does not include remote agent environments.",
+      "zh": "你当前的方案不包含远程智能体环境。"
+    },
+    "newrun_plan_upgrade_title": {
+      "en": "Plan upgrade required",
+      "zh": "需要升级方案"
+    },
+    "newrun_project_creating": {
+      "en": "Creating…",
+      "zh": "正在创建…"
+    },
+    "newrun_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "newrun_start_access_denied": {
+      "en": "Personal Google accounts need an active Google One AI Pro or Ultra plan to run Remote Agents.",
+      "zh": "个人 Google 账号需要有效的 Google One AI Pro 或 Ultra 方案才能运行远程智能体。"
+    },
+    "newrun_start_access_denied_unavailable": {
+      "en": "Remote agents aren't available for this account.",
+      "zh": "此账号无法使用远程智能体。"
+    },
+    "newrun_start_failed": {
+      "en": "Couldn't start the run",
+      "zh": "无法启动任务"
+    },
+    "newrun_start_location_not_eligible": {
+      "en": "Cloud agents aren't available in your current location.",
+      "zh": "你当前所在地区暂不支持云端智能体。"
+    },
+    "newrun_start_not_sent": {
+      "en": "Nothing was sent. Try again.",
+      "zh": "消息未发送，请重试。"
+    },
+    "newrun_start_rejected": {
+      "en": "The agent couldn't accept this message. Change it and send again.",
+      "zh": "智能体无法接受此消息，请修改后重新发送。"
+    },
+    "newrun_start_unconfirmed": {
+      "en": "Couldn't confirm whether the run started. Your message is still here. Check your conversations before you retry.",
+      "zh": "无法确认任务是否已启动。你的消息已保留，请先查看对话列表再重试。"
+    },
+    "newrun_unavailable_message": {
+      "en": "Cloud agents aren't included with this account. Connect a computer to use Remote Control.",
+      "zh": "此账号未包含云端智能体。请连接电脑以使用远程控制。"
+    },
+    "newrun_unavailable_title": {
+      "en": "Cloud agents unavailable",
+      "zh": "云端智能体不可用"
+    },
+    "newrun_unavailable_upgrade_message": {
+      "en": "Upgrade your plan to run agents in Cloud, or connect a computer to use Remote Control.",
+      "zh": "升级方案即可在云端运行智能体，或连接电脑以使用远程控制。"
+    },
+    "newrun_unavailable_upgrade_message_no_rc": {
+      "en": "Upgrade your plan to run agents in Cloud.",
+      "zh": "升级方案即可在云端运行智能体。"
+    },
+    "newrun_upgrade": {
+      "en": "Upgrade",
+      "zh": "升级"
+    },
+    "newrun_worktree_local": {
+      "en": "Local checkout",
+      "zh": "本地检出"
+    },
+    "newrun_worktree_new": {
+      "en": "New worktree",
+      "zh": "新建 Worktree"
+    },
+    "notification_action_reply": {
+      "en": "Reply",
+      "zh": "回复"
+    },
+    "notification_public_input_needed": {
+      "en": "Your agent is waiting for your response.",
+      "zh": "你的智能体正在等待你的回复。"
+    },
+    "notification_public_task_complete": {
+      "en": "Your agent finished a task.",
+      "zh": "你的智能体已完成一项任务。"
+    },
+    "notification_reply_failed": {
+      "en": "Couldn’t send your answer. Open the app to answer.",
+      "zh": "无法发送你的回复。请打开应用回复。"
+    },
+    "notification_reply_hint": {
+      "en": "Enter your answer…",
+      "zh": "输入你的回答…"
+    },
+    "notification_reply_not_waiting": {
+      "en": "The agent isn’t waiting for this answer anymore.",
+      "zh": "智能体已不再等待此回复。"
+    },
+    "notification_reply_sent": {
+      "en": "Answer sent",
+      "zh": "回复已发送"
+    },
+    "notification_you": {
+      "en": "You",
+      "zh": "你"
+    },
+    "onboarding_beat1_summary": {
+      "en": "Ask for a change and an agent gets to work.",
+      "zh": "提出修改需求，智能体即刻开始处理。"
+    },
+    "onboarding_beat1_title": {
+      "en": "Meet your agents",
+      "zh": "认识你的智能体"
+    },
+    "onboarding_beat2_summary": {
+      "en": "Run in the cloud or use Remote Control on your computer.",
+      "zh": "在云端运行，或在电脑上使用远程控制。"
+    },
+    "onboarding_beat2_title": {
+      "en": "Cloud or computer",
+      "zh": "云端或电脑"
+    },
+    "onboarding_beat3_summary": {
+      "en": "Get a ping when an agent needs your OK.",
+      "zh": "智能体需要你确认时，立即收到通知。"
+    },
+    "onboarding_beat3_title": {
+      "en": "You stay in charge",
+      "zh": "一切尽在掌控"
+    },
+    "onboarding_continue_a11y": {
+      "en": "Continue",
+      "zh": "继续"
+    },
+    "onboarding_get_started": {
+      "en": "Get started",
+      "zh": "开始使用"
+    },
+    "onboarding_maybe_later": {
+      "en": "Maybe later",
+      "zh": "以后再说"
+    },
+    "onboarding_page_indicator_a11y": {
+      "en": "Page %1$d of %2$d",
+      "zh": "第 %1$d 页，共 %2$d 页"
+    },
+    "onboarding_scene1_agent_title": {
+      "en": "Fixing the flaky login test",
+      "zh": "正在修复不稳定的登录测试"
+    },
+    "onboarding_scene1_diff_detail": {
+      "en": "Waits for the session",
+      "zh": "等待会话就绪"
+    },
+    "onboarding_scene1_placeholder": {
+      "en": "Ask anything",
+      "zh": "随便问点什么"
+    },
+    "onboarding_scene1_prompt": {
+      "en": "Fix the flaky login test",
+      "zh": "修复不稳定的登录测试"
+    },
+    "onboarding_scene2_cloud_detail": {
+      "en": "Keeps going while locked",
+      "zh": "锁屏后也能持续运行"
+    },
+    "onboarding_scene2_cloud_title": {
+      "en": "Runs in the cloud",
+      "zh": "云端运行"
+    },
+    "onboarding_scene2_done_tag": {
+      "en": "Done",
+      "zh": "完成"
+    },
+    "onboarding_scene2_passed_title": {
+      "en": "42 passed",
+      "zh": "42 项通过"
+    },
+    "onboarding_scene2_remote_control_detail": {
+      "en": "Your paired computer",
+      "zh": "已配对的电脑"
+    },
+    "onboarding_scene2_remote_control_title": {
+      "en": "Remote Control",
+      "zh": "远程控制"
+    },
+    "onboarding_scene2_terminal_edit": {
+      "en": "Editing login_test.ts",
+      "zh": "正在编辑 login_test.ts"
+    },
+    "onboarding_scene3_allow": {
+      "en": "Allow",
+      "zh": "允许"
+    },
+    "onboarding_scene3_banner_body": {
+      "en": "Your agent needs your OK",
+      "zh": "智能体需要你确认"
+    },
+    "onboarding_scene3_card_title": {
+      "en": "Run this command?",
+      "zh": "运行此命令？"
+    },
+    "onboarding_scene3_deny": {
+      "en": "Deny",
+      "zh": "拒绝"
+    },
+    "onboarding_scene3_earlier_body": {
+      "en": "42 tests passed",
+      "zh": "42 项测试已通过"
+    },
+    "onboarding_scene3_earlier_time": {
+      "en": "2m",
+      "zh": "2 分钟前"
+    },
+    "onboarding_scene3_now_time": {
+      "en": "now",
+      "zh": "刚刚"
+    },
+    "onboarding_skip": {
+      "en": "Skip",
+      "zh": "跳过"
+    },
+    "onboarding_telemetry_caption": {
+      "en": "Share interaction, usage, and diagnostic data with Google. You can change this anytime in Settings.",
+      "zh": "与 Google 分享互动、使用情况和诊断数据。你可以随时在“设置”中更改此选项。"
+    },
+    "onboarding_telemetry_save_failed": {
+      "en": "Couldn't update telemetry setting. Try again.",
+      "zh": "无法更新遥测设置，请重试。"
+    },
+    "onboarding_telemetry_title": {
+      "en": "Help improve Antigravity",
+      "zh": "帮助改进 Antigravity"
+    },
+    "onboarding_turn_on_notifications": {
+      "en": "Turn on notifications",
+      "zh": "开启通知"
+    },
+    "other_account_link_message": {
+      "en": "This link is for %1$s",
+      "zh": "此链接属于 %1$s"
+    },
+    "other_account_push_message": {
+      "en": "This notification is for %1$s",
+      "zh": "此通知属于 %1$s"
+    },
+    "other_account_push_switch": {
+      "en": "Switch",
+      "zh": "切换"
+    },
+    "panes_hide_conversation": {
+      "en": "Hide conversation",
+      "zh": "隐藏对话"
+    },
+    "panes_hide_list": {
+      "en": "Hide conversation list",
+      "zh": "隐藏对话列表"
+    },
+    "panes_show_conversation": {
+      "en": "Show conversation",
+      "zh": "显示对话"
+    },
+    "panes_show_list": {
+      "en": "Show conversation list",
+      "zh": "显示对话列表"
+    },
+    "pending_accordion_not_selected_collapsed": {
+      "en": "Not selected, collapsed",
+      "zh": "未选中，已收起"
+    },
+    "pending_accordion_not_selected_expanded": {
+      "en": "Not selected, expanded",
+      "zh": "未选中，已展开"
+    },
+    "pending_accordion_selected_collapsed": {
+      "en": "Selected, collapsed",
+      "zh": "已选中，已收起"
+    },
+    "pending_accordion_selected_expanded": {
+      "en": "Selected, expanded",
+      "zh": "已选中，已展开"
+    },
+    "pending_allow": {
+      "en": "Allow",
+      "zh": "允许"
+    },
+    "pending_allow_always": {
+      "en": "Allow always",
+      "zh": "始终允许"
+    },
+    "pending_allow_conversation": {
+      "en": "Allow for this conversation",
+      "zh": "在此对话中允许"
+    },
+    "pending_allow_once": {
+      "en": "Allow once",
+      "zh": "仅本次允许"
+    },
+    "pending_answer_field_label": {
+      "en": "Answer",
+      "zh": "回答"
+    },
+    "pending_approval_scope_menu": {
+      "en": "Approval scope",
+      "zh": "批准范围"
+    },
+    "pending_ask_type_allow_browser": {
+      "en": "Allow browser",
+      "zh": "允许使用浏览器"
+    },
+    "pending_ask_type_answer_question": {
+      "en": "Answer question",
+      "zh": "回答问题"
+    },
+    "pending_ask_type_command_input": {
+      "en": "Command input",
+      "zh": "命令输入"
+    },
+    "pending_ask_type_file_access": {
+      "en": "File access",
+      "zh": "文件访问"
+    },
+    "pending_ask_type_folder_access": {
+      "en": "Folder access",
+      "zh": "文件夹访问"
+    },
+    "pending_ask_type_grant_access": {
+      "en": "Grant access",
+      "zh": "授予访问权限"
+    },
+    "pending_ask_type_question_progress": {
+      "en": "Question %1$d of %2$d",
+      "zh": "问题 %1$d/%2$d"
+    },
+    "pending_ask_type_review_plan": {
+      "en": "Review plan",
+      "zh": "审核计划"
+    },
+    "pending_ask_type_run_command": {
+      "en": "Run command",
+      "zh": "运行命令"
+    },
+    "pending_ask_type_use_mcp_tool": {
+      "en": "Use MCP tool",
+      "zh": "使用 MCP 工具"
+    },
+    "pending_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "pending_browser_capture_screenshot_prompt": {
+      "en": "Allow the agent to capture a browser screenshot?",
+      "zh": "允许智能体截取浏览器屏幕截图吗？"
+    },
+    "pending_browser_capture_screenshot_title": {
+      "en": "Capture browser screenshot",
+      "zh": "截取浏览器屏幕截图"
+    },
+    "pending_browser_execute_js_prompt": {
+      "en": "Allow the agent to run JavaScript in the browser?",
+      "zh": "允许智能体在浏览器中运行 JavaScript 吗？"
+    },
+    "pending_browser_execute_js_title": {
+      "en": "Run browser JavaScript",
+      "zh": "运行浏览器 JavaScript"
+    },
+    "pending_browser_open_url_prompt": {
+      "en": "Allow the agent to open this URL in the browser?",
+      "zh": "允许智能体在浏览器中打开此 URL 吗？"
+    },
+    "pending_browser_open_url_title": {
+      "en": "Open browser URL",
+      "zh": "打开浏览器 URL"
+    },
+    "pending_browser_read_url_prompt": {
+      "en": "Allow the agent to read content from this URL?",
+      "zh": "允许智能体读取此 URL 的内容吗？"
+    },
+    "pending_browser_read_url_title": {
+      "en": "Read URL content",
+      "zh": "读取 URL 内容"
+    },
+    "pending_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "pending_decline": {
+      "en": "Decline",
+      "zh": "拒绝"
+    },
+    "pending_deny": {
+      "en": "Deny",
+      "zh": "拒绝"
+    },
+    "pending_deny_and_send": {
+      "en": "Deny & send",
+      "zh": "拒绝并发送"
+    },
+    "pending_deny_instructions_placeholder": {
+      "en": "Tell the agent what to do instead…",
+      "zh": "告诉智能体改为执行什么操作…"
+    },
+    "pending_deny_with_instructions": {
+      "en": "Deny with instructions…",
+      "zh": "拒绝并附带说明…"
+    },
+    "pending_done": {
+      "en": "Done",
+      "zh": "完成"
+    },
+    "pending_edit_target": {
+      "en": "Edit target",
+      "zh": "编辑目标"
+    },
+    "pending_elicitation_unsupported_subtitle": {
+      "en": "Form input isn’t available on mobile yet.",
+      "zh": "移动端暂不支持表单输入。"
+    },
+    "pending_free_text_placeholder": {
+      "en": "Enter your answer…",
+      "zh": "输入你的回答…"
+    },
+    "pending_global_allow_body": {
+      "en": "The agent won’t ask again before matching actions in any conversation.",
+      "zh": "智能体在任何对话中执行匹配的操作前都将不再询问。"
+    },
+    "pending_global_allow_confirm": {
+      "en": "Yes, and always allow",
+      "zh": "是，且始终允许"
+    },
+    "pending_global_allow_title": {
+      "en": "Save this rule for all conversations?",
+      "zh": "将此规则保存到所有对话？"
+    },
+    "pending_menu_collapsed": {
+      "en": "Collapsed",
+      "zh": "已折叠"
+    },
+    "pending_menu_expanded": {
+      "en": "Expanded",
+      "zh": "已展开"
+    },
+    "pending_more_ways_to_deny_menu": {
+      "en": "More ways to deny",
+      "zh": "更多拒绝方式"
+    },
+    "pending_next": {
+      "en": "Next",
+      "zh": "下一步"
+    },
+    "pending_permission_fallback_title": {
+      "en": "Permission request",
+      "zh": "权限请求"
+    },
+    "pending_permission_run_target_fallback": {
+      "en": "Run %1$s?",
+      "zh": "运行 %1$s？"
+    },
+    "pending_select_all_that_apply": {
+      "en": "Select all that apply",
+      "zh": "选择所有适用项"
+    },
+    "pending_show_full_text": {
+      "en": "Show more",
+      "zh": "显示更多"
+    },
+    "pending_show_less_text": {
+      "en": "Show less",
+      "zh": "显示更少"
+    },
+    "pending_skip": {
+      "en": "Skip",
+      "zh": "跳过"
+    },
+    "pending_skip_all": {
+      "en": "Skip all",
+      "zh": "全部跳过"
+    },
+    "pending_submit": {
+      "en": "Submit",
+      "zh": "提交"
+    },
+    "pending_submit_all": {
+      "en": "Submit all",
+      "zh": "全部提交"
+    },
+    "pending_target_placeholder": {
+      "en": "Target",
+      "zh": "目标"
+    },
+    "pending_unknown_decline_only_subtitle": {
+      "en": "Mobile can’t approve this type of request yet.",
+      "zh": "移动端暂不支持批准此类请求。"
+    },
+    "pending_write_in_multi": {
+      "en": "Other / additional answer…",
+      "zh": "其他/补充回答…"
+    },
+    "pending_write_in_multi_placeholder": {
+      "en": "Type an additional answer…",
+      "zh": "输入补充回答…"
+    },
+    "pending_write_in_single": {
+      "en": "Other…",
+      "zh": "其他…"
+    },
+    "pending_write_in_single_placeholder": {
+      "en": "Type a custom response…",
+      "zh": "输入自定义回复…"
+    },
+    "permission_preset_auto": {
+      "en": "Auto",
+      "zh": "自动"
+    },
+    "permission_preset_auto_description": {
+      "en": "Automatically decide when to ask for approval.",
+      "zh": "自动决定何时请求审批。"
+    },
+    "permission_preset_default": {
+      "en": "Default",
+      "zh": "默认"
+    },
+    "permission_preset_default_badge": {
+      "en": "From settings",
+      "zh": "来自设置"
+    },
+    "permission_preset_default_description": {
+      "en": "Run sandboxed commands; ask for sensitive actions.",
+      "zh": "运行沙盒内的命令；敏感操作前先询问。"
+    },
+    "permission_preset_request_review": {
+      "en": "Request review",
+      "zh": "请求审核"
+    },
+    "permission_preset_request_review_description": {
+      "en": "Ask before running any command.",
+      "zh": "运行任何命令前都先询问。"
+    },
+    "permission_preset_turbo": {
+      "en": "Turbo",
+      "zh": "极速"
+    },
+    "permission_preset_turbo_description": {
+      "en": "Run all commands without asking.",
+      "zh": "直接运行所有命令，无需询问。"
+    },
+    "permission_sheet_ceiling_notice": {
+      "en": "Some presets are restricted by your organization's administrator.",
+      "zh": "部分预设受组织管理员限制。"
+    },
+    "permission_sheet_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "permission_sheet_locked_admin": {
+      "en": "Permissions are locked by your organization's administrator.",
+      "zh": "权限已被组织管理员锁定。"
+    },
+    "permission_sheet_locked_remote_control": {
+      "en": "Permissions for this computer are managed in its desktop settings.",
+      "zh": "此电脑的权限通过其桌面端设置进行管理。"
+    },
+    "permission_sheet_locked_running": {
+      "en": "Permissions can't be changed while the agent is running.",
+      "zh": "智能体运行时无法更改权限。"
+    },
+    "permission_sheet_save_failed": {
+      "en": "Couldn't update permissions. Try again.",
+      "zh": "无法更新权限，请重试。"
+    },
+    "permission_sheet_title": {
+      "en": "Permissions",
+      "zh": "权限"
+    },
+    "plugins_account_default": {
+      "en": "Default",
+      "zh": "默认"
+    },
+    "plugins_account_default_labeled": {
+      "en": "Default · %1$s",
+      "zh": "默认 · %1$s"
+    },
+    "plugins_account_fallback": {
+      "en": "Account",
+      "zh": "账号"
+    },
+    "plugins_add": {
+      "en": "Add",
+      "zh": "添加"
+    },
+    "plugins_add_account": {
+      "en": "Add account",
+      "zh": "添加账号"
+    },
+    "plugins_add_account_provider": {
+      "en": "Add %1$s account",
+      "zh": "添加 %1$s 账号"
+    },
+    "plugins_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "plugins_branded_title": {
+      "en": "%1$s plugins",
+      "zh": "%1$s 插件"
+    },
+    "plugins_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "plugins_clear_search": {
+      "en": "Clear search",
+      "zh": "清除搜索"
+    },
+    "plugins_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "plugins_close_search": {
+      "en": "Close search",
+      "zh": "关闭搜索"
+    },
+    "plugins_cloud_title": {
+      "en": "Cloud plugins",
+      "zh": "云端插件"
+    },
+    "plugins_computer_offline": {
+      "en": "Your computer is offline. Reconnect it to view and manage its plugins.",
+      "zh": "你的电脑已离线。请重新连接电脑以查看和管理其插件。"
+    },
+    "plugins_computer_title": {
+      "en": "Computer plugins",
+      "zh": "电脑插件"
+    },
+    "plugins_connect": {
+      "en": "Connect",
+      "zh": "连接"
+    },
+    "plugins_connect_provider": {
+      "en": "Connect %1$s",
+      "zh": "连接 %1$s"
+    },
+    "plugins_connected": {
+      "en": "Connected",
+      "zh": "已连接"
+    },
+    "plugins_disable": {
+      "en": "Disable",
+      "zh": "停用"
+    },
+    "plugins_disabled": {
+      "en": "Disabled",
+      "zh": "已停用"
+    },
+    "plugins_disabled_by_org": {
+      "en": "Disabled by your organization.",
+      "zh": "已由你的组织停用。"
+    },
+    "plugins_disconnect": {
+      "en": "Disconnect",
+      "zh": "断开连接"
+    },
+    "plugins_empty_browse": {
+      "en": "No plugins are available",
+      "zh": "暂无可用插件"
+    },
+    "plugins_empty_installed": {
+      "en": "You haven’t added any plugins",
+      "zh": "你尚未添加任何插件"
+    },
+    "plugins_empty_installed_computer": {
+      "en": "No plugins installed on this computer",
+      "zh": "此电脑上未安装任何插件"
+    },
+    "plugins_empty_installed_machine": {
+      "en": "No plugins installed on %1$s",
+      "zh": "%1$s 上未安装任何插件"
+    },
+    "plugins_enable": {
+      "en": "Enable",
+      "zh": "启用"
+    },
+    "plugins_environment_cloud": {
+      "en": "Cloud",
+      "zh": "云端"
+    },
+    "plugins_environment_computer": {
+      "en": "Computer",
+      "zh": "电脑"
+    },
+    "plugins_environment_picker": {
+      "en": "Switch plugin environment",
+      "zh": "切换插件环境"
+    },
+    "plugins_error_admin_message": {
+      "en": "This plugin is disabled by your organization.",
+      "zh": "此插件已由你的组织停用。"
+    },
+    "plugins_error_admin_title": {
+      "en": "Plugin disabled",
+      "zh": "插件已停用"
+    },
+    "plugins_error_computer_setup_message": {
+      "en": "Finish setting up or signing in to this plugin in Antigravity on your computer.",
+      "zh": "请在电脑上的 Antigravity 中完成此插件的设置或登录。"
+    },
+    "plugins_error_computer_setup_title": {
+      "en": "Finish setup on computer",
+      "zh": "请在电脑上完成设置"
+    },
+    "plugins_error_sign_in_message": {
+      "en": "The sign-in page for this plugin couldn’t open. Try again later.",
+      "zh": "无法打开此插件的登录页面，请稍后重试。"
+    },
+    "plugins_error_sign_in_title": {
+      "en": "Couldn’t open sign-in",
+      "zh": "无法打开登录页面"
+    },
+    "plugins_error_update_message": {
+      "en": "Something went wrong. Check your connection and try again.",
+      "zh": "出了点问题。请检查网络连接后重试。"
+    },
+    "plugins_error_update_title": {
+      "en": "Couldn’t update plugin",
+      "zh": "无法更新插件"
+    },
+    "plugins_install": {
+      "en": "Install",
+      "zh": "安装"
+    },
+    "plugins_install_confirm_message_computer": {
+      "en": "Install on your computer? Its tools and servers may start running on your computer right away.",
+      "zh": "要安装到你的电脑上吗？其工具和服务器可能会立即开始在你的电脑上运行。"
+    },
+    "plugins_install_confirm_message_machine": {
+      "en": "Install on %1$s? Its tools and servers may start running on %1$s right away.",
+      "zh": "要安装到 %1$s 上吗？其工具和服务器可能会立即开始在 %1$s 上运行。"
+    },
+    "plugins_install_confirm_message_source_computer": {
+      "en": "Install from %1$s on your computer? Its tools and servers may start running on your computer right away.",
+      "zh": "要从 %1$s 安装到你的电脑上吗？其工具和服务器可能会立即开始在你的电脑上运行。"
+    },
+    "plugins_install_confirm_message_source_machine": {
+      "en": "Install from %1$s on %2$s? Its tools and servers may start running on %2$s right away.",
+      "zh": "要从 %1$s 安装到 %2$s 上吗？其工具和服务器可能会立即开始在 %2$s 上运行。"
+    },
+    "plugins_install_confirm_title": {
+      "en": "Install %1$s?",
+      "zh": "要安装 %1$s 吗？"
+    },
+    "plugins_install_skill_confirm_message_computer": {
+      "en": "Install this skill on your computer?",
+      "zh": "要将此技能安装到你的电脑上吗？"
+    },
+    "plugins_install_skill_confirm_message_machine": {
+      "en": "Install this skill on %1$s?",
+      "zh": "要将此技能安装到 %1$s 上吗？"
+    },
+    "plugins_install_skill_confirm_message_source_computer": {
+      "en": "Install this skill from %1$s on your computer?",
+      "zh": "要从 %1$s 将此技能安装到你的电脑上吗？"
+    },
+    "plugins_install_skill_confirm_message_source_machine": {
+      "en": "Install this skill from %1$s on %2$s?",
+      "zh": "要从 %1$s 将此技能安装到 %2$s 上吗？"
+    },
+    "plugins_installed": {
+      "en": "Installed",
+      "zh": "已安装"
+    },
+    "plugins_load_failed": {
+      "en": "Couldn’t load plugins",
+      "zh": "无法加载插件"
+    },
+    "plugins_machine_offline": {
+      "en": "%1$s is offline. Reconnect your computer to view and manage its plugins.",
+      "zh": "%1$s 已离线。请重新连接电脑以查看和管理其插件。"
+    },
+    "plugins_machine_title": {
+      "en": "%1$s plugins",
+      "zh": "%1$s 插件"
+    },
+    "plugins_needs_reconnect": {
+      "en": "Needs reconnect",
+      "zh": "需要重新连接"
+    },
+    "plugins_no_results": {
+      "en": "No plugins match “%1$s”",
+      "zh": "未找到与“%1$s”匹配的插件"
+    },
+    "plugins_not_found": {
+      "en": "Plugin not found",
+      "zh": "找不到插件"
+    },
+    "plugins_ok": {
+      "en": "OK",
+      "zh": "确定"
+    },
+    "plugins_reconnect": {
+      "en": "Reconnect",
+      "zh": "重新连接"
+    },
+    "plugins_remove": {
+      "en": "Remove",
+      "zh": "移除"
+    },
+    "plugins_remove_message": {
+      "en": "Agents will no longer be able to use its tools.",
+      "zh": "智能体将无法再使用其工具。"
+    },
+    "plugins_remove_title": {
+      "en": "Remove %1$s?",
+      "zh": "移除 %1$s？"
+    },
+    "plugins_resume_plugin_installed": {
+      "en": "I’ve installed the %1$s plugin. Please continue.",
+      "zh": "我已安装 %1$s 插件，请继续。"
+    },
+    "plugins_resume_signed_in": {
+      "en": "I’ve signed in to %1$s. Please continue.",
+      "zh": "我已登录 %1$s，请继续。"
+    },
+    "plugins_resume_skill_installed": {
+      "en": "I’ve installed the %1$s skill. Please continue.",
+      "zh": "我已安装 %1$s 技能，请继续。"
+    },
+    "plugins_retry": {
+      "en": "Try again",
+      "zh": "重试"
+    },
+    "plugins_search": {
+      "en": "Search plugins",
+      "zh": "搜索插件"
+    },
+    "plugins_section_all": {
+      "en": "All plugins",
+      "zh": "所有插件"
+    },
+    "plugins_setup_on_computer": {
+      "en": "Setup on computer",
+      "zh": "在电脑上设置"
+    },
+    "plugins_setup_on_computer_detail": {
+      "en": "Finish setting up this plugin in Antigravity on your computer.",
+      "zh": "请在电脑上的 Antigravity 中完成此插件的设置。"
+    },
+    "plugins_setup_on_machine_detail": {
+      "en": "Finish setting up this plugin in Antigravity on %1$s.",
+      "zh": "请在 %1$s 上的 Antigravity 中完成此插件的设置。"
+    },
+    "plugins_shelf_see_less": {
+      "en": "See less",
+      "zh": "收起"
+    },
+    "plugins_shelf_see_less_in": {
+      "en": "See less in %1$s",
+      "zh": "收起 %1$s 中的内容"
+    },
+    "plugins_shelf_see_more": {
+      "en": "See more",
+      "zh": "查看更多"
+    },
+    "plugins_shelf_see_more_in": {
+      "en": "See more in %1$s",
+      "zh": "查看 %1$s 中的更多内容"
+    },
+    "plugins_sign_in_api_key_label": {
+      "en": "API key",
+      "zh": "API 密钥"
+    },
+    "plugins_sign_in_browser_failed": {
+      "en": "Couldn’t open the sign-in page. Try again later.",
+      "zh": "无法打开登录页面，请稍后重试。"
+    },
+    "plugins_sign_in_code_failed": {
+      "en": "Couldn’t verify that authorization code. Check it and try again.",
+      "zh": "无法验证该授权码，请检查后重试。"
+    },
+    "plugins_sign_in_code_label": {
+      "en": "Authorization code",
+      "zh": "授权码"
+    },
+    "plugins_sign_in_invalid_username": {
+      "en": "Username can’t contain a colon (:).",
+      "zh": "用户名不能包含冒号 (:)。"
+    },
+    "plugins_sign_in_open_browser": {
+      "en": "Open sign-in page",
+      "zh": "打开登录页面"
+    },
+    "plugins_sign_in_open_setup_guide": {
+      "en": "Open setup guide",
+      "zh": "打开设置指南"
+    },
+    "plugins_sign_in_password_label": {
+      "en": "Password",
+      "zh": "密码"
+    },
+    "plugins_sign_in_paste_clipboard": {
+      "en": "Paste from clipboard",
+      "zh": "从剪贴板粘贴"
+    },
+    "plugins_sign_in_paste_instructions": {
+      "en": "Finish signing in with your browser, copy the authorization code, and paste it below to connect %1$s on your computer.",
+      "zh": "请在浏览器中完成登录，复制授权码并粘贴到下方，即可在电脑上连接 %1$s。"
+    },
+    "plugins_sign_in_paste_instructions_machine": {
+      "en": "Finish signing in with your browser, copy the authorization code, and paste it below to connect %1$s on %2$s.",
+      "zh": "请在浏览器中完成登录，复制授权码并粘贴到下方，即可在 %2$s 上连接 %1$s。"
+    },
+    "plugins_sign_in_secret_default_instructions": {
+      "en": "Saved securely on your computer for this plugin.",
+      "zh": "已安全保存在你的电脑上供此插件使用。"
+    },
+    "plugins_sign_in_secret_default_instructions_machine": {
+      "en": "Saved securely on %1$s for this plugin.",
+      "zh": "已安全保存在 %1$s 上供此插件使用。"
+    },
+    "plugins_sign_in_secret_failed": {
+      "en": "Couldn’t save those credentials. Check them and try again.",
+      "zh": "无法保存这些凭据，请检查后重试。"
+    },
+    "plugins_sign_in_username_label": {
+      "en": "Username",
+      "zh": "用户名"
+    },
+    "plugins_tab_browse": {
+      "en": "Browse",
+      "zh": "浏览"
+    },
+    "plugins_tab_installed": {
+      "en": "Installed",
+      "zh": "已安装"
+    },
+    "plugins_title": {
+      "en": "Plugins",
+      "zh": "插件"
+    },
+    "plugins_updating": {
+      "en": "Updating plugin",
+      "zh": "正在更新插件"
+    },
+    "process_text_label": {
+      "en": "Ask Antigravity",
+      "zh": "询问 Antigravity"
+    },
+    "projects_branches_back": {
+      "en": "Back to repositories",
+      "zh": "返回仓库列表"
+    },
+    "projects_branches_checked_out_in": {
+      "en": "Checked out in %1$s",
+      "zh": "已在 %1$s 中检出"
+    },
+    "projects_branches_checkout_failed": {
+      "en": "Couldn't switch branches. Commit or stash any uncommitted changes on this computer, then try again.",
+      "zh": "无法切换分支。请先在此电脑上提交或暂存未提交的更改，然后重试。"
+    },
+    "projects_branches_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "projects_branches_computer_unreachable": {
+      "en": "Couldn't reach the computer.",
+      "zh": "无法连接到该电脑。"
+    },
+    "projects_branches_configure_title": {
+      "en": "Configure branches",
+      "zh": "配置分支"
+    },
+    "projects_branches_current_local": {
+      "en": "Current local branch",
+      "zh": "当前本地分支"
+    },
+    "projects_branches_detached_head": {
+      "en": "Detached HEAD",
+      "zh": "分离 HEAD"
+    },
+    "projects_branches_empty": {
+      "en": "No branches found",
+      "zh": "未找到分支"
+    },
+    "projects_branches_load_failed_message": {
+      "en": "Couldn't load the branches of this repository. Try again.",
+      "zh": "无法加载此仓库的分支，请重试。"
+    },
+    "projects_branches_load_failed_title": {
+      "en": "Couldn't load branches",
+      "zh": "无法加载分支"
+    },
+    "projects_branches_loading": {
+      "en": "Loading branches…",
+      "zh": "正在加载分支…"
+    },
+    "projects_branches_not_found": {
+      "en": "That branch wasn't found on this computer.",
+      "zh": "在此电脑上找不到该分支。"
+    },
+    "projects_branches_picker_title": {
+      "en": "Select branch",
+      "zh": "选择分支"
+    },
+    "projects_branches_repository_default": {
+      "en": "Default",
+      "zh": "默认"
+    },
+    "projects_branches_save_failed": {
+      "en": "Couldn't change the branch. Try again.",
+      "zh": "无法更改分支，请重试。"
+    },
+    "projects_branches_save_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "projects_branches_saving": {
+      "en": "Saving branch",
+      "zh": "正在保存分支"
+    },
+    "projects_branches_search": {
+      "en": "Search branches",
+      "zh": "搜索分支"
+    },
+    "projects_branches_shared_as_is": {
+      "en": "Shared as is",
+      "zh": "按原样共享"
+    },
+    "projects_branches_try_again": {
+      "en": "Try again",
+      "zh": "重试"
+    },
+    "projects_branches_unborn": {
+      "en": "No commits yet",
+      "zh": "暂无提交"
+    },
+    "projects_branches_unsupported": {
+      "en": "Branch switching isn't supported for this repository on your computer.",
+      "zh": "你电脑上的此仓库不支持切换分支。"
+    },
+    "projects_clone": {
+      "en": "Clone",
+      "zh": "克隆"
+    },
+    "projects_clone_access_denied": {
+      "en": "Permission denied.",
+      "zh": "权限不足。"
+    },
+    "projects_clone_already_exists": {
+      "en": "Folder already exists.",
+      "zh": "文件夹已存在。"
+    },
+    "projects_clone_choose_folder": {
+      "en": "Choose Folder…",
+      "zh": "选择文件夹…"
+    },
+    "projects_clone_cloning": {
+      "en": "Cloning…",
+      "zh": "正在克隆…"
+    },
+    "projects_clone_computer": {
+      "en": "Computer",
+      "zh": "电脑"
+    },
+    "projects_clone_connecting": {
+      "en": "Connecting to %1$s…",
+      "zh": "正在连接 %1$s…"
+    },
+    "projects_clone_create_failed": {
+      "en": "Couldn't create project.",
+      "zh": "无法创建项目。"
+    },
+    "projects_clone_destination": {
+      "en": "Destination Folder",
+      "zh": "目标文件夹"
+    },
+    "projects_clone_folder_failed": {
+      "en": "Couldn't open folder.",
+      "zh": "无法打开文件夹。"
+    },
+    "projects_clone_from_github_subtitle": {
+      "en": "Clone a repo onto this computer",
+      "zh": "将仓库克隆到此电脑"
+    },
+    "projects_clone_from_github_title": {
+      "en": "Clone from GitHub…",
+      "zh": "从 GitHub 克隆…"
+    },
+    "projects_clone_git_failed": {
+      "en": "Couldn't access Git.",
+      "zh": "无法访问 Git。"
+    },
+    "projects_clone_loading": {
+      "en": "Loading folders…",
+      "zh": "正在加载文件夹…"
+    },
+    "projects_clone_not_found": {
+      "en": "Not found on this computer.",
+      "zh": "在此电脑上未找到。"
+    },
+    "projects_clone_repositories": {
+      "en": "Repositories",
+      "zh": "仓库"
+    },
+    "projects_clone_repository": {
+      "en": "Repository",
+      "zh": "仓库"
+    },
+    "projects_clone_title_many": {
+      "en": "Clone Repositories",
+      "zh": "克隆仓库"
+    },
+    "projects_clone_title_one": {
+      "en": "Clone Repository",
+      "zh": "克隆仓库"
+    },
+    "projects_cloud_admin_disabled_message": {
+      "en": "Cloud repositories are turned off by your administrator. Connect a computer to clone GitHub repositories locally.",
+      "zh": "管理员已停用云端仓库。请连接电脑以在本地克隆 GitHub 仓库。"
+    },
+    "projects_cloud_admin_disabled_message_branded": {
+      "en": "%1$s repositories are turned off by your administrator. Connect a computer to clone GitHub repositories locally.",
+      "zh": "管理员已停用 %1$s 仓库。请连接电脑以在本地克隆 GitHub 仓库。"
+    },
+    "projects_cloud_admin_disabled_message_no_rc": {
+      "en": "Cloud repositories are turned off by your administrator. Contact your administrator for access.",
+      "zh": "管理员已停用云端仓库。请联系管理员获取访问权限。"
+    },
+    "projects_cloud_admin_disabled_message_no_rc_branded": {
+      "en": "%1$s repositories are turned off by your administrator. Contact your administrator for access.",
+      "zh": "管理员已停用 %1$s 仓库。请联系管理员获取访问权限。"
+    },
+    "projects_cloud_disclosure_acknowledge": {
+      "en": "Got it",
+      "zh": "知道了"
+    },
+    "projects_cloud_disclosure_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "projects_cloud_disclosure_learn_more": {
+      "en": "Learn more",
+      "zh": "了解详情"
+    },
+    "projects_cloud_disclosure_notice": {
+      "en": "Uploaded files and connected resources are mounted in your cloud environment.",
+      "zh": "上传的文件和已关联的资源会挂载到你的云端环境中。"
+    },
+    "projects_cloud_disclosure_policy": {
+      "en": "Avoid uploading highly sensitive data and verify actions taken by your agent. Make sure you have the <a href=https://policies.google.com/terms#toc-relationship>necessary rights</a> to any content or files that you upload, including content of minors. Don't generate content that infringes on others' rights, including content that deceives, harasses, or harms. When using Antigravity, you must comply with Google's <a href=https://policies.google.com/terms/generative-ai/use-policy>Prohibited Use Policy</a>. Your use is subject to the <a href=https://antigravity.google/terms>Google Antigravity Terms of Service</a> and <a href=https://policies.google.com/privacy>Google Privacy Policy</a>.",
+      "zh": "请避免上传高度敏感的数据，并核实智能体执行的操作。请确保你对上传的任何内容或文件（包括涉及未成年人的内容）拥有<a href=https://policies.google.com/terms#toc-relationship>必要权利</a>。请勿生成侵犯他人权利的内容，包括具有欺骗性、骚扰性或伤害性的内容。使用 Antigravity 时，你必须遵守 Google 的<a href=https://policies.google.com/terms/generative-ai/use-policy>使用限制政策</a>。你的使用受 <a href=https://antigravity.google/terms>Google Antigravity 服务条款</a>和 <a href=https://policies.google.com/privacy>Google 隐私权政策</a>约束。"
+    },
+    "projects_cloud_disclosure_step1_detail": {
+      "en": "Uploaded project files and in-chat attachments are stored on Google servers and mounted into your cloud sandbox so your agent can read and work with them.",
+      "zh": "上传的项目文件和对话中的附件将存储在 Google 服务器上，并挂载到你的云端沙盒中，以便智能体读取和处理。"
+    },
+    "projects_cloud_disclosure_step1_title": {
+      "en": "Stored and mounted in your cloud environment",
+      "zh": "存储并挂载在云端环境中"
+    },
+    "projects_cloud_disclosure_step2_detail": {
+      "en": "Files, folders, and repositories you connect are accessible to your agent in this project, including during background or scheduled runs.",
+      "zh": "你关联的文件、文件夹和仓库可供智能体在此项目中访问，包括在后台任务或定时任务期间。"
+    },
+    "projects_cloud_disclosure_step2_title": {
+      "en": "Connected Google Drive and GitHub resources",
+      "zh": "已关联的 Google 云端硬盘和 GitHub 资源"
+    },
+    "projects_cloud_disclosure_step3_detail": {
+      "en": "Remove individual uploaded files or connected resources in Project Settings, or delete a project or conversation to remove its stored files.",
+      "zh": "你可以在“项目设置”中移除单个已上传的文件或已关联的资源，或删除项目或对话以清除其存储的文件。"
+    },
+    "projects_cloud_disclosure_step3_title": {
+      "en": "Manage and delete your data anytime",
+      "zh": "随时管理和删除你的数据"
+    },
+    "projects_cloud_disclosure_subtitle": {
+      "en": "Here's how uploaded files, attachments, and connected resources work in your cloud environment",
+      "zh": "了解上传的文件、附件和已关联的资源在云端环境中的使用方式"
+    },
+    "projects_cloud_disclosure_title": {
+      "en": "Files and resources in cloud workspaces",
+      "zh": "云端工作区中的文件与资源"
+    },
+    "projects_cloud_location_unavailable_message": {
+      "en": "Cloud repositories aren't available in your current location. Connect a computer to clone GitHub repositories locally.",
+      "zh": "你当前所在地区暂不支持云端仓库。请连接电脑以在本地克隆 GitHub 仓库。"
+    },
+    "projects_cloud_location_unavailable_message_branded": {
+      "en": "%1$s repositories aren't available in your current location. Connect a computer to clone GitHub repositories locally.",
+      "zh": "你当前所在地区暂不支持 %1$s 仓库。请连接电脑以在本地克隆 GitHub 仓库。"
+    },
+    "projects_cloud_location_unavailable_message_no_rc": {
+      "en": "Cloud repositories aren't available in your current location.",
+      "zh": "你当前所在地区暂不支持云端仓库。"
+    },
+    "projects_cloud_location_unavailable_message_no_rc_branded": {
+      "en": "%1$s repositories aren't available in your current location.",
+      "zh": "你当前所在地区暂不支持 %1$s 仓库。"
+    },
+    "projects_cloud_location_unavailable_title": {
+      "en": "Cloud unavailable in your location",
+      "zh": "云端在当前地区不可用"
+    },
+    "projects_cloud_location_unavailable_title_branded": {
+      "en": "%1$s unavailable in your location",
+      "zh": "%1$s 在当前地区不可用"
+    },
+    "projects_cloud_unavailable_message": {
+      "en": "Cloud repositories aren't included with this account. Connect a computer to clone GitHub repositories locally.",
+      "zh": "此账号未包含云端仓库。请连接电脑以在本地克隆 GitHub 仓库。"
+    },
+    "projects_cloud_unavailable_message_branded": {
+      "en": "%1$s repositories aren't included with this account. Connect a computer to clone GitHub repositories locally.",
+      "zh": "此账号未包含 %1$s 仓库。请连接电脑以在本地克隆 GitHub 仓库。"
+    },
+    "projects_cloud_unavailable_message_no_rc": {
+      "en": "Cloud repositories aren't included with this account.",
+      "zh": "此账号未包含云端仓库。"
+    },
+    "projects_cloud_unavailable_message_no_rc_branded": {
+      "en": "%1$s repositories aren't included with this account.",
+      "zh": "此账号未包含 %1$s 仓库。"
+    },
+    "projects_cloud_unavailable_title": {
+      "en": "Cloud repositories unavailable",
+      "zh": "云端仓库不可用"
+    },
+    "projects_cloud_unavailable_title_branded": {
+      "en": "%1$s repositories unavailable",
+      "zh": "%1$s 仓库不可用"
+    },
+    "projects_cloud_unavailable_upgrade_message": {
+      "en": "Upgrade your plan to use GitHub repositories in Cloud, or connect a computer to clone locally.",
+      "zh": "升级方案即可在云端使用 GitHub 仓库，或连接电脑以在本地克隆。"
+    },
+    "projects_cloud_unavailable_upgrade_message_branded": {
+      "en": "Upgrade your plan to use GitHub repositories in %1$s, or connect a computer to clone locally.",
+      "zh": "升级方案即可在 %1$s 中使用 GitHub 仓库，或连接电脑以在本地克隆。"
+    },
+    "projects_cloud_unavailable_upgrade_message_no_rc": {
+      "en": "Upgrade your plan to use GitHub repositories in Cloud.",
+      "zh": "升级方案即可在云端使用 GitHub 仓库。"
+    },
+    "projects_cloud_unavailable_upgrade_message_no_rc_branded": {
+      "en": "Upgrade your plan to use GitHub repositories in %1$s.",
+      "zh": "升级方案即可在 %1$s 中使用 GitHub 仓库。"
+    },
+    "projects_connect_computer": {
+      "en": "Connect a computer",
+      "zh": "连接电脑"
+    },
+    "projects_connect_github_message": {
+      "en": "Connect your GitHub account on Antigravity web first, then return here and tap Retry.",
+      "zh": "请先在 Antigravity 网页版中关联你的 GitHub 账号，然后返回此处点按“重试”。"
+    },
+    "projects_connect_github_title": {
+      "en": "Connect GitHub on web",
+      "zh": "在网页版中关联 GitHub"
+    },
+    "projects_empty_project_subtitle": {
+      "en": "Start fresh in a new folder",
+      "zh": "在新文件夹中从零开始"
+    },
+    "projects_empty_project_title": {
+      "en": "Empty project",
+      "zh": "空项目"
+    },
+    "projects_environment_action_cd": {
+      "en": "Environment settings for %1$s",
+      "zh": "%1$s 的环境设置"
+    },
+    "projects_environment_title": {
+      "en": "Environment",
+      "zh": "环境"
+    },
+    "projects_existing_projects_header": {
+      "en": "Existing projects",
+      "zh": "已有项目"
+    },
+    "projects_failure_load_failed": {
+      "en": "Couldn't load your projects. Try again.",
+      "zh": "无法加载你的项目，请重试。"
+    },
+    "projects_failure_server_unreachable": {
+      "en": "Couldn't reach the server. Try again.",
+      "zh": "无法连接到服务器，请重试。"
+    },
+    "projects_folder_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "projects_folder_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "projects_folder_choose_title": {
+      "en": "Choose Folder",
+      "zh": "选择文件夹"
+    },
+    "projects_folder_create": {
+      "en": "Create",
+      "zh": "创建"
+    },
+    "projects_folder_create_project": {
+      "en": "Create Project",
+      "zh": "创建项目"
+    },
+    "projects_folder_creating_folder": {
+      "en": "Creating Folder…",
+      "zh": "正在创建文件夹…"
+    },
+    "projects_folder_creating_project": {
+      "en": "Creating Project…",
+      "zh": "正在创建项目…"
+    },
+    "projects_folder_current": {
+      "en": "Current Folder",
+      "zh": "当前文件夹"
+    },
+    "projects_folder_folders": {
+      "en": "Folders",
+      "zh": "文件夹"
+    },
+    "projects_folder_hide_hidden": {
+      "en": "Hide Hidden Folders",
+      "zh": "不显示隐藏文件夹"
+    },
+    "projects_folder_invalid_name": {
+      "en": "Invalid folder name.",
+      "zh": "文件夹名称无效。"
+    },
+    "projects_folder_name": {
+      "en": "Folder name",
+      "zh": "文件夹名称"
+    },
+    "projects_folder_new": {
+      "en": "New Folder",
+      "zh": "新建文件夹"
+    },
+    "projects_folder_none": {
+      "en": "No subfolders",
+      "zh": "无子文件夹"
+    },
+    "projects_folder_open_title": {
+      "en": "Open Folder",
+      "zh": "打开文件夹"
+    },
+    "projects_folder_parent": {
+      "en": "Parent Folder",
+      "zh": "上级文件夹"
+    },
+    "projects_folder_show_hidden": {
+      "en": "Show Hidden Folders",
+      "zh": "显示隐藏文件夹"
+    },
+    "projects_folder_use": {
+      "en": "Use This Folder",
+      "zh": "使用此文件夹"
+    },
+    "projects_github_configure": {
+      "en": "Configure on GitHub",
+      "zh": "在 GitHub 上配置"
+    },
+    "projects_github_connect": {
+      "en": "Connect GitHub",
+      "zh": "关联 GitHub"
+    },
+    "projects_github_connecting": {
+      "en": "Connecting GitHub",
+      "zh": "正在关联 GitHub"
+    },
+    "projects_github_disabled_by_admin_message": {
+      "en": "Your administrator turned off GitHub for this account.",
+      "zh": "管理员已为此账号停用 GitHub。"
+    },
+    "projects_github_disabled_by_admin_title": {
+      "en": "GitHub disabled by administrator",
+      "zh": "管理员已停用 GitHub"
+    },
+    "projects_github_expired_message": {
+      "en": "Reconnect GitHub to see your repositories again.",
+      "zh": "重新关联 GitHub 即可再次查看你的仓库。"
+    },
+    "projects_github_expired_title": {
+      "en": "GitHub sign-in expired",
+      "zh": "GitHub 登录已过期"
+    },
+    "projects_github_no_repos_message": {
+      "en": "No GitHub repositories are shared yet. Update access on GitHub, then tap Refresh.",
+      "zh": "尚未共享任何 GitHub 仓库。请在 GitHub 上更新访问权限，然后点按“刷新”。"
+    },
+    "projects_github_no_repos_title": {
+      "en": "No repositories shared",
+      "zh": "未共享任何仓库"
+    },
+    "projects_github_not_connected_message": {
+      "en": "Connect GitHub to pick repositories for a new project.",
+      "zh": "关联 GitHub 以为新项目选择仓库。"
+    },
+    "projects_github_not_connected_title": {
+      "en": "Connect your GitHub account",
+      "zh": "关联你的 GitHub 账号"
+    },
+    "projects_github_reconnect": {
+      "en": "Reconnect GitHub",
+      "zh": "重新关联 GitHub"
+    },
+    "projects_machine_no_projects": {
+      "en": "No projects on this computer",
+      "zh": "此电脑上没有项目"
+    },
+    "projects_machine_unlock": {
+      "en": "Unlock",
+      "zh": "解锁"
+    },
+    "projects_new_from_github_subtitle": {
+      "en": "Clone a repo into this environment",
+      "zh": "将仓库克隆到此环境"
+    },
+    "projects_new_from_github_title": {
+      "en": "From GitHub repo…",
+      "zh": "从 GitHub 仓库创建…"
+    },
+    "projects_new_project_header": {
+      "en": "New project",
+      "zh": "新建项目"
+    },
+    "projects_open_folder_subtitle": {
+      "en": "Use a folder on this computer",
+      "zh": "使用此电脑上的文件夹"
+    },
+    "projects_open_folder_title": {
+      "en": "Open Folder…",
+      "zh": "打开文件夹…"
+    },
+    "projects_picker_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "projects_picker_subtitle": {
+      "en": "Cloud",
+      "zh": "云端"
+    },
+    "projects_picker_title": {
+      "en": "Project",
+      "zh": "项目"
+    },
+    "projects_repos_back": {
+      "en": "Back to projects",
+      "zh": "返回项目列表"
+    },
+    "projects_repos_computer_url_message": {
+      "en": "Enter a GitHub repository URL above to clone directly onto %1$s.",
+      "zh": "在上方输入 GitHub 仓库 URL，即可直接克隆到 %1$s。"
+    },
+    "projects_repos_continue": {
+      "en": "Continue in Cloud",
+      "zh": "在云端继续"
+    },
+    "projects_repos_continue_branded": {
+      "en": "Continue in %1$s",
+      "zh": "在 %1$s 中继续"
+    },
+    "projects_repos_continue_computer": {
+      "en": "Continue",
+      "zh": "继续"
+    },
+    "projects_repos_continue_computer_helper": {
+      "en": "Select or enter a GitHub repository to clone onto %1$s.",
+      "zh": "选择或输入要克隆到 %1$s 的 GitHub 仓库。"
+    },
+    "projects_repos_continue_helper": {
+      "en": "Select at least one GitHub repository to continue in Cloud.",
+      "zh": "请至少选择一个 GitHub 仓库以在云端继续。"
+    },
+    "projects_repos_continue_helper_branded": {
+      "en": "Select at least one GitHub repository to continue in %1$s.",
+      "zh": "请至少选择一个 GitHub 仓库以在 %1$s 中继续。"
+    },
+    "projects_repos_destination": {
+      "en": "Destination",
+      "zh": "目标位置"
+    },
+    "projects_repos_load_failed_message": {
+      "en": "Couldn't load your GitHub repositories. Try again.",
+      "zh": "无法加载你的 GitHub 仓库，请重试。"
+    },
+    "projects_repos_load_failed_title": {
+      "en": "Couldn't load repositories",
+      "zh": "无法加载仓库"
+    },
+    "projects_repos_loading": {
+      "en": "Loading GitHub repositories…",
+      "zh": "正在加载 GitHub 仓库…"
+    },
+    "projects_repos_no_results": {
+      "en": "No results for “%1$s”",
+      "zh": "找不到与“%1$s”相关的结果"
+    },
+    "projects_repos_recent_header": {
+      "en": "Recent repositories",
+      "zh": "最近使用的仓库"
+    },
+    "projects_repos_refresh": {
+      "en": "Refresh",
+      "zh": "刷新"
+    },
+    "projects_repos_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "projects_repos_search": {
+      "en": "Search repositories",
+      "zh": "搜索仓库"
+    },
+    "projects_repos_title": {
+      "en": "From GitHub",
+      "zh": "来自 GitHub"
+    },
+    "projects_repos_url_add": {
+      "en": "Add",
+      "zh": "添加"
+    },
+    "projects_repos_url_header": {
+      "en": "Repository URL",
+      "zh": "仓库 URL"
+    },
+    "projects_repos_url_invalid": {
+      "en": "Enter owner/repo or a GitHub URL.",
+      "zh": "请输入 owner/repo 或 GitHub URL。"
+    },
+    "projects_repos_url_placeholder": {
+      "en": "owner/repo or GitHub URL",
+      "zh": "owner/repo 或 GitHub URL"
+    },
+    "projects_search": {
+      "en": "Search projects",
+      "zh": "搜索项目"
+    },
+    "projects_search_no_results": {
+      "en": "No results for “%1$s”",
+      "zh": "找不到与“%1$s”相关的结果"
+    },
+    "projects_setup_script_bytes": {
+      "en": "%1$s / %2$s bytes",
+      "zh": "%1$s / %2$s 字节"
+    },
+    "projects_setup_script_description": {
+      "en": "A bash script run in your cloud environment after cloning repositories (or configure interactively in chat with /env-setup).",
+      "zh": "克隆仓库后在云端环境中运行的 Bash 脚本（也可在对话中使用 /env-setup 进行交互式配置）。"
+    },
+    "projects_setup_script_error_generic": {
+      "en": "Couldn't save setup script. Try again.",
+      "zh": "无法保存初始化脚本，请重试。"
+    },
+    "projects_setup_script_error_not_found": {
+      "en": "That project couldn't be found.",
+      "zh": "找不到该项目。"
+    },
+    "projects_setup_script_error_unsupported": {
+      "en": "Setup scripts aren't available for this account yet.",
+      "zh": "此账号暂不支持初始化脚本。"
+    },
+    "projects_setup_script_placeholder": {
+      "en": "example:\nnpm ci && npm run build",
+      "zh": "示例：\nnpm ci && npm run build"
+    },
+    "projects_setup_script_save": {
+      "en": "Save",
+      "zh": "保存"
+    },
+    "projects_setup_script_saved": {
+      "en": "Saved",
+      "zh": "已保存"
+    },
+    "projects_setup_script_saving": {
+      "en": "Saving…",
+      "zh": "正在保存…"
+    },
+    "projects_setup_script_title": {
+      "en": "Setup script",
+      "zh": "初始化脚本"
+    },
+    "projects_setup_script_too_large": {
+      "en": "Setup script must be %1$s bytes or fewer.",
+      "zh": "初始化脚本不能超过 %1$s 字节。"
+    },
+    "projects_upgrade": {
+      "en": "Upgrade",
+      "zh": "升级"
+    },
+    "quote_selection_action": {
+      "en": "Quote",
+      "zh": "引用"
+    },
+    "relative_age_now": {
+      "en": "now",
+      "zh": "刚刚"
+    },
+    "remote_control_qr_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "remote_control_qr_desktop_path_hint": {
+      "en": "Settings > Application > Remote Control",
+      "zh": "设置 > 应用 > 远程控制"
+    },
+    "remote_control_qr_hint": {
+      "en": "Point your camera at the QR code shown on your computer",
+      "zh": "将相机对准电脑上显示的二维码"
+    },
+    "remote_control_qr_invalid_code": {
+      "en": "Not a Remote Control code",
+      "zh": "不是有效的远程控制二维码"
+    },
+    "remote_control_qr_no_camera_body": {
+      "en": "This device has no camera that can scan the code. Open the Remote Control link on this device instead.",
+      "zh": "此设备没有可用于扫码的相机，请改在此设备上打开远程控制链接。"
+    },
+    "remote_control_qr_no_camera_title": {
+      "en": "No camera available",
+      "zh": "无可用相机"
+    },
+    "remote_control_qr_open_settings": {
+      "en": "Open Settings",
+      "zh": "打开设置"
+    },
+    "remote_control_qr_permission_body": {
+      "en": "Allow camera access in Settings to scan the QR code shown on your computer.",
+      "zh": "请在“设置”中允许相机权限，以扫描电脑上显示的二维码。"
+    },
+    "remote_control_qr_permission_title": {
+      "en": "Camera access needed",
+      "zh": "需要相机权限"
+    },
+    "remote_control_qr_setup_body": {
+      "en": "In Antigravity on your computer, open Settings > Application > Remote Control and turn on Remote Control to show the QR code.",
+      "zh": "在电脑上的 Antigravity 中，打开“设置 > 应用 > 远程控制”并开启“远程控制”以显示二维码。"
+    },
+    "remote_control_qr_setup_continue": {
+      "en": "Scan QR code",
+      "zh": "扫描二维码"
+    },
+    "remote_control_qr_setup_title": {
+      "en": "Enable Remote Control first",
+      "zh": "请先启用远程控制"
+    },
+    "remote_control_qr_title": {
+      "en": "Scan QR code",
+      "zh": "扫描二维码"
+    },
+    "remote_environment_upgrade_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "remote_environment_upgrade_benefit_away_body": {
+      "en": "Tasks keep running in a cloud environment when your phone is locked or your computer is offline.",
+      "zh": "即使手机锁屏或电脑离线，任务也会在云端环境中持续运行。"
+    },
+    "remote_environment_upgrade_benefit_away_title": {
+      "en": "Works while you're away",
+      "zh": "离开也能持续运行"
+    },
+    "remote_environment_upgrade_benefit_control_body": {
+      "en": "Follow progress live and get notified when an agent finishes or needs your approval.",
+      "zh": "实时跟踪进度，并在智能体完成任务或需要你审批时收到通知。"
+    },
+    "remote_environment_upgrade_benefit_control_title": {
+      "en": "You stay in charge",
+      "zh": "一切尽在掌控"
+    },
+    "remote_environment_upgrade_benefit_repos_body": {
+      "en": "Connect a GitHub repository or start a fresh project right from your phone.",
+      "zh": "直接通过手机连接 GitHub 仓库或创建新项目。"
+    },
+    "remote_environment_upgrade_benefit_repos_title": {
+      "en": "GitHub repos or new projects",
+      "zh": "GitHub 仓库或新项目"
+    },
+    "remote_environment_upgrade_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "remote_environment_upgrade_cta": {
+      "en": "Upgrade",
+      "zh": "升级"
+    },
+    "remote_environment_upgrade_entry_button": {
+      "en": "Upgrade",
+      "zh": "升级"
+    },
+    "remote_environment_upgrade_eyebrow": {
+      "en": "Google AI Pro and Ultra",
+      "zh": "Google AI Pro 和 Ultra"
+    },
+    "remote_environment_upgrade_subtitle": {
+      "en": "Start and steer remote agents from anywhere, with no computer required.",
+      "zh": "随时随地启动并引导远程智能体，无需电脑。"
+    },
+    "remote_environment_upgrade_title": {
+      "en": "Run remote agents in the cloud",
+      "zh": "在云端运行远程智能体"
+    },
+    "rendering_html_fullscreen_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "rendering_html_paused": {
+      "en": "Preview paused to save memory",
+      "zh": "已暂停预览以节省内存"
+    },
+    "rendering_html_reload": {
+      "en": "Reload",
+      "zh": "重新加载"
+    },
+    "rendering_math_copied": {
+      "en": "Copied",
+      "zh": "已复制"
+    },
+    "rendering_math_copy": {
+      "en": "Copy",
+      "zh": "复制"
+    },
+    "rendering_math_fallback_description": {
+      "en": "Mathematical expression",
+      "zh": "数学公式"
+    },
+    "run_finished_notification_text": {
+      "en": "Your agent run is ready to review.",
+      "zh": "你的智能体任务已完成，可供查看。"
+    },
+    "run_finished_notification_title": {
+      "en": "%1$s finished your task",
+      "zh": "%1$s 已完成你的任务"
+    },
+    "sandbox_preview_address_description": {
+      "en": "Preview of %1$s",
+      "zh": "%1$s 的预览"
+    },
+    "sandbox_preview_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "sandbox_preview_close": {
+      "en": "Close preview",
+      "zh": "关闭预览"
+    },
+    "sandbox_preview_connecting_subtitle": {
+      "en": "The preview opens as soon as the computer connects.",
+      "zh": "电脑连接后将立即打开预览。"
+    },
+    "sandbox_preview_device_revoked_subtitle": {
+      "en": "Reconnect to this computer from the conversation or computer list, then tap Retry.",
+      "zh": "请在对话或电脑列表中重新连接此电脑，然后点按“重试”。"
+    },
+    "sandbox_preview_device_revoked_title": {
+      "en": "%1$s revoked this device",
+      "zh": "%1$s 已撤销此设备的访问权限"
+    },
+    "sandbox_preview_error_subtitle": {
+      "en": "Check your connection and try again.",
+      "zh": "请检查网络连接后重试。"
+    },
+    "sandbox_preview_error_title": {
+      "en": "Couldn't open the preview",
+      "zh": "无法打开预览"
+    },
+    "sandbox_preview_evicted_subtitle": {
+      "en": "Another preview opened in this session. Tap Retry to reload this page.",
+      "zh": "此会话中已打开其他预览。请点按“重试”以重新加载此页面。"
+    },
+    "sandbox_preview_evicted_title": {
+      "en": "Preview paused",
+      "zh": "预览已暂停"
+    },
+    "sandbox_preview_forward": {
+      "en": "Forward",
+      "zh": "前进"
+    },
+    "sandbox_preview_loading": {
+      "en": "Connecting to the server",
+      "zh": "正在连接到服务器"
+    },
+    "sandbox_preview_no_listener_subtitle": {
+      "en": "Ask the agent to start the server, or check the port, then try again.",
+      "zh": "请让智能体启动服务器，或检查端口后重试。"
+    },
+    "sandbox_preview_no_listener_title": {
+      "en": "No server is listening on %1$s",
+      "zh": "没有服务器在 %1$s 上监听"
+    },
+    "sandbox_preview_notice_asleep": {
+      "en": "The cloud environment went to sleep.",
+      "zh": "云端环境已休眠。"
+    },
+    "sandbox_preview_notice_blocked_redirect": {
+      "en": "The server redirected to another site, which preview doesn't open.",
+      "zh": "服务器重定向到了其他网站，预览无法打开该页面。"
+    },
+    "sandbox_preview_notice_dismiss": {
+      "en": "Dismiss",
+      "zh": "关闭"
+    },
+    "sandbox_preview_notice_event_stream": {
+      "en": "Streaming responses aren't supported in preview, so %1$s didn't load.",
+      "zh": "预览不支持流式响应，因此未能加载 %1$s。"
+    },
+    "sandbox_preview_notice_paused_dropped": {
+      "en": "Requests while the preview was in the background were dropped. Tap Reload if the page looks stale.",
+      "zh": "预览处于后台期间的请求已被丢弃。如果页面内容未更新，请点按“重新加载”。"
+    },
+    "sandbox_preview_notice_request_too_large": {
+      "en": "The request to %1$s was too large for preview and failed.",
+      "zh": "发往 %1$s 的请求过大，超出预览限制，请求失败。"
+    },
+    "sandbox_preview_notice_timed_out": {
+      "en": "%1$s timed out.",
+      "zh": "%1$s 已超时。"
+    },
+    "sandbox_preview_notice_truncated": {
+      "en": "%1$s is larger than %2$s and was cut off. Parts of the page may not work.",
+      "zh": "%1$s 超过 %2$s，已被截断。页面的部分功能可能无法正常工作。"
+    },
+    "sandbox_preview_notice_unreachable": {
+      "en": "Couldn't reach the server for %1$s.",
+      "zh": "无法连接到 %1$s 对应的服务器。"
+    },
+    "sandbox_preview_notice_wake_reload": {
+      "en": "Wake & Reload",
+      "zh": "唤醒并重新加载"
+    },
+    "sandbox_preview_notice_websocket": {
+      "en": "Live reload isn't supported in preview. Tap Reload to see the latest changes.",
+      "zh": "预览不支持实时重新加载。请点按“重新加载”以查看最新更改。"
+    },
+    "sandbox_preview_port_blocked_subtitle": {
+      "en": "This port isn't allowed for localhost preview on this computer.",
+      "zh": "此电脑不允许使用该端口进行 localhost 预览。"
+    },
+    "sandbox_preview_port_blocked_title": {
+      "en": "Preview is blocked on %1$s",
+      "zh": "已阻止在 %1$s 上预览"
+    },
+    "sandbox_preview_reload": {
+      "en": "Reload",
+      "zh": "重新加载"
+    },
+    "sandbox_preview_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "sandbox_preview_timed_out_subtitle": {
+      "en": "If it's compiling for the first time, wait a moment and tap Retry.",
+      "zh": "如果是首次编译，请稍候片刻再点按“重试”。"
+    },
+    "sandbox_preview_timed_out_title": {
+      "en": "The server timed out",
+      "zh": "服务器响应超时"
+    },
+    "sandbox_preview_unreachable_https_subtitle": {
+      "en": "Preview only reaches servers that use plain HTTP. If this server only serves HTTPS, ask the agent to serve HTTP on this port.",
+      "zh": "预览仅支持访问使用纯 HTTP 的服务器。如果此服务器仅提供 HTTPS 服务，请让智能体在此端口上改用 HTTP 提供服务。"
+    },
+    "sandbox_preview_unreachable_subtitle": {
+      "en": "The server closed the connection or didn't answer with a web page.",
+      "zh": "服务器已关闭连接，或未返回网页内容。"
+    },
+    "sandbox_preview_unreachable_title": {
+      "en": "Couldn't reach the server",
+      "zh": "无法连接到服务器"
+    },
+    "sandbox_preview_unsupported_ok": {
+      "en": "OK",
+      "zh": "确定"
+    },
+    "sandbox_preview_unsupported_subtitle": {
+      "en": "Sandbox preview requires a newer version of Android System WebView to keep preview data isolated.",
+      "zh": "沙盒预览需要较新版本的 Android System WebView，以确保预览数据相互隔离。"
+    },
+    "sandbox_preview_unsupported_title": {
+      "en": "Update Android System WebView",
+      "zh": "更新 Android System WebView"
+    },
+    "sandbox_preview_update_required_subtitle": {
+      "en": "This computer runs an older version of Antigravity that doesn't support localhost preview.",
+      "zh": "此电脑运行的是旧版 Antigravity，不支持 localhost 预览。"
+    },
+    "sandbox_preview_update_required_title": {
+      "en": "Update Antigravity on %1$s",
+      "zh": "请在 %1$s 上更新 Antigravity"
+    },
+    "sandbox_preview_waking_subtitle": {
+      "en": "This can take up to a minute. The page opens as soon as the server answers.",
+      "zh": "这可能需要最多一分钟。服务器响应后将立即打开页面。"
+    },
+    "sandbox_preview_waking_title": {
+      "en": "Waking up the cloud environment",
+      "zh": "正在唤醒云端环境"
+    },
+    "settings_account_menu_action": {
+      "en": "Open Google Account menu",
+      "zh": "打开 Google 账号菜单"
+    },
+    "settings_appearance_color_scheme": {
+      "en": "Color scheme",
+      "zh": "配色方案"
+    },
+    "settings_appearance_dark": {
+      "en": "Dark",
+      "zh": "深色"
+    },
+    "settings_appearance_header": {
+      "en": "Appearance",
+      "zh": "外观"
+    },
+    "settings_appearance_light": {
+      "en": "Light",
+      "zh": "浅色"
+    },
+    "settings_appearance_logo": {
+      "en": "Logo",
+      "zh": "徽标"
+    },
+    "settings_appearance_logo_full_color": {
+      "en": "Full color",
+      "zh": "全彩"
+    },
+    "settings_appearance_logo_graphite": {
+      "en": "Graphite",
+      "zh": "石墨灰"
+    },
+    "settings_appearance_logo_zenith": {
+      "en": "Zenith",
+      "zh": "天顶"
+    },
+    "settings_appearance_system": {
+      "en": "System",
+      "zh": "跟随系统"
+    },
+    "settings_back": {
+      "en": "Back",
+      "zh": "返回"
+    },
+    "settings_cancel": {
+      "en": "Cancel",
+      "zh": "取消"
+    },
+    "settings_close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "settings_copy_debug_info": {
+      "en": "Copy debug info",
+      "zh": "复制调试信息"
+    },
+    "settings_debug_info_clip_label": {
+      "en": "Debug info",
+      "zh": "调试信息"
+    },
+    "settings_debug_info_copied": {
+      "en": "Copied debug info",
+      "zh": "已复制调试信息"
+    },
+    "settings_devices_empty": {
+      "en": "No authorized devices",
+      "zh": "暂无已授权设备"
+    },
+    "settings_devices_revoke": {
+      "en": "Revoke",
+      "zh": "撤销"
+    },
+    "settings_devices_revoke_all": {
+      "en": "Revoke on all computers",
+      "zh": "在所有电脑上撤销"
+    },
+    "settings_devices_this_device": {
+      "en": "This device",
+      "zh": "此设备"
+    },
+    "settings_environment_subtitle": {
+      "en": "Configure global network secrets and environment variables for your cloud environments.",
+      "zh": "为云端环境配置全局网络密钥和环境变量。"
+    },
+    "settings_environment_title": {
+      "en": "Environment",
+      "zh": "环境"
+    },
+    "settings_how_remote_agents_work": {
+      "en": "How Remote Agents work",
+      "zh": "远程智能体的工作原理"
+    },
+    "settings_machine_authorized_devices": {
+      "en": "Authorized devices",
+      "zh": "已授权设备"
+    },
+    "settings_machine_more": {
+      "en": "More options for %1$s",
+      "zh": "%1$s 的更多选项"
+    },
+    "settings_machine_reconnect": {
+      "en": "Reconnect",
+      "zh": "重新连接"
+    },
+    "settings_machine_remove": {
+      "en": "Remove",
+      "zh": "移除"
+    },
+    "settings_machine_rename": {
+      "en": "Rename",
+      "zh": "重命名"
+    },
+    "settings_machine_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "settings_machine_unlock": {
+      "en": "Unlock",
+      "zh": "解锁"
+    },
+    "settings_machines_auth_caption": {
+      "en": "Ask for your screen lock or biometric verification before connecting to your computers.",
+      "zh": "连接到电脑前，需要通过屏幕锁定或生物识别验证。"
+    },
+    "settings_machines_auth_toggle": {
+      "en": "Require authentication",
+      "zh": "需要身份验证"
+    },
+    "settings_machines_guide_open": {
+      "en": "Open Antigravity on your computer",
+      "zh": "在电脑上打开 Antigravity"
+    },
+    "settings_machines_guide_scan": {
+      "en": "Scan it here",
+      "zh": "在此处扫描"
+    },
+    "settings_machines_guide_show": {
+      "en": "Open Remote Control and show the QR code",
+      "zh": "打开“远程控制”并显示二维码"
+    },
+    "settings_machines_header": {
+      "en": "Connected machines",
+      "zh": "已连接的电脑"
+    },
+    "settings_machines_scan": {
+      "en": "Scan QR code",
+      "zh": "扫描二维码"
+    },
+    "settings_machines_scan_button": {
+      "en": "Scan QR code",
+      "zh": "扫描二维码"
+    },
+    "settings_open_source_licenses": {
+      "en": "Open source licenses",
+      "zh": "开源许可"
+    },
+    "settings_permissions_ceiling_footer": {
+      "en": "New Cloud conversations start with this preset. Your organization limits the presets you can pick.",
+      "zh": "新建云端对话将默认使用此预设。你的组织限制了可供选择的预设。"
+    },
+    "settings_permissions_ceiling_footer_branded": {
+      "en": "New %1$s conversations start with this preset. Your organization limits the presets you can pick.",
+      "zh": "新建 %1$s 对话将默认使用此预设。你的组织限制了可供选择的预设。"
+    },
+    "settings_permissions_footer": {
+      "en": "New Cloud conversations start with this preset.",
+      "zh": "新建云端对话将默认使用此预设。"
+    },
+    "settings_permissions_footer_branded": {
+      "en": "New %1$s conversations start with this preset.",
+      "zh": "新建 %1$s 对话将默认使用此预设。"
+    },
+    "settings_permissions_load_failed": {
+      "en": "Couldn't load permission settings.",
+      "zh": "无法加载权限设置。"
+    },
+    "settings_permissions_locked_footer": {
+      "en": "Your organization sets this preset.",
+      "zh": "此预设由你的组织设定。"
+    },
+    "settings_permissions_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "settings_permissions_save_failed": {
+      "en": "Couldn't change the permission preset. Try again.",
+      "zh": "无法更改权限预设，请重试。"
+    },
+    "settings_permissions_title": {
+      "en": "Permissions",
+      "zh": "权限"
+    },
+    "settings_plan_label": {
+      "en": "Plan",
+      "zh": "订阅方案"
+    },
+    "settings_plan_manage_subscription": {
+      "en": "Manage subscription",
+      "zh": "管理订阅"
+    },
+    "settings_plan_title": {
+      "en": "Your plan: %1$s",
+      "zh": "你的订阅方案：%1$s"
+    },
+    "settings_plan_upgrade": {
+      "en": "Upgrade",
+      "zh": "升级"
+    },
+    "settings_plugins_header": {
+      "en": "Plugins",
+      "zh": "插件"
+    },
+    "settings_plugins_manage": {
+      "en": "Manage plugins",
+      "zh": "管理插件"
+    },
+    "settings_privacy_header": {
+      "en": "Data & privacy",
+      "zh": "数据与隐私"
+    },
+    "settings_remote_control_error_dismiss": {
+      "en": "Dismiss",
+      "zh": "关闭"
+    },
+    "settings_remote_control_error_load_devices": {
+      "en": "Couldn't load authorized devices.",
+      "zh": "无法加载已授权设备。"
+    },
+    "settings_remote_control_error_reconnect": {
+      "en": "Couldn't reconnect to the computer.",
+      "zh": "无法重新连接到电脑。"
+    },
+    "settings_remote_control_error_remove": {
+      "en": "Couldn't remove the computer.",
+      "zh": "无法移除电脑。"
+    },
+    "settings_remote_control_error_rename": {
+      "en": "Couldn't rename the computer.",
+      "zh": "无法重命名电脑。"
+    },
+    "settings_remote_control_error_revoke": {
+      "en": "Couldn't revoke the device.",
+      "zh": "无法撤销该设备的授权。"
+    },
+    "settings_remove_message": {
+      "en": "The computer is removed from your account. It shows again once it turns on Remote Control.",
+      "zh": "此电脑将从你的账号中移除。重新开启远程控制后，它会再次显示。"
+    },
+    "settings_remove_title": {
+      "en": "Remove %1$s?",
+      "zh": "移除 %1$s？"
+    },
+    "settings_rename_label": {
+      "en": "Name",
+      "zh": "名称"
+    },
+    "settings_rename_save": {
+      "en": "Save",
+      "zh": "保存"
+    },
+    "settings_rename_title": {
+      "en": "Rename computer",
+      "zh": "重命名电脑"
+    },
+    "settings_revoke_all_message": {
+      "en": "It can no longer connect to any of your computers until it is paired again.",
+      "zh": "重新配对之前，该设备将无法连接到你的任何电脑。"
+    },
+    "settings_revoke_all_title": {
+      "en": "Revoke on all computers?",
+      "zh": "在所有电脑上撤销？"
+    },
+    "settings_revoke_message": {
+      "en": "It can no longer connect to this computer until it is paired again.",
+      "zh": "重新配对之前，该设备将无法连接到此电脑。"
+    },
+    "settings_revoke_title": {
+      "en": "Revoke this device?",
+      "zh": "撤销此设备的授权？"
+    },
+    "settings_send_feedback": {
+      "en": "Send feedback",
+      "zh": "发送反馈"
+    },
+    "settings_signed_in": {
+      "en": "Signed in",
+      "zh": "已登录"
+    },
+    "settings_telemetry_caption": {
+      "en": "Allow Antigravity to collect interaction, usage, and diagnostic data to help Google improve performance and features.",
+      "zh": "允许 Antigravity 收集互动、使用情况和诊断数据，帮助 Google 改进产品性能和功能。"
+    },
+    "settings_telemetry_force_disabled": {
+      "en": "Telemetry is turned off for your account.",
+      "zh": "你的账号已停用遥测功能。"
+    },
+    "settings_telemetry_load_failed": {
+      "en": "Couldn't load telemetry settings.",
+      "zh": "无法加载遥测设置。"
+    },
+    "settings_telemetry_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "settings_telemetry_save_failed": {
+      "en": "Couldn't update telemetry setting. Try again.",
+      "zh": "无法更新遥测设置，请重试。"
+    },
+    "settings_telemetry_toggle": {
+      "en": "Enable telemetry",
+      "zh": "启用遥测"
+    },
+    "settings_terms_of_service": {
+      "en": "Terms of Service",
+      "zh": "服务条款"
+    },
+    "settings_title": {
+      "en": "Settings",
+      "zh": "设置"
+    },
+    "settings_turn_on_notifications": {
+      "en": "Turn on notifications",
+      "zh": "开启通知"
+    },
+    "settings_usage_group_info": {
+      "en": "Models included in %1$s",
+      "zh": "%1$s 包含的模型"
+    },
+    "settings_usage_refresh": {
+      "en": "Refresh usage limits",
+      "zh": "刷新用量限额"
+    },
+    "settings_usage_refresh_failed": {
+      "en": "Couldn't refresh usage limits.",
+      "zh": "无法刷新用量限额。"
+    },
+    "settings_usage_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "settings_usage_title": {
+      "en": "Usage",
+      "zh": "用量"
+    },
+    "settings_version_label": {
+      "en": "Version",
+      "zh": "版本"
+    },
+    "setup_step_cloning_repositories": {
+      "en": "Cloning GitHub repositories",
+      "zh": "正在克隆 GitHub 仓库"
+    },
+    "setup_step_copying_files": {
+      "en": "Copying workspace files",
+      "zh": "正在复制工作区文件"
+    },
+    "setup_step_done_a11y": {
+      "en": "%1$s, done",
+      "zh": "%1$s，已完成"
+    },
+    "setup_step_provisioning": {
+      "en": "Provisioning cloud environment",
+      "zh": "正在准备云端环境"
+    },
+    "setup_step_waking": {
+      "en": "Waking cloud environment",
+      "zh": "正在唤醒云端环境"
+    },
+    "share_copied_confirmation": {
+      "en": "Copied",
+      "zh": "已复制"
+    },
+    "share_copy_action": {
+      "en": "Copy",
+      "zh": "复制"
+    },
+    "share_share_action": {
+      "en": "Share",
+      "zh": "分享"
+    },
+    "shortcut_deleted_conversation": {
+      "en": "This conversation is no longer available",
+      "zh": "此对话已不可用"
+    },
+    "shortcut_new_run_long": {
+      "en": "Start a new run",
+      "zh": "开始新任务"
+    },
+    "shortcut_new_run_short": {
+      "en": "New run",
+      "zh": "新建任务"
+    },
+    "shortcut_other_account": {
+      "en": "Sign in to the account of this conversation to open it",
+      "zh": "请登录此对话所属的账号以打开"
+    },
+    "shortcut_unknown_title": {
+      "en": "Antigravity conversation",
+      "zh": "Antigravity 对话"
+    },
+    "shortcut_untitled": {
+      "en": "Untitled conversation",
+      "zh": "未命名对话"
+    },
+    "signin_account_not_enabled_message": {
+      "en": "This account isn't enabled for Antigravity.",
+      "zh": "此账号尚未启用 Antigravity。"
+    },
+    "signin_account_not_enabled_title": {
+      "en": "Account not enabled",
+      "zh": "账号未启用"
+    },
+    "signin_account_not_supported_message": {
+      "en": "This account isn't enabled for Antigravity. Choose another account to continue.",
+      "zh": "此账号尚未启用 Antigravity。请选择其他账号以继续。"
+    },
+    "signin_account_not_supported_title": {
+      "en": "Account not enabled",
+      "zh": "账号未启用"
+    },
+    "signin_app_failed_to_start": {
+      "en": "The app failed to start. Please try again.",
+      "zh": "应用启动失败，请重试。"
+    },
+    "signin_choose_another_account": {
+      "en": "Choose another account",
+      "zh": "选择其他账号"
+    },
+    "signin_copy_debug_info": {
+      "en": "Copy debug info",
+      "zh": "复制调试信息"
+    },
+    "signin_corp_account_required_message": {
+      "en": "Sign in with your @google.com corporate account.",
+      "zh": "请使用你的 @google.com 企业账号登录。"
+    },
+    "signin_corp_account_required_title": {
+      "en": "Corporate Google account required",
+      "zh": "需要使用 Google 企业账号"
+    },
+    "signin_debug_info_clip_label": {
+      "en": "Antigravity debug info",
+      "zh": "Antigravity 调试信息"
+    },
+    "signin_debug_info_copied": {
+      "en": "Copied",
+      "zh": "已复制"
+    },
+    "signin_device_management_blocked_message": {
+      "en": "Your organization doesn't allow this device to use this account. Contact your administrator for help.",
+      "zh": "你的组织不允许此设备使用该账号。请联系管理员获取帮助。"
+    },
+    "signin_device_management_blocked_title": {
+      "en": "Device access blocked",
+      "zh": "设备访问已被阻止"
+    },
+    "signin_device_management_pending_message": {
+      "en": "Your administrator must approve this device before you can sign in with this account.",
+      "zh": "你需要等待管理员批准此设备后，才能使用该账号登录。"
+    },
+    "signin_device_management_pending_title": {
+      "en": "Waiting for approval",
+      "zh": "等待审批"
+    },
+    "signin_device_management_required_message": {
+      "en": "Update or finish setting up device management for this account, then try again.",
+      "zh": "请更新或完成此账号的设备管理设置，然后重试。"
+    },
+    "signin_device_management_required_title": {
+      "en": "Device management required",
+      "zh": "需要设置设备管理"
+    },
+    "signin_feature_approve_detail": {
+      "en": "Nothing ships without you.",
+      "zh": "未经你批准，任何变更都不会发布。"
+    },
+    "signin_feature_approve_title": {
+      "en": "You approve",
+      "zh": "由你批准"
+    },
+    "signin_feature_branded_title": {
+      "en": "%1$s agents and remote control",
+      "zh": "%1$s 智能体与远程控制"
+    },
+    "signin_feature_cloud_detail": {
+      "en": "Run in the cloud or on your computer.",
+      "zh": "在云端或你的电脑上运行。"
+    },
+    "signin_feature_cloud_title": {
+      "en": "Cloud agents and remote control",
+      "zh": "云端智能体与远程控制"
+    },
+    "signin_feature_watch_detail": {
+      "en": "Steps, diffs and tests, live.",
+      "zh": "步骤、Diff 与测试，实时可见。"
+    },
+    "signin_feature_watch_title": {
+      "en": "Watch it work",
+      "zh": "实时查看进展"
+    },
+    "signin_headline": {
+      "en": "Tell %1$s\nwhat to build.",
+      "zh": "告诉 %1$s\n你想构建什么。"
+    },
+    "signin_hpa_device_required_message": {
+      "en": "@google.com accounts require a Highly Privileged Access (HPA) device. Check your device status in Corp Helper.",
+      "zh": "@google.com 账号需要使用高权限访问 (HPA) 设备。请在 Corp Helper 中检查你的设备状态。"
+    },
+    "signin_hpa_device_required_title": {
+      "en": "Highly Privileged Access device required",
+      "zh": "需要使用高权限访问设备"
+    },
+    "signin_load_failed": {
+      "en": "Couldn't load Google Accounts",
+      "zh": "无法加载 Google 账号"
+    },
+    "signin_network_unavailable_message": {
+      "en": "Check your connection and try again.",
+      "zh": "请检查网络连接后重试。"
+    },
+    "signin_network_unavailable_title": {
+      "en": "Connection unavailable",
+      "zh": "网络连接不可用"
+    },
+    "signin_open_corp_helper": {
+      "en": "Open Corp Helper",
+      "zh": "打开 Corp Helper"
+    },
+    "signin_play_services_update_needed": {
+      "en": "Update Google Play services, then try again.",
+      "zh": "请更新 Google Play 服务，然后重试。"
+    },
+    "signin_report_issue": {
+      "en": "Report issue",
+      "zh": "报告问题"
+    },
+    "signin_retry": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "signin_retrying": {
+      "en": "Retrying",
+      "zh": "正在重试"
+    },
+    "signin_switch_account": {
+      "en": "Switch account",
+      "zh": "切换账号"
+    },
+    "signin_token_unavailable_message": {
+      "en": "Couldn't get sign-in permission. Please try again.",
+      "zh": "无法获取登录权限，请重试。"
+    },
+    "signin_token_unavailable_title": {
+      "en": "Sign-in permission unavailable",
+      "zh": "无法获取登录权限"
+    },
+    "signin_try_again": {
+      "en": "Try again",
+      "zh": "重试"
+    },
+    "signin_unavailable_title": {
+      "en": "Sign-in unavailable",
+      "zh": "暂时无法登录"
+    },
+    "signin_update_play_services": {
+      "en": "Update Google Play services",
+      "zh": "更新 Google Play 服务"
+    },
+    "signin_verification_required_message": {
+      "en": "Please verify your account to continue using Antigravity.",
+      "zh": "请验证你的账号以继续使用 Antigravity。"
+    },
+    "signin_verification_required_title": {
+      "en": "Verification required",
+      "zh": "需要验证"
+    },
+    "subtitle_unknown_project": {
+      "en": "Project",
+      "zh": "项目"
+    },
+    "tile_new_run_content_description": {
+      "en": "Antigravity new run",
+      "zh": "Antigravity 新建任务"
+    },
+    "tile_new_run_subtitle": {
+      "en": "New run",
+      "zh": "新建任务"
+    },
+    "tile_voice_run_content_description": {
+      "en": "Antigravity voice run",
+      "zh": "Antigravity 语音任务"
+    },
+    "tile_voice_run_subtitle": {
+      "en": "Voice run",
+      "zh": "语音任务"
+    },
+    "transcript_open_mentioned_conversation": {
+      "en": "Open conversation",
+      "zh": "打开对话"
+    },
+    "transcript_open_mentioned_file": {
+      "en": "Open file",
+      "zh": "打开文件"
+    }
+  },
+  "plurals": {
+    "composer_attachment_too_many": {
+      "en": [
+        "You can attach up to %1$d file per message.",
+        "You can attach up to %1$d files per message."
+      ],
+      "zh": "每条消息最多可附加 %1$d 个文件。"
+    },
+    "conversation_background_tasks_count": {
+      "en": [
+        "%1$d background task",
+        "%1$d background tasks"
+      ],
+      "zh": "%1$d 个后台任务"
+    },
+    "conversation_step_plan_all_skipped": {
+      "en": [
+        "%d step skipped",
+        "%d steps skipped"
+      ],
+      "zh": "已跳过 %d 个步骤"
+    },
+    "conversation_step_plan_in_progress_count": {
+      "en": [
+        "%d step in progress",
+        "%d steps in progress"
+      ],
+      "zh": "%d 个步骤进行中"
+    },
+    "conversation_step_plan_summary": {
+      "en": [
+        "%1$d/%2$d step",
+        "%1$d/%2$d steps"
+      ],
+      "zh": "%1$d/%2$d 个步骤"
+    },
+    "conversation_step_plan_summary_failed": {
+      "en": [
+        "%1$d/%2$d step · %3$d failed",
+        "%1$d/%2$d steps · %3$d failed"
+      ],
+      "zh": "%1$d/%2$d 个步骤 · %3$d 个失败"
+    },
+    "conversation_step_plan_summary_failed_skipped": {
+      "en": [
+        "%1$d/%2$d step · %3$d failed · %4$d skipped",
+        "%1$d/%2$d steps · %3$d failed · %4$d skipped"
+      ],
+      "zh": "%1$d/%2$d 个步骤 · %3$d 个失败 · %4$d 个已跳过"
+    },
+    "conversation_step_plan_summary_skipped": {
+      "en": [
+        "%1$d/%2$d step · %3$d skipped",
+        "%1$d/%2$d steps · %3$d skipped"
+      ],
+      "zh": "%1$d/%2$d 个步骤 · %3$d 个已跳过"
+    },
+    "conversation_subagents_running_count": {
+      "en": [
+        "%1$d subagent running",
+        "%1$d subagents running"
+      ],
+      "zh": "%1$d 个子智能体运行中"
+    },
+    "conversation_subagents_waiting_count": {
+      "en": [
+        "%1$d subagent needs approval",
+        "%1$d subagents need approval"
+      ],
+      "zh": "%1$d 个子智能体待审批"
+    },
+    "conversation_work_failed_suffix": {
+      "en": [
+        "%1$s · %2$d failed",
+        "%1$s · %2$d failed"
+      ],
+      "zh": "%1$s · %2$d 项失败"
+    },
+    "conversation_work_thought_steps": {
+      "en": [
+        "Thought (%1$d step)",
+        "Thought (%1$d steps)"
+      ],
+      "zh": "思考过程（%1$d 步）"
+    },
+    "conversation_work_used_single_more": {
+      "en": [
+        "Used %1$s and %2$d more",
+        "Used %1$s and %2$d more"
+      ],
+      "zh": "已使用 %1$s 及其他 %2$d 项"
+    },
+    "conversation_work_used_two_more": {
+      "en": [
+        "Used %1$s, %2$s, and %3$d more",
+        "Used %1$s, %2$s, and %3$d more"
+      ],
+      "zh": "已使用 %1$s、%2$s 及其他 %3$d 项"
+    },
+    "newrun_repos": {
+      "en": [
+        "%1$d repo",
+        "%1$d repos"
+      ],
+      "zh": "%1$d 个仓库"
+    },
+    "plugins_shelf_see_count_more": {
+      "en": [
+        "See %1$d more",
+        "See %1$d more"
+      ],
+      "zh": "查看其余 %1$d 项"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stylized "A" / orbit ring + "中" accent -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24 L31,78 L41,78 L46,66 L62,66 L67,78 L77,78 Z M49.5,57 L54,45 L58.5,57 Z" />
+    <path
+        android:fillColor="#8AB4F8"
+        android:pathData="M24,64 C34,74 74,74 84,64 L84,69 C72,80 36,80 24,69 Z" />
+</vector>

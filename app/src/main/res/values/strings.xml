@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">安卓反重力汉化</string>
+    <string name="xposed_description">安卓反重力（Google Antigravity Android）LSPosed 简体中文汉化模块，基于稳定资源名 + 英文回退 + 占位符安全校验，兼容后续版本更新</string>
+</resources>
